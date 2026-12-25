@@ -59,12 +59,12 @@ const ClipShot: React.FC<{ source: ClipSource }> = ({ source }) => {
 
 const ImageShot: React.FC<{ source: ImageSource; duration: number }> = ({ source, duration }) => {
   const frame = useCurrentFrame();
-  const scale = source.kenBurns ? lerp(frame, [0, Math.max(1, duration)], [1, 1.08]) : 1;
+  const scale = source.kenBurns ? lerp(frame, [0, Math.max(1, duration)], [1, 1.035]) : 1;
   return (
     <AbsoluteFill style={{ backgroundColor: source.background ?? '#000', overflow: 'hidden' }}>
       <Img
         src={staticFile(source.file)}
-        style={{ width: '100%', height: '100%', objectFit: source.fit ?? 'cover', transform: `scale(${scale})` }}
+        style={{ width: '100%', height: '100%', objectFit: source.fit ?? 'cover', transform: `scale(${scale})`, transformOrigin: '50% 50%' }}
       />
     </AbsoluteFill>
   );

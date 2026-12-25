@@ -12,8 +12,10 @@ from . import captions as cap_mod
 from .config import load_project_config
 from .errors import VPError
 from .jsonutil import load_json, write_json, write_text
-from .media import detect_black, detect_freeze, extract_frame, integrated_loudness, video_info
+from .media import detect_black, detect_freeze, extract_frame, integrated_loudness, measure_shot_motion, video_info
+from .narrative_qa import analyze_storyboard, format_warnings
 from .paths import Project
+from .storyboard import load_storyboard
 from .timing import Token
 
 CODEC_NAMES = {"h264": "h264", "h265": "hevc", "vp9": "vp9", "prores": "prores"}
@@ -96,7 +98,7 @@ def _layout_checks(project: Project, errors: list[str], warnings: list[str]) -> 
         errors.append(f"版面：镜头 {it['shot']}（第 {it['frame']} 帧）{la.describe(it)}")
 
 
-def run(project: Project, video: Optional[Path] = None, *, preview: bool = False) -> dict:
+def run(project: Project, video: Optional[Path] = None, *, preview: bool = False, keyframes: Optional[bool] = None) -> dict:
     cfg = load_project_config(project.config_path)
     errors: list[str] = []
     warnings: list[str] = []
@@ -109,6 +111,14 @@ def run(project: Project, video: Optional[Path] = None, *, preview: bool = False
         _sentence_checks(project, cfg, timeline, errors, warnings)
         if not preview:
             _layout_checks(project, errors, warnings)
+        if project.storyboard_path.is_file():
+            try:
+                sb = load_storyboard(project, cfg)
+                findings = analyze_storyboard(sb, project=project)
+                info_rows["narrative"] = findings
+                warnings.extend(format_warnings(findings))
+            except VPError:
+                pass
 
     if video is None:
         from .pipeline import output_path
@@ -138,7 +148,12 @@ def run(project: Project, video: Optional[Path] = None, *, preview: bool = False
                 errors.append(f"时长 {vi.duration:.3f}s 与时间轴 {timeline['durationSec']:.3f}s 不一致")
         if abs(vi.fps - v["fps"]) > 0.01:
             errors.append(f"帧率是 {vi.fps:.3f}，配置要求 {v['fps']}")
-        has_audio_track = timeline is not None and any(s.get("audio") for s in timeline["sentences"]) or bool(cfg["audio"]["bgm"]["file"])
+        has_sfx = bool(timeline and timeline.get("sfx"))
+        has_audio_track = (
+            (timeline is not None and any(s.get("audio") for s in timeline["sentences"]))
+            or bool(cfg["audio"]["bgm"]["file"])
+            or has_sfx
+        )
         if has_audio_track and not vi.has_audio:
             errors.append("成片没有音轨")
         if vi.has_audio and vi.sample_rate and vi.sample_rate != cfg["audio"]["sampleRate"]:
@@ -156,12 +171,17 @@ def run(project: Project, video: Optional[Path] = None, *, preview: bool = False
             errors.append("源视频有音轨，成片却没有")
 
     c = cfg["captions"]
-    if c["enabled"] and c["render"] in ("soft", "both") and not preview and cfg["mode"] == "footage":
+    if c["enabled"] and c["render"] in ("soft", "both") and not preview:
         if not vi.subtitle_codecs:
             errors.append("配置要求软字幕，成片里没有字幕轨")
 
+    has_continuous_audio = (
+        cfg["mode"] == "footage"
+        or (timeline is not None and any(s.get("audio") for s in timeline["sentences"]))
+        or bool(cfg["audio"]["bgm"]["file"])
+    )
     loud = cfg["audio"]["loudness"]
-    if vi.has_audio and loud["enabled"] and not preview:
+    if vi.has_audio and loud["enabled"] and has_continuous_audio and not preview:
         lufs = integrated_loudness(video)
         info_rows["loudnessLufs"] = lufs
         if lufs is not None and abs(lufs - loud["targetLufs"]) > cfg["qa"]["loudnessToleranceLu"]:
@@ -175,13 +195,71 @@ def run(project: Project, video: Optional[Path] = None, *, preview: bool = False
     for a, b in freezes:
         warnings.append(f"画面静止 {b - a:.1f}s（{_fmt(a)}–{_fmt(b)}）{_overlapping_shots(timeline, a, b)}：讲解中长时间不动容易走神，考虑加入随口播推进的变化")
 
+    if cfg["mode"] == "produce" and timeline and timeline.get("shots") and not preview:
+        sample_fps = float(q.get("motionSampleFps", 4.0))
+        diff_th = int(q.get("motionDiffThreshold", 8))
+        min_changed_ratio = float(q.get("motionMinChangedRatio", 0.004))
+        static_warn_sec = float(q.get("staticShotWarnSec", 4.0))
+        motion_rows = measure_shot_motion(
+            video,
+            timeline["shots"],
+            sample_fps=sample_fps,
+            diff_th=diff_th,
+            min_changed_ratio=min_changed_ratio,
+        )
+        min_dur = min(4.0, static_warn_sec)
+        for m in motion_rows:
+            is_static_ppt = bool(
+                m["durationSec"] >= min_dur
+                and m["samples"] > 0
+                and (
+                    m["longestStaticSec"] >= static_warn_sec
+                    or (m["activeRatio"] < 0.15 and m["longestStaticSec"] >= static_warn_sec * 0.6)
+                )
+            )
+            m["staticPpt"] = is_static_ppt
+            if is_static_ppt:
+                warnings.append(
+                    f"[static_ppt_detected] 镜头 {m['shotId']}（{m['durationSec']:.1f}s）主内容区动态率 "
+                    f"{m['activeRatio']:.0%}，最长连续静止 {m['longestStaticSec']:.1f}s（阈值：静止 ≥ {static_warn_sec:g}s 或动态率 < 15% 且静止 ≥ {static_warn_sec * 0.6:g}s），"
+                    "疑似死图 PPT 镜头，建议改用 FlowCanvas / SplitRace / AppStage / FullBleedMedia / MemeCallout 或自定义语义驱动动画 TSX（避免背景呼吸/漂移）"
+                )
+        info_rows["motion"] = motion_rows
+
+    stills_cfg = q["stills"]
+    if keyframes is True:
+        stills_mode = "keyframes"
+    elif keyframes is False:
+        stills_mode = "mid" if stills_cfg else "off"
+    elif stills_cfg is False:
+        stills_mode = "off"
+    elif stills_cfg == "keyframes":
+        stills_mode = "keyframes"
+    else:
+        stills_mode = "mid"
+
     stills: list[str] = []
-    if q["stills"] and timeline and not preview:
+    if stills_mode != "off" and timeline and not preview:
+        fps = float(timeline.get("fps") or cfg["video"]["fps"] or 30)
+        eps = max(0.04, 1.0 / fps)
+        out_dir = project.renders_dir / "stills" / "final"
         for sh in timeline["shots"]:
-            mid = (sh["start"] + sh["end"]) / 2
-            out = project.renders_dir / "stills" / "final" / f"{sh['id']}.jpg"
-            extract_frame(video, mid, out)
-            stills.append(project.rel(out))
+            start = float(sh["start"])
+            end = float(sh["end"])
+            mid = (start + end) / 2.0
+            if stills_mode == "keyframes" and (end - start) >= 0.45:
+                tr_sec = (sh.get("transition") or {}).get("durationInFrames", 0) / fps
+                t_start = min(max(start, start + tr_sec + 0.12), max(start, end - eps))
+                t_end = max(start, end - max(0.15, eps))
+                for label, ts in (("start", t_start), ("mid", mid), ("end", t_end)):
+                    out = out_dir / f"{sh['id']}-{label}.jpg"
+                    extract_frame(video, ts, out)
+                    stills.append(project.rel(out))
+            else:
+                out = out_dir / f"{sh['id']}.jpg"
+                extract_frame(video, mid, out)
+                stills.append(project.rel(out))
+    info_rows["stillsMode"] = stills_mode
     info_rows["stills"] = stills
 
     report = {
@@ -210,9 +288,17 @@ def render_md(r: dict) -> str:
     lines.append("## 错误")
     lines += [f"- {e}" for e in r["errors"]] or ["- 无"]
     lines.append("")
-    lines.append("## 警告")
+    lines.append("## 警告与建议")
     lines += [f"- {w}" for w in r["warnings"]] or ["- 无"]
+    if r["info"].get("motion"):
+        lines += ["", "## 镜头动态率（主内容区，已裁去章节条与字幕带）", "", "| 镜头 | 时长 | 动态率 | 最长连续静止 | 结论 |", "|---|---|---|---|---|"]
+        for m in r["info"]["motion"]:
+            verdict = "疑似死图 PPT" if m.get("staticPpt") else "正常"
+            lines.append(
+                f"| {m['shotId']} | {m['durationSec']:.1f}s | {m['activeRatio']:.0%} | {m['longestStaticSec']:.1f}s | {verdict} |"
+            )
     if r["info"].get("stills"):
-        lines += ["", "## 抽帧（每个镜头中点）", ""]
+        title_suffix = "每个镜头首/中/末关键帧" if r["info"].get("stillsMode") == "keyframes" else "每个镜头中点"
+        lines += ["", f"## 抽帧（{title_suffix}）", ""]
         lines += [f"- {p}" for p in r["info"]["stills"]]
     return "\n".join(lines) + "\n"

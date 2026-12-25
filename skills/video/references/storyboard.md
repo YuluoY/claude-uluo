@@ -35,6 +35,9 @@
 | `holdSec` | | 最后一句念完后画面多停一会儿 |
 | `minDurationSec` | | 镜头最短时长（动画需要展开时间时用），不够就延长停留 |
 | `durationSec` | | **只用于没有句子的镜头**；有句子的镜头写了会报错 |
+| `fullBleed` | | 是否全出血铺满画布（跳过页边距与卡片容器）；组件为 `FullBleedMedia` 且未显式指定时**默认 `true`**。为 `true`（或 `source.type` 为 `image`/`clip`）时，自动将烧录字幕切为白字 + 深色半透明胶囊底（`rgba(8, 12, 22, 0.74)`）保证高对比可读性，且在 `chrome: "auto"` 下自动隐藏顶部章节条 |
+| `chrome` | | 本镜头顶层装饰（章节条/水印）模式：`auto`（默认，跟随全局；若 `fullBleed: true` 则自动隐藏）/ `scrim`（保留章节条并叠深色渐变护底）/ `hidden`（强制隐藏，`<Stage>` 的 `safeRect` 自动向上拓展） |
+| `sfx` | | 进入本镜头时的程序化微音效：`none` / `soft-click` / `subtle-pop` / `gentle-whoosh` / `warm-chime` / `type-tick`；`none` 禁用本镜头自动音效 |
 
 画面来源 `source`：
 
@@ -72,8 +75,24 @@
 | `edge` | `start`（开始念，默认）/ `end`（念完） |
 | `offsetSec` | 再提前（负）或推后（正）一点 |
 | `step` | 算法类：到这个时刻切到第几步 |
+| `sfx` | 触发本提示点时的程序化微音效：`none` / `soft-click` / `subtle-pop` / `gentle-whoosh` / `warm-chime` / `type-tick`；`none` 禁用本提示点自动音效 |
 
 很多场景的“逐个出现”参数（`at: [...]`）接收的就是提示点 id；不给提示点时默认在第 k 句开始念时出现第 k 项。所以**句子与画面元素一一对应时不用写提示点**，要精确到词时才写。
+
+## 微音效（`shot.sfx` / `cue.sfx`）
+
+管线内置 5 种确定性 48kHz 立体声程序化微音效（零外部音频依赖、零本地模型），默认通过 `video.config.json` 的 `audio.sfx`（`enabled: true`、`auto: true`、`volumeDb: -21`、`minGapSec: 0.45`）柔和混入，自动切镜与提示点音效提前 `120ms` 触发以避开人声起字：
+
+| 音效名 | 时长与质感 | 自动触发位置（`audio.sfx.auto: true`） |
+|---|---|---|
+| `warm-chime` | ~320ms 柔和暖五度微钟声 | 新章节首镜进入 |
+| `gentle-whoosh` | ~220ms 低频柔滑气流感 | 普通镜头切换（第 2 镜起） |
+| `soft-click` | ~18ms 轻柔阻尼点击 | 提示点 `cues[]` 触发 |
+| `subtle-pop` | ~60ms 圆润气泡上升 | 手动用于卡片/气泡弹出 |
+| `type-tick` | ~15ms 轻脆打字微音 | 手动用于代码/终端逐行显现 |
+
+- 优先级与防吵闹限流：手动 `shot.sfx` / `cue.sfx` > 新章节 `warm-chime` > 普通切换 `gentle-whoosh` > 自动 cue `soft-click`；任意两个生效音效严格间隔 `>= audio.sfx.minGapSec`（默认 `0.45s`）。
+- 单点禁用在对应镜头或提示点写 `"sfx": "none"`；全片关闭在 `video.config.json` 设 `audio.sfx.enabled: false`（仅关闭自动推断保留手动项设 `audio.sfx.auto: false`）。
 
 ## 算法步骤（steps）
 
@@ -88,7 +107,9 @@
 - `text` / `say` 必须有可朗读的文字。
 - 有句子的镜头不能写 `durationSec`；没有句子的镜头必须写。
 - clip / image 的文件必须存在于 `public/`。
-- 场景组件名要么在已安装类型包里，要么在 `src/scenes/index.ts` 登记（`VP check` 会提示）。
+- 场景组件名要么在已安装类型包里，要么在 `src/scenes/index.ts` 登记（`vp.py check` 会提示）。
+- 若 `src/scenes/` 存在自定义 `.tsx` 且项目已装 `tsc`，`vp.py check` 会自动运行 `tsc --noEmit` 做类型安全校验。
+- `vp.py check` / `build` 会同步输出叙事软告警（不阻塞退出码）：包括 `[ppt_heavy_storyboard]`（静态文字卡超 50% 且无动态场景）、`[no_visual_assets]`、`[text_wall_streak]`、`[narration_echo]`、`[duplicate_copy]`、`[compare_vs_hint]`、`[partial_at]` 与 `[undefined_cue_at]`。
 
 ## 排布规则（build 自动完成）
 

@@ -141,6 +141,9 @@ flowchart LR
   - Round 0 基线评测：[reports/round-0-baseline/REPORT.md](round-0-baseline/REPORT.md)（[data.json](round-0-baseline/data.json)）
   - Round 1 重构评测：[reports/round-1/REPORT.md](round-1/REPORT.md)（[data.json](round-1/data.json) / [blind_r0_vs_r1.json](round-1/blind_r0_vs_r1.json) / [blind_noskill_vs_r1.json](round-1/blind_noskill_vs_r1.json)）
   - Round 2 收敛与 Hold-out 评测：[reports/round-2/REPORT.md](round-2/REPORT.md)（[data.json](round-2/data.json) / [blind_r1_vs_r2.json](round-2/blind_r1_vs_r2.json)）
+  - `video` v3.0 专项升级与跨模型真机对比：[reports/video-v3-upgrade/REPORT.md](video-v3-upgrade/REPORT.md)
+  - `video` v4.0 去 PPT 化动态创作升级与三代演进对比：[reports/video-v4-motion-upgrade/REPORT.md](video-v4-motion-upgrade/REPORT.md)（含 v4.0.1 三脚架稳态收口及 v4.0.2 五模型 `--effort high` 横评：`gpt-6.3-astra` 85.8、`kimi` 79.0 `+12.4`、`deepseek` 77.4 根治超时、`Helium` 73.6 `+15.6`、`GLM` 68.2 零 TSX 一次出片）
+  - `video` v4.1 粗线刊物插画引擎升级与五模型终局横评：[reports/video-v4.1-editorial-engine/REPORT.md](video-v4.1-editorial-engine/REPORT.md)（`editorial-kit` 7 大粗线原语 + 85 组 WCAG 达标：4 家中小模型与跨题材 `Redis` Hold-out 全部收敛至 `81.8–85.2` 旗舰区间，`GLM` 85.2 仅差锚点 `0.6` 分、`Helium Redis` 84.2、`kimi` 83.4、`Helium HTTPS` 83.0、`deepseek` 81.8 全员 0 错 0 警）
 
 ---
 

@@ -41,6 +41,9 @@
           "holdSec": { "description": "最后一句念完后画面多停留的时间", "type": "number", "minimum": 0, "maximum": 30 },
           "minDurationSec": { "description": "镜头最短时长（动画需要时间展开时用），不够就延长停留", "type": "number", "minimum": 0, "maximum": 600 },
           "durationSec": { "description": "只用于没有句子的镜头（纯画面）", "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+          "fullBleed": { "description": "是否全出血铺满画布（跳过页边距与卡片容器）；组件为 FullBleedMedia 且未显式指定时默认 true", "type": "boolean" },
+          "chrome": { "description": "本镜头顶层装饰（章节条/页眉）模式：auto 跟随全局 / scrim 渐变护底 / hidden 隐藏", "type": "string", "enum": ["auto", "scrim", "hidden"] },
+          "sfx": { "description": "进入本镜头时的程序化微音效；none 禁用本镜头自动音效", "enum": ["none", "soft-click", "subtle-pop", "gentle-whoosh", "warm-chime", "type-tick"] },
           "sentences": {
             "type": "array",
             "items": {
@@ -73,7 +76,8 @@
                       "occurrence": { "description": "at 在本句中第几次出现（从 1 开始）", "type": "integer", "minimum": 1 },
                       "edge": { "description": "取这段文字开始念的时刻还是念完的时刻", "enum": ["start", "end"] },
                       "offsetSec": { "type": "number", "minimum": -5, "maximum": 5 },
-                      "step": { "description": "算法类：到这个时刻切到第几步", "type": "integer", "minimum": 0 }
+                      "step": { "description": "算法类：到这个时刻切到第几步", "type": "integer", "minimum": 0 },
+                      "sfx": { "description": "触发本提示点时的程序化微音效；none 禁用本提示点自动音效", "enum": ["none", "soft-click", "subtle-pop", "gentle-whoosh", "warm-chime", "type-tick"] }
                     }
                   }
                 }

@@ -76,7 +76,7 @@ VP layout                                   # 版面检测：每个镜头的中�
 
 **出片前先定风格**：按内容挑 3 个风格（`VP styles` 列出全部，各自适合什么见 design.md），给用户看三套静帧（`renders/stills/styles/<风格>/`）。需要别的样子就在项目 `styles/<名字>/theme.json` 里派生（复制一个再改，要求见 design.md），`VP build` 后即可用。用户选定后写进 `video.config.json` 的 `style` 与 brief。
 
-**版面检测必须通过**：`VP stills` 输出里列出的压盖、越界、溢出、放不下，按报告里的镜头和槽位名去改——删减文字、减少项数、拆成两个镜头，或换更合适的场景；不要靠调小最小字号硬塞。章节条默认开着（刻度尺 `ruler`，也可换成一排分段格子），内容区和字幕会自动让开。不要刻度就写 `overlays.chapterBar.enabled: false`。
+**版面检测必须通过**：`VP stills` 输出里列出的压盖、越界、溢出、放不下，按报告里的镜头和槽位名去改——删减文字、减少项数、拆成两个镜头，或换更合适的场景；不要靠调小最小字号硬塞。顶部页眉与章节条默认关闭（全画幅更干净）；长教程需要刻度尺导航时，在 `video.config.json` 设 `overlays.chapterBar.enabled: true`（内容区和字幕会自动让开）。
 
 拖动预览：`VP studio`（Remotion Studio，可以逐帧看每个镜头）。
 

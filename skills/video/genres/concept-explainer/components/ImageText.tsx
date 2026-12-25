@@ -79,8 +79,13 @@ const Body: React.FC<{ props: ImageTextProps; frames: number[] }> = ({ props, fr
   const progress = useRevealProgress(frames);
   const current = useCurrentIndex(frames);
   const cap = props.caption ?? '';
-  const capPad = 14 * unit;
-  const cFit = useTextFit({ text: cap, width: imgRect.w - 2 * capPad, height: theme.type.small * unit * 3, style: bs, max: theme.type.small * unit, min: theme.type.small * unit * 0.7, maxLines: 2 });
+  const imgBorder = Math.max(1, 1.5 * unit);
+  const capPadX = Math.round(Math.max(20 * unit, theme.radius * unit * 1.15));
+  const capPadTop = Math.round(28 * unit);
+  const capPadBottom = Math.round(20 * unit);
+  const capTextW = Math.max(1, imgRect.w - 2 * imgBorder - 2 * capPadX);
+  const capMaxH = Math.max(1, Math.min(theme.type.small * unit * 3, imgRect.h * 0.36 - capPadTop - capPadBottom));
+  const cFit = useTextFit({ text: cap, width: capTextW, height: capMaxH, style: bs, max: theme.type.small * unit, min: theme.type.small * unit * 0.7, maxLines: 2 });
   const lh = ptFits[0]?.lineHeightPx ?? 0;
   return (
     <>
@@ -89,14 +94,23 @@ const Body: React.FC<{ props: ImageTextProps; frames: number[] }> = ({ props, fr
         name="image"
         reveal={p0}
         motion={horizontal ? (imgFirst ? 'right' : 'left') : 'up'}
-        style={{ borderRadius: theme.radius * unit, overflow: 'hidden', backgroundColor: theme.colors.surface, border: `${Math.max(1, 1.5 * unit)}px solid ${theme.colors.border}`, boxSizing: 'border-box' }}
+        style={{ borderRadius: theme.radius * unit, overflow: 'hidden', backgroundColor: theme.colors.surface, border: `${imgBorder}px solid ${theme.colors.border}`, boxSizing: 'border-box' }}
       >
         <div data-vp-clip="1" style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
           <Img src={staticFile(file)} style={{ width: '100%', height: '100%', objectFit: props.fit ?? 'cover' }} />
         </div>
         {cap ? (
-          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: cFit.height + 2 * capPad, background: `linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0))` }}>
-            <TextBlock fit={cFit} text={cap} style={bs} rect={{ x: capPad, y: capPad, w: imgRect.w - 2 * capPad, h: cFit.height }} color="#FFFFFF" />
+          <div
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: capPadTop + cFit.height + capPadBottom,
+              background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.44) 62%, rgba(0,0,0,0) 100%)',
+            }}
+          >
+            <TextBlock fit={cFit} text={cap} style={bs} rect={{ x: capPadX, y: capPadTop, w: capTextW, h: cFit.height }} color="#FFFFFF" />
           </div>
         ) : null}
       </Box>

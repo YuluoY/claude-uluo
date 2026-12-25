@@ -94,7 +94,7 @@ claude plugin uninstall diagram@claude-uluo
 |------|------|
 | natural-writing | 中文去 AI 腔与自然度校准——分档词表、场景宽严、绝不注入护栏与零依赖 `scan.js`/`guard.js` |
 | diagram | 技术图表与静态插图编译器——统一 Mermaid 与 Matplotlib 单入口 CLI，支持架构图、时序图、雷达图、论文/专利附图 |
-| video | 讲解视频工程管线——React/Remotion 逐帧画面（17 套风格、版面自动检测、章节条）+ 词级配音 + ffmpeg 混音验收，支持外部/在线字幕对齐 |
+| video | 粗线刊物动态讲解视频管线（v4.1）——无边框全画幅 Stage + 7 大粗线刊物插画原语（editorial-kit）+ 5 大动效原语 + 高动态状态机剧场 + 多素材 CLI + 程序化微音效 + 三脚架防漂移与动态率 QA |
 | persona-forge | 人物思维框架蒸馏——从公开资料或本地语料提炼决策原则、反模式与表达风格，生成跨运行时通用人格 Skill（零本地模型） |
 | html-proto | 零构建纯 HTML/CSS 交互原型与交接蓝图——单页/多页双轨、语义 CSS Tokens 与 `data-component` 切分标注 |
 | component-kit | 跨项目 UI 组件库原语工程契约——独立公开类型、headless 逻辑解耦、宿主 Token 消费与 ARIA/键盘无障碍 |

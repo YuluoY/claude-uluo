@@ -117,10 +117,10 @@ const measure = (root: HTMLElement, f: FrameLayout): LayoutIssue[] => {
   for (const el of Array.from(root.querySelectorAll<HTMLElement>('[data-vp-overflow="1"]'))) {
     issues.push({ kind: 'text', box: el.dataset.vpBox ?? el.closest<HTMLElement>('[data-vp-box]')?.dataset.vpBox ?? '?', amount: 0, rect: round(loc(el)) });
   }
-  // 同一层（同一个父槽位或同一个根）的槽位两两不能压盖；data-vp-layer="overlay" 的是有意叠放
+  // 同一层（同一个父槽位或同一个根）的槽位两两不能压盖；data-vp-layer="overlay" 与 "bg" 不参与同层互斥检测
   const groups = new Map<Element, HTMLElement[]>();
   for (const box of boxes) {
-    if (box.dataset.vpLayer === 'overlay') {
+    if (box.dataset.vpLayer === 'overlay' || box.dataset.vpLayer === 'bg') {
       continue;
     }
     const parent = box.parentElement?.closest('[data-vp-box]') ?? box.closest('[data-vp-root]') ?? root;
@@ -140,11 +140,17 @@ const measure = (root: HTMLElement, f: FrameLayout): LayoutIssue[] => {
       }
     }
   }
-  // 水印等全局叠加层（data-vp-avoid）不能压到任何内容
+  // 水印/章节条等全局叠加层（data-vp-avoid）不能压到前景内容；仅跳过显式背景层（bg）与全出血画布层（canvas）
   for (const av of Array.from(root.querySelectorAll<HTMLElement>('[data-vp-avoid="1"]'))) {
     const ar = loc(av);
     for (const box of boxes) {
-      if (box === av || box.contains(av) || av.contains(box)) {
+      if (
+        box === av ||
+        box.contains(av) ||
+        av.contains(box) ||
+        box.dataset.vpLayer === 'bg' ||
+        box.dataset.vpRegion === 'canvas'
+      ) {
         continue;
       }
       const hit = intersection(ar, rects.get(box) as Rect);

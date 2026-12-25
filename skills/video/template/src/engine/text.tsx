@@ -349,13 +349,21 @@ export const useTextFit = (o: FitOptions): TextFit =>
     [o.text, o.width, o.height, o.style.family, o.style.weight, o.style.lineHeight, o.style.letterSpacing, o.max, o.min, o.maxLines, o.balance],
   );
 
+/** 安全归一化强调词列表：兼容 string[]、单个 string，安全忽略 boolean/null/数字等异常输入 */
+export const normalizeEmphasis = (words: unknown): string[] => {
+  if (Array.isArray(words)) {
+    return words.filter((w): w is string => typeof w === 'string' && w.length > 0);
+  }
+  if (typeof words === 'string' && words.length > 0) {
+    return [words];
+  }
+  return [];
+};
+
 /** 在全文中找出强调词的字符区间 */
-const emphasisRanges = (text: string, words: string[] | undefined): Array<[number, number]> => {
+const emphasisRanges = (text: string, words: unknown): Array<[number, number]> => {
   const out: Array<[number, number]> = [];
-  for (const w of words ?? []) {
-    if (!w) {
-      continue;
-    }
+  for (const w of normalizeEmphasis(words)) {
     let pos = text.indexOf(w);
     while (pos >= 0) {
       out.push([pos, pos + w.length]);
@@ -376,8 +384,8 @@ export type TextBlockProps = {
   align?: 'left' | 'center' | 'right';
   valign?: 'top' | 'center' | 'bottom';
   color: string;
-  /** 强调词与强调色（只改颜色，不改字重，保证测量准确） */
-  emphasis?: string[];
+  /** 强调词与强调色（只改颜色，不改字重，保证测量准确；兼容单字符串或字符串数组） */
+  emphasis?: string | string[];
   emphasisColor?: string;
   /** 版面检测里的名字 */
   name?: string;

@@ -23,8 +23,8 @@ from .jsonutil import load_json, write_json, write_text
 from .media import VideoInfo, ffmpeg, mean_volume_db, video_info
 from .paths import Project
 from .pipeline import ensure_project_assets, render_transcript
-from .textproc import word_boundaries
-from .timing import Word, tokens_for_sentence
+from .textproc import word_boundaries_batch
+from .timing import Word, split_tokens_by_boundaries, tokens_for_sentence
 
 PARAGRAPH_GAP_SEC = 1.5
 PROOF_NOTE = "只改 text（错字、标点、专有名词写法），不要改 id 和 asr；整段不要就把 drop 设为 true。时间来自识别结果，不用也不能手调。"
@@ -144,11 +144,17 @@ def build(project: Project, *, log=log_default) -> dict:
 
     fps = info.fps if info.fps > 0 else 30.0
     timing: dict[str, int] = {}
+    bounds_map = word_boundaries_batch([text for _, _, text in kept])
     for pid, seg, text in kept:
+        b = bounds_map.get(text)
         words = [Word(w["text"], float(w["start"]), float(w["end"])) for w in seg["words"]]
-        tokens, kind, _info = tokens_for_sentence(text, seg["text"], words or None, (float(seg["start"]), float(seg["end"])), kind_when_matched="whisper")
+        tokens, kind, _info = tokens_for_sentence(
+            text, seg["text"], words or None, (float(seg["start"]), float(seg["end"])),
+            kind_when_matched="whisper", boundaries=b,
+        )
+        tokens = split_tokens_by_boundaries(tokens, b)
         timing[kind] = timing.get(kind, 0) + 1
-        sentences.append(cap_mod.CapSentence(pid, text, tokens, word_tokens=False, boundaries=word_boundaries(text)))
+        sentences.append(cap_mod.CapSentence(pid, text, tokens, word_tokens=False, boundaries=b))
 
     blocks = cap_mod.build_blocks(sentences, cfg["captions"], fps) if cfg["captions"]["enabled"] else []
     cap_errs = cap_mod.check_blocks(blocks, sentences, cfg["captions"]) if blocks else []

@@ -155,7 +155,7 @@ export const Text: React.FC<{
   color: string;
   align?: 'left' | 'center' | 'right';
   valign?: 'top' | 'center' | 'bottom';
-  emphasis?: string[];
+  emphasis?: string | string[];
   emphasisColor?: string;
   name?: string;
   opacity?: number;

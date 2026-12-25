@@ -70,14 +70,24 @@ export const useActiveSentenceIndex = (): number => {
 };
 
 /**
- * 逐项出现的时刻：第 k 项优先用 cueIds[k] 指定的提示点，其次用第 k 句开始念的帧，
- * 再没有就在镜头前 60% 的时长里均匀排开。用于要点、步骤、图例等“随口播逐个出现”的元素。
+ * 计算逐项出现的帧号（纯函数，便于单测与确定性复用）：
+ * - 若提供了任意显式提示点（cueIds）：先解析所有显式锚点（不存在则报错）；
+ *   若 cueIds[0] 未指定（undefined/null），强制锚定到第 0 帧（兼容 CodeBuild 等首项即显示的场景）；
+ *   其余缺失项在相邻显式锚点之间严格单调线性插值，尾部缺失项从最后锚点单调分布至镜头尾段。
+ * - 若完全未提供显式提示点：优先对齐第 k 句开讲前 0.15s，超出句子数的尾部项单调分布至镜头尾段。
  */
-export const useRevealFrames = (count: number, cueIds?: Array<string | undefined | null>): number[] => {
-  const shot = useShot();
-  const { fps } = useVideoConfig();
-  const out: number[] = [];
+export const resolveRevealFrames = (
+  shot: Pick<ShotData, 'id' | 'cues' | 'sentences' | 'durationInFrames'>,
+  fps: number,
+  count: number,
+  cueIds?: Array<string | undefined | null>,
+): number[] => {
+  if (count <= 0) {
+    return [];
+  }
   const lead = Math.round(0.15 * fps);
+  const anchors: Array<number | null> = new Array(count).fill(null);
+  let hasExplicit = false;
   for (let k = 0; k < count; k++) {
     const cue = cueIds?.[k];
     if (cue) {
@@ -85,14 +95,74 @@ export const useRevealFrames = (count: number, cueIds?: Array<string | undefined
       if (f === undefined) {
         throw new Error(`镜头 ${shot.id} 没有提示点 ${cue}`);
       }
-      out.push(f);
-    } else if (k < shot.sentences.length) {
-      out.push(Math.max(0, shot.sentences[k].startFrame - lead));
-    } else {
-      out.push(Math.round((shot.durationInFrames * 0.6 * k) / Math.max(1, count)));
+      anchors[k] = f;
+      hasExplicit = true;
     }
   }
+
+  if (hasExplicit) {
+    if (anchors[0] === null) {
+      anchors[0] = 0;
+    }
+  } else {
+    for (let k = 0; k < count && k < shot.sentences.length; k++) {
+      const f = Math.max(0, shot.sentences[k].startFrame - lead);
+      const prev = k > 0 ? anchors[k - 1] : null;
+      anchors[k] = prev !== null ? Math.max(prev, f) : f;
+    }
+    if (anchors[0] === null) {
+      // 无显式锚点且无句子时，按镜头前 60% 均匀排开
+      return Array.from({ length: count }, (_, k) => Math.round((shot.durationInFrames * 0.6 * k) / Math.max(1, count)));
+    }
+  }
+
+  const out: number[] = new Array(count).fill(0);
+  const anchorIdx: number[] = [];
+  for (let k = 0; k < count; k++) {
+    if (anchors[k] !== null) {
+      out[k] = anchors[k] as number;
+      anchorIdx.push(k);
+    }
+  }
+
+  // 相邻显式/句子锚点之间单调线性插值
+  for (let a = 0; a < anchorIdx.length - 1; a++) {
+    const lo = anchorIdx[a];
+    const hi = anchorIdx[a + 1];
+    const leftVal = out[lo];
+    const rightVal = Math.max(leftVal, out[hi]);
+    const span = hi - lo;
+    for (let k = lo + 1; k < hi; k++) {
+      out[k] = Math.round(leftVal + ((rightVal - leftVal) * (k - lo)) / span);
+    }
+  }
+
+  // 最后一个锚点之后的尾部缺失项：在 (lastVal, tailEnd] 单调递增分布
+  const lastIdx = anchorIdx[anchorIdx.length - 1];
+  if (lastIdx < count - 1) {
+    const lastVal = out[lastIdx];
+    const preferredEnd = Math.min(
+      Math.max(0, shot.durationInFrames - Math.round(0.4 * fps)),
+      Math.round(shot.durationInFrames * 0.82),
+    );
+    const tailEnd = lastVal < preferredEnd ? preferredEnd : Math.max(lastVal, shot.durationInFrames - 1);
+    const rem = count - 1 - lastIdx;
+    for (let k = lastIdx + 1; k < count; k++) {
+      out[k] = Math.round(lastVal + ((tailEnd - lastVal) * (k - lastIdx)) / rem);
+    }
+  }
+
   return out;
+};
+
+/**
+ * 逐项出现的时刻：支持全量或部分 cueIds（缺失项在相邻锚点间单调插值，绝不倒置）；
+ * 没传 cueIds 时依次对齐各句开讲前 0.15s 并单调排开。
+ */
+export const useRevealFrames = (count: number, cueIds?: Array<string | undefined | null>): number[] => {
+  const shot = useShot();
+  const { fps } = useVideoConfig();
+  return resolveRevealFrames(shot, fps, count, cueIds);
 };
 
 /** 句子里某段文字开始念的帧（相对镜头），找不到返回 undefined */

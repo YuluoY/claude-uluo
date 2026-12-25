@@ -12,6 +12,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 # ─── 默认样式 ───────────────────────────────────────────────
@@ -322,36 +323,44 @@ def export_image(diagram: str, output: str, scale: int = 2,
     background: CSS 颜色值或 "transparent"。为 None 时从主题自动推断。
     transparent: True 时强制透明背景（覆盖 background 参数）。
     """
-    tmp = Path("/tmp/mermaid-export.mmd")
-    tmp.write_text(diagram, encoding="utf-8")
-
     if background is None:
         background = _resolve_export_background(transparent=transparent)
     elif transparent:
         background = "transparent"
 
-    cmd = ["mmdc", "-i", str(tmp), "-o", output, "-b", background, "-s", str(scale)]
-    if width:
-        cmd.extend(["-w", str(width)])
-    if height:
-        cmd.extend(["-H", str(height)])
-
+    tmp: Path | None = None
     try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            suffix=".mmd",
+            prefix="mermaid-export-",
+            encoding="utf-8",
+            delete=False,
+        ) as f:
+            f.write(diagram)
+            tmp = Path(f.name)
+
+        cmd = ["mmdc", "-i", str(tmp), "-o", output, "-b", background, "-s", str(scale)]
+        if width:
+            cmd.extend(["-w", str(width)])
+        if height:
+            cmd.extend(["-H", str(height)])
+
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-        tmp.unlink(missing_ok=True)
         if result.returncode != 0:
             return {"success": False, "error": result.stderr.strip() or "mmdc 导出失败"}
         return {"success": True, "output": output}
     except FileNotFoundError:
-        tmp.unlink(missing_ok=True)
         return {
             "success": False,
             "error": "mmdc 未安装",
             "fix": "npm install -g @mermaid-js/mermaid-cli && npx puppeteer browsers install chrome"
         }
     except subprocess.TimeoutExpired:
-        tmp.unlink(missing_ok=True)
         return {"success": False, "error": "导出超时"}
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 # ─── 通用语法校验 ───────────────────────────────────────────

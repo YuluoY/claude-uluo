@@ -15,7 +15,9 @@ from dataclasses import dataclass
 from typing import Optional
 
 from .errors import VPError
+from .sfx import collect_sfx_events
 from .storyboard import Cue, Sentence, Shot, Storyboard, find_occurrence
+from .textproc import word_boundaries_batch
 from .timing import Token, Word, tokens_for_sentence
 from .tts import SentenceAudio
 
@@ -44,7 +46,14 @@ def _snap(t: float, fps: int) -> float:
     return _frame(t, fps) / fps
 
 
-def place_sentence(s: Sentence, a: SentenceAudio, start: float, cfg: dict) -> Placed:
+def place_sentence(
+    s: Sentence,
+    a: SentenceAudio,
+    start: float,
+    cfg: dict,
+    *,
+    boundaries: Optional[set[int]] = None,
+) -> Placed:
     p = cfg["pacing"]
     if a.engine == "none":
         clip_start, clip_end = 0.0, a.duration
@@ -56,7 +65,9 @@ def place_sentence(s: Sentence, a: SentenceAudio, start: float, cfg: dict) -> Pl
     words = None
     if a.words:
         words = [Word(w.text, start + w.start - clip_start, start + w.end - clip_start) for w in a.words]
-    tokens, timing, info = tokens_for_sentence(s.text, s.say, words, speech, kind_when_matched=a.timing)
+    tokens, timing, info = tokens_for_sentence(
+        s.text, s.say, words, speech, kind_when_matched=a.timing, boundaries=boundaries,
+    )
     if a.timing == "reading":
         timing = "reading"
     return Placed(s, a, start, end, clip_start, clip_end, speech, tokens, timing, info)
@@ -121,6 +132,7 @@ def build_timeline(
     fps = cfg["video"]["fps"]
     pace = cfg["pacing"]
     clip_durations = clip_durations or {}
+    bounds_map = word_boundaries_batch([s.text for s in sb.sentences])
 
     placed: dict[str, Placed] = {}
     shot_rows: list[dict] = []
@@ -136,7 +148,7 @@ def build_timeline(
             for k, s in enumerate(sh.sentences):
                 if s.id not in audios:
                     raise VPError(f"句子 {s.id} 没有配音结果")
-                pl = place_sentence(s, audios[s.id], _snap(t, fps), cfg)
+                pl = place_sentence(s, audios[s.id], _snap(t, fps), cfg, boundaries=bounds_map.get(s.text))
                 placed[s.id] = pl
                 last_end = pl.end
                 if k < len(sh.sentences) - 1:
@@ -178,6 +190,7 @@ def build_timeline(
     shots_full: list[dict] = []
     shots_compact: list[dict] = []
     sentences_full: list[dict] = []
+    cue_times: dict[tuple[str, str], float] = {}
     for i, row in enumerate(shot_rows):
         sh: Shot = row["shot"]
         f0 = froms[i]
@@ -198,6 +211,7 @@ def build_timeline(
             pl = placed[s.id]
             for c in s.cues:
                 t = cue_time(pl, c)
+                cue_times[(sh.id, c.id)] = t
                 cues_full[c.id] = {"sentenceId": s.id, "time": round(t, 4), "frame": _frame(t, fps) - f0}
                 cues_compact[c.id] = _frame(t, fps) - f0
             steps.extend(sentence_steps(pl))
@@ -248,6 +262,8 @@ def build_timeline(
             "chapter": sh.chapter,
             "from": f0,
             "durationInFrames": dur_frames,
+            "fullBleed": sh.full_bleed,
+            "chrome": sh.chrome,
             "transition": {"type": tr_type, "durationInFrames": tr_frames},
             "source": source,
         }
@@ -269,6 +285,8 @@ def build_timeline(
         })
 
     chapters = chapters_of(shots_full, fps)
+    shot_starts = [f / fps for f in froms]
+    sfx_events = collect_sfx_events(cfg, sb, shot_starts, cue_times, total_frames / fps)
     full = {
         "version": TIMELINE_VERSION,
         "fps": fps,
@@ -280,6 +298,7 @@ def build_timeline(
         "chapters": chapters,
         "shots": shots_full,
         "sentences": sentences_full,
+        "sfx": sfx_events,
     }
     compact = {
         "fps": fps,
@@ -291,7 +310,7 @@ def build_timeline(
         "chapters": [{"title": c["title"], "startFrame": c["startFrame"], "endFrame": c["endFrame"]} for c in chapters],
         "shots": shots_compact,
     }
-    return {"full": full, "compact": compact, "placed": placed}
+    return {"full": full, "compact": compact, "placed": placed, "sfx": sfx_events}
 
 
 def chapters_of(shots: list[dict], fps: int) -> list[dict]:

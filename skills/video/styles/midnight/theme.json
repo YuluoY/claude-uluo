@@ -1,6 +1,6 @@
 {
   "name": "midnight",
-  "description": "深色科技：深靛蓝柔光背景、毛玻璃卡片、冷蓝强调，适合技术讲解、产品介绍",
+  "description": "深色编辑：深石板蓝微环境光、克制毛玻璃卡片、冷蓝强调，适合技术讲解、产品介绍",
   "dark": true,
   "colors": {
     "bg": "#0B1020",
@@ -20,16 +20,16 @@
     "type": "mesh",
     "colors": [
       "#0B1020",
-      "#2B3A8C",
-      "#7A3E9D"
+      "#1B2B4B",
+      "#142038"
     ],
-    "opacity": 0.55
+    "opacity": 0.15
   },
   "decor": {
-    "motif": "orbs",
-    "grain": 0.05,
+    "motif": "none",
+    "grain": 0.04,
     "accentBar": "none",
-    "sectionNumber": true,
+    "sectionNumber": false,
     "frame": false
   },
   "chrome": {

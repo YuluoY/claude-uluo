@@ -67,7 +67,14 @@ def write_silence(out: Path, *, sample_rate: int, channels: int, total_sec: floa
     write_narration([], out, sample_rate=sample_rate, channels=channels, total_sec=total_sec)
 
 
-def mix_signature(project: Project, cfg: dict, narration_sig: str, total_sec: float) -> str:
+def mix_signature(
+    project: Project,
+    cfg: dict,
+    narration_sig: str,
+    total_sec: float,
+    *,
+    sfx_sig: Optional[str] = None,
+) -> str:
     a = cfg["audio"]
     bgm = a["bgm"]
     bgm_hash = None
@@ -75,7 +82,8 @@ def mix_signature(project: Project, cfg: dict, narration_sig: str, total_sec: fl
         bgm_hash = sha256_file(resolve_in_project(project, bgm["file"], what="audio.bgm.file"))
     return sha256_json({
         "narration": narration_sig, "gain": a["gainDb"], "loud": a["loudness"], "bgm": bgm, "bgmHash": bgm_hash,
-        "sr": a["sampleRate"], "ch": a["channels"], "total": round(total_sec, 5), "v": 2,
+        "sfx": a.get("sfx"), "sfxSig": sfx_sig,
+        "sr": a["sampleRate"], "ch": a["channels"], "total": round(total_sec, 5), "v": 3,
     })
 
 
@@ -88,14 +96,28 @@ def _bgm_chain(bgm: dict, total_sec: float) -> str:
     return ",".join(parts)
 
 
-def write_mix(project: Project, cfg: dict, narration: Path, out: Path, *, total_sec: float, has_voice: bool) -> None:
+def write_mix(
+    project: Project,
+    cfg: dict,
+    narration: Path,
+    out: Path,
+    *,
+    total_sec: float,
+    has_voice: bool,
+    sfx: Optional[Path] = None,
+) -> None:
     a = cfg["audio"]
     sr, ch = a["sampleRate"], a["channels"]
     bgm = a["bgm"]
+    has_bgm = bool(bgm["file"])
+    has_sfx = sfx is not None and sfx.is_file()
     fmt = f"aformat=sample_fmts=fltp:sample_rates={sr}:channel_layouts={'stereo' if ch == 2 else 'mono'}"
+    pan = "stereo|c0=c0+c2|c1=c1+c3" if ch == 2 else "mono|c0=c0+c1"
 
     inputs = ["-i", str(narration)]
-    if bgm["file"]:
+    next_idx = 1
+    bgm_idx: Optional[int] = None
+    if has_bgm:
         bgm_path = resolve_in_project(project, bgm["file"], what="audio.bgm.file")
         if not bgm_path.is_file():
             raise VPError(f"找不到 BGM：{bgm['file']}")
@@ -103,21 +125,31 @@ def write_mix(project: Project, cfg: dict, narration: Path, out: Path, *, total_
             inputs = inputs + ["-stream_loop", "-1", "-i", str(bgm_path)]
         else:
             inputs = inputs + ["-i", str(bgm_path)]
+        bgm_idx = next_idx
+        next_idx += 1
+
+    sfx_idx: Optional[int] = None
+    if has_sfx:
+        inputs = inputs + ["-i", str(sfx)]
+        sfx_idx = next_idx
+        next_idx += 1
 
     graph: list[str] = [f"[0:a]{fmt},volume={a['gainDb']}dB[voice]"]
-    if bgm["file"]:
-        graph.append(f"[1:a]{fmt},{_bgm_chain(bgm, total_sec)},apad=whole_dur={total_sec:.6f}[bgm]")
+    last = "[voice]"
+    if bgm_idx is not None:
+        graph.append(f"[{bgm_idx}:a]{fmt},{_bgm_chain(bgm, total_sec)},apad=whole_dur={total_sec:.6f}[bgm]")
         if bgm["duck"] and has_voice:
             graph.append("[voice]asplit=2[v1][vsc]")
             graph.append(f"[bgm][vsc]sidechaincompress=threshold=0.02:ratio={bgm['duckRatio']}:attack=20:release=400[ducked]")
             voice_label, bgm_label = "[v1]", "[ducked]"
         else:
             voice_label, bgm_label = "[voice]", "[bgm]"
-        pan = "stereo|c0=c0+c2|c1=c1+c3" if ch == 2 else "mono|c0=c0+c1"
         graph.append(f"{voice_label}{bgm_label}amerge=inputs=2,pan={pan}[mixed]")
         last = "[mixed]"
-    else:
-        last = "[voice]"
+    if sfx_idx is not None:
+        graph.append(f"[{sfx_idx}:a]{fmt},atrim=0:{total_sec:.6f},asetpts=PTS-STARTPTS,apad=whole_dur={total_sec:.6f}[sfx]")
+        graph.append(f"{last}[sfx]amerge=inputs=2,pan={pan}[with_sfx]")
+        last = "[with_sfx]"
     graph.append(f"{last}atrim=0:{total_sec:.6f},asetpts=PTS-STARTPTS[pre]")
 
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -129,9 +161,12 @@ def write_mix(project: Project, cfg: dict, narration: Path, out: Path, *, total_
 
     loud = a["loudness"]
     final_filter = ""
-    if loud["enabled"] and has_voice:
+    if loud["enabled"] and (has_voice or has_bgm):
         measured = measure_loudnorm(work, loud["targetLufs"], loud["truePeakDb"], loud["lra"])
         final_filter = loudnorm_filter(measured, loud["targetLufs"], loud["truePeakDb"], loud["lra"])
+    elif has_sfx:
+        # 无配音且无 BGM、仅有微音效时，不拉升至 -16 LUFS，只加防削波限幅
+        final_filter = "alimiter=limit=0.95:attack=2:release=40"
     tmp = out.with_name(out.stem + ".tmp.wav")
     args = ["-y", "-i", str(work)]
     if final_filter:

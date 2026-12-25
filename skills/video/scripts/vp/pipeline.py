@@ -7,6 +7,8 @@
 """
 from __future__ import annotations
 
+import os
+import subprocess
 import sys
 from pathlib import Path
 from typing import Optional
@@ -15,6 +17,7 @@ from . import audio as audio_mod
 from . import captions as cap_mod
 from . import genres as genres_mod
 from . import remotion as rm
+from . import sfx as sfx_mod
 from . import styles as styles_mod
 from . import trace as trace_mod
 from . import tts as tts_mod
@@ -23,9 +26,10 @@ from .errors import VPError
 from .jsonutil import load_json, write_json, write_text
 from .layoutcheck import layout_errors
 from .media import duration_of
+from .narrative_qa import narrative_warnings
 from .paths import Project, resolve_in_project
 from .storyboard import Storyboard, check_traces, load_storyboard, render_script_md, scene_component_warnings
-from .textproc import word_boundaries
+from .textproc import word_boundaries_batch
 from .timeline import audio_placements, build_timeline
 
 
@@ -94,6 +98,39 @@ def ensure_project_assets(project: Project, cfg: dict) -> dict:
     return themes
 
 
+def _check_custom_scenes_tsc(project: Project, *, log=log_default) -> list[str]:
+    """自定义 TSX 类型安全网：存在用户自写 src/scenes/*.tsx 且已装 tsc 时自动运行 tsc --noEmit；
+    若尚未装包则返回温和非阻塞提醒，不阻断 check。
+    """
+    scenes_dir = project.root / "src" / "scenes"
+    if not scenes_dir.is_dir():
+        return []
+    custom_tsx = [f for f in sorted(scenes_dir.rglob("*.tsx")) if f.name != "index.ts"]
+    if not custom_tsx:
+        return []
+    tsc_bin = project.node_modules / ".bin" / ("tsc.cmd" if os.name == "nt" else "tsc")
+    if not tsc_bin.is_file():
+        names = ", ".join(project.rel(f) for f in custom_tsx[:3]) + (" …" if len(custom_tsx) > 3 else "")
+        return [
+            f"检测到自定义 TSX 场景（{names}）但尚未安装 node_modules，已跳过 TypeScript 类型检查；"
+            "建议先运行 `vp.py setup` 后再执行 `vp.py check` 以完成 TypeScript 类型检查"
+        ]
+    proc = subprocess.run(
+        [str(tsc_bin), "--noEmit"],
+        cwd=project.root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    if proc.returncode != 0:
+        out = "\n".join(x for x in (proc.stdout, proc.stderr) if x).strip().splitlines()
+        summary = "\n  ".join(out[:20]) if out else f"退出码 {proc.returncode}"
+        raise VPError(f"自定义 TSX 场景类型检查失败（tsc --noEmit）：\n  {summary}")
+    return []
+
+
 def check(project: Project, *, log=log_default) -> dict:
     """只校验，不合成：配置、分镜、场景注册、素材文件；并生成 script.md 供确认口播稿。"""
     cfg = load_project_config(project.config_path)
@@ -107,10 +144,12 @@ def check(project: Project, *, log=log_default) -> dict:
     if lerrs:
         raise VPError("版面预检不通过：\n  - " + "\n  - ".join(lerrs))
     warnings += lwarns
+    warnings += narrative_warnings(sb, project=project)
     if cfg["audio"]["bgm"]["file"]:
         p = resolve_in_project(project, cfg["audio"]["bgm"]["file"], what="audio.bgm.file")
         if not p.is_file():
             raise VPError(f"找不到 BGM：{cfg['audio']['bgm']['file']}")
+    warnings += _check_custom_scenes_tsc(project, log=log)
     old_tl = load_json(project.timeline_path) if project.timeline_path.is_file() else None
     write_text(project.script_md, render_script_md(sb, cfg, _timeline_if_current(old_tl, sb)))
     return {"shots": len(sb.shots), "sentences": len(sb.sentences), "warnings": warnings}
@@ -138,6 +177,7 @@ def build(project: Project, *, force_tts: bool = False, force_traces: bool = Fal
     if lerrs:
         raise VPError("版面预检不通过：\n  - " + "\n  - ".join(lerrs))
     warnings += lwarns
+    warnings += narrative_warnings(sb, project=project)
     state = load_state(project)
     rerun: list[str] = []
 
@@ -156,10 +196,13 @@ def build(project: Project, *, force_tts: bool = False, force_traces: bool = Fal
 
     has_voice = any(a.file is not None for a in audios.values())
     has_bgm = bool(cfg["audio"]["bgm"]["file"])
-    audio_src = "audio/mix.wav" if (has_voice or has_bgm) else None
-    tl = build_timeline(cfg, sb, audios, clip_durations=clip_durations, audio_src=audio_src)
-    full, compact, placed = tl["full"], tl["compact"], tl["placed"]
+    tl = build_timeline(cfg, sb, audios, clip_durations=clip_durations, audio_src=None)
+    full, compact, placed, sfx_events = tl["full"], tl["compact"], tl["placed"], tl["sfx"]
+    has_sfx = bool(sfx_events)
+    audio_src = "audio/mix.wav" if (has_voice or has_bgm or has_sfx) else None
+    compact["audio"] = audio_src
     total_sec = full["durationInFrames"] / full["fps"]
+    sfx_wav = sfx_mod.sfx_wav_path(project)
 
     if audio_src:
         placements = audio_placements(placed)
@@ -170,24 +213,45 @@ def build(project: Project, *, force_tts: bool = False, force_traces: bool = Fal
             state["narration"] = nsig
             state.pop("mix", None)
             rerun.append("配音拼接")
-        msig = audio_mod.mix_signature(project, cfg, nsig, total_sec)
+        ssig = None
+        if has_sfx:
+            ssig = sfx_mod.sfx_signature(sfx_events, cfg, total_sec)
+            if state.get("sfx") != ssig or not sfx_wav.is_file():
+                sfx_mod.write_sfx_track(
+                    project, sfx_events, sfx_wav,
+                    sample_rate=sr, channels=ch, total_sec=total_sec,
+                    volume_db=sfx_mod.default_sfx_cfg(cfg)["volumeDb"],
+                )
+                state["sfx"] = ssig
+                state.pop("mix", None)
+                rerun.append("微音效")
+        else:
+            sfx_wav.unlink(missing_ok=True)
+            state.pop("sfx", None)
+        msig = audio_mod.mix_signature(project, cfg, nsig, total_sec, sfx_sig=ssig)
         if state.get("mix") != msig or not project.mix_wav.is_file():
-            audio_mod.write_mix(project, cfg, project.narration_wav, project.mix_wav, total_sec=total_sec, has_voice=has_voice)
+            audio_mod.write_mix(
+                project, cfg, project.narration_wav, project.mix_wav,
+                total_sec=total_sec, has_voice=has_voice, sfx=sfx_wav if has_sfx else None,
+            )
             state["mix"] = msig
             rerun.append("混音")
     else:
-        for p in (project.narration_wav, project.mix_wav):
+        for p in (project.narration_wav, project.mix_wav, sfx_wav):
             p.unlink(missing_ok=True)
         state.pop("narration", None)
+        state.pop("sfx", None)
         state.pop("mix", None)
 
+    ordered_placed = sorted(placed.values(), key=lambda x: x.start)
+    bounds_map = word_boundaries_batch([p.sentence.text for p in ordered_placed])
     cap_sentences = [
         cap_mod.CapSentence(
             p.sentence.id, p.sentence.text, p.tokens,
             word_tokens=p.timing == "word",
-            boundaries=None if p.timing == "word" else word_boundaries(p.sentence.text),
+            boundaries=bounds_map.get(p.sentence.text),
         )
-        for p in sorted(placed.values(), key=lambda x: x.start)
+        for p in ordered_placed
     ]
     blocks = cap_mod.build_blocks(cap_sentences, cfg["captions"], cfg["video"]["fps"]) if cfg["captions"]["enabled"] else []
     cap_errs = cap_mod.check_blocks(blocks, cap_sentences, cfg["captions"]) if blocks else []

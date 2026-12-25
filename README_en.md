@@ -94,7 +94,7 @@ Invoke in Claude Code: `/diagram`
 |------|-------------|
 | natural-writing | Chinese de-AI writing & naturalness calibration with zero-dependency `scan.js` & `guard.js` |
 | diagram | Unified Mermaid + Matplotlib technical diagram compiler for docs, papers, and patents |
-| video | Script → narrated explainer video pipeline (Remotion, 17 visual themes, layout audit, TTS + ffmpeg mixing, external/cloud subtitle alignment) |
+| video | Bold editorial motion explainer video pipeline (v4.1) — borderless Remotion Stage + 7 editorial illustration primitives (`editorial-kit`) + 5 motion primitives, dynamic state-machine scenes, multi-asset CLI, procedural micro-SFX & tripod anti-drift/motion QA |
 | persona-forge | Distill real practitioners' decision frameworks and anti-patterns into portable persona skills (zero local AI models) |
 | html-proto | Zero-build standalone HTML/CSS interactive prototypes with semantic CSS tokens and `data-component` handoff annotations |
 | component-kit | Cross-project reusable UI component library contract (decoupled types, headless logic, host tokens, ARIA/keyboard a11y) |

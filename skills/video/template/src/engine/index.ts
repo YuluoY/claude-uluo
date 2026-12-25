@@ -1,6 +1,7 @@
 // 场景与类型包组件从这里取引擎能力：import { Slide, Box, Card, useSlide, … } from '../engine';
+export { AssetIcon, type AssetIconProps } from './AssetIcon';
 export { auditDom, LayoutProbe, type LayoutIssue } from './audit';
-export { ChapterBar, chapterSegments } from './ChapterBar';
+export { activeShotAt, ChapterBar, chapterSegments, resolveShotChrome } from './ChapterBar';
 export { CodeMorph, type CodeMorphProps } from './code/CodeMorph';
 export { CodePanel, codePanelHeight, fitCodeFontSize, type CodePanelProps } from './code/CodePanel';
 export { columns, highlighter, langOrText, THEMES as CODE_THEMES, tokenize } from './code/highlighter';
@@ -49,8 +50,24 @@ export {
   useImageSize,
   useRevealProgress,
 } from './kit';
-export { ease, fadeUp, lerp, mixColor, popIn, withAlpha } from './motion';
 export {
+  ease,
+  fadeUp,
+  lerp,
+  mixColor,
+  popIn,
+  useCameraPan,
+  useCountValue,
+  useDrawProgress,
+  useSoftFocus,
+  withAlpha,
+  type CameraPanOptions,
+  type CountValueResult,
+  type SoftFocusInput,
+  type SoftFocusResult,
+} from './motion';
+export {
+  resolveRevealFrames,
   ShotProvider,
   useActiveSentenceIndex,
   useCueFrame,
@@ -85,8 +102,55 @@ export {
   type SlideProps,
   type TitleLayout,
 } from './slide';
+export {
+  AnimatedPath,
+  approxCurveLength,
+  CameraRig,
+  curveControlPoint,
+  evalCubicBezier,
+  evalQuadBezier,
+  HighlighterWipe,
+  KineticText,
+  LiveMeter,
+  PacketFlow,
+  useVideoDurationFrames,
+  type AnimatedPathProps,
+  type CameraKeyframe,
+  type CameraRigProps,
+  type HighlighterVariant,
+  type HighlighterWipeProps,
+  type KineticTextProps,
+  type LiveMeterProps,
+  type LiveMeterTone,
+  type PacketFlowProps,
+  type PacketFlowStyle,
+  type Point2D,
+} from './motion-kit';
+export {
+  BigStamp,
+  BoldStream,
+  BoldToken,
+  BoldTrack,
+  DotCanvas,
+  editorialPalette,
+  editorialToneColors,
+  HeroEntity,
+  StageHeader,
+  type BigStampProps,
+  type BigStampSymbol,
+  type BoldStreamProps,
+  type BoldTokenProps,
+  type BoldTrackProps,
+  type DotCanvasProps,
+  type EditorialPalette,
+  type EditorialTone,
+  type HeroEntityProps,
+  type HeroEntityStatus,
+  type HeroEntityVariant,
+  type StageHeaderProps,
+} from './editorial-kit';
 export { useSceneText } from './sceneText';
-export { Stage, useCaptionReserve, useContentBox, useSafeInsets } from './Stage';
-export { atomize, FitText, fitText, fitTextGroup, TextBlock, textWidth, useTextFit, useTextFitGroup, wrapText, type GroupItem, type TextFit, type TextStyle } from './text';
+export { Stage, useCaptionReserve, useContentBox, useSafeInsets, useStage, type StageInfo, type StageProps } from './Stage';
+export { atomize, FitText, fitText, fitTextGroup, normalizeEmphasis, TextBlock, textWidth, useTextFit, useTextFitGroup, wrapText, type GroupItem, type TextFit, type TextStyle } from './text';
 export { fontStack, ThemeProvider, useTheme, useUnit } from './theme';
 export type * from './types';

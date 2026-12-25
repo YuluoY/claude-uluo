@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  AssetIcon,
   bodyStyle,
   Card,
   cardPadding,
@@ -18,11 +19,12 @@ import {
   useSlide,
   useTextFitGroup,
   useTitleLayout,
+  withAlpha,
 } from '../../engine';
 import type { Rect, SceneProps } from '../../engine';
 import { pad2, requireList } from './common';
 
-type CardItem = { title: string; text?: string; tag?: string };
+type CardItem = { title: string; text?: string; tag?: string; icon?: string };
 export type CardGridProps = { title?: string; cards: CardItem[]; at?: string[]; columns?: number; numbered?: boolean };
 
 const Body: React.FC<{ props: CardGridProps; frames: number[] }> = ({ props, frames }) => {
@@ -40,8 +42,10 @@ const Body: React.FC<{ props: CardGridProps; frames: number[] }> = ({ props, fra
   const innerW = cell.w - 2 * pad;
   const innerH = cell.h - 2 * pad;
   const numbered = props.numbered ?? true;
-  const hasTag = numbered || cards.some((c) => c.tag);
+  const hasIcon = cards.some((c) => Boolean(c.icon));
+  const hasTag = numbered || cards.some((c) => Boolean(c.tag)) || hasIcon;
   const badge = Math.round(theme.type.h3 * unit * 1.05);
+  const iconGap = Math.round(12 * unit);
   const tagH = hasTag ? badge : 0;
   const gap = g * 0.6;
   const hs = headingStyle(theme);
@@ -66,11 +70,15 @@ const Body: React.FC<{ props: CardGridProps; frames: number[] }> = ({ props, fra
   const progress = useRevealProgress(frames);
   const current = useCurrentIndex(frames);
   const [pt] = useRevealProgress([0]);
+  const previewBorder = `${Math.max(1, 1.5 * unit)}px dashed ${withAlpha(theme.colors.border, theme.dark ? 0.72 : 0.9)}`;
+  const pairIconSize = Math.min(badge, Math.max(Math.round(18 * unit), Math.floor(innerW - badge - iconGap)));
   return (
     <>
       <SceneTitle layout={t} text={props.title} reveal={pt} />
       {cards.map((c, i) => {
         const r = cells[i];
+        const p = progress[i] ?? 0;
+        const reached = p > 0.02;
         const on = i === current && n > 1;
         let y = 0;
         const tagRect = { x: 0, y, w: innerW, h: tagH };
@@ -78,15 +86,63 @@ const Body: React.FC<{ props: CardGridProps; frames: number[] }> = ({ props, fra
         const hRect = { x: 0, y, w: innerW, h: heads[i].height };
         y += headH + gap * 0.6;
         const bRect = { x: 0, y, w: innerW, h: texts[i].height };
+        const iconColor = !reached ? theme.colors.textMuted : on || n === 1 ? theme.colors.accent : theme.colors.text;
         return (
-          <Card key={i} rect={r} name={`card-${i + 1}`} reveal={progress[i]} motion="pop" padding={pad} accent={on ? theme.colors.accent : undefined}>
-            {c.tag ? (
-              <Label rect={tagRect} text={c.tag} size={labelSize(theme, unit, 0.9)} />
-            ) : numbered ? (
-              <NumberBadge rect={{ x: 0, y: 0, w: badge, h: badge }} text={pad2(i + 1)} active={on || current < 0 || n === 1} />
-            ) : null}
-            <TextBlock fit={heads[i]} text={c.title} style={hs} rect={hRect} color={theme.colors.text} />
-            {c.text ? <TextBlock fit={texts[i]} text={c.text} style={bs} rect={bRect} color={theme.colors.textMuted} /> : null}
+          <Card
+            key={i}
+            rect={r}
+            name={`card-${i + 1}`}
+            padding={pad}
+            accent={on ? theme.colors.accent : undefined}
+            style={{
+              opacity: 0.56 + 0.44 * p,
+              ...(!reached ? { border: previewBorder } : {}),
+              transform: `scale(${0.985 + 0.015 * p})`,
+            }}
+          >
+            <div data-vp-anim="1" style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - p) * 10 * unit}px)` }}>
+              {c.icon ? (
+                c.tag ? (
+                  <>
+                    <AssetIcon src={c.icon} size={badge} color={iconColor} framed style={{ position: 'absolute', left: 0, top: 0 }} />
+                    <Label
+                      rect={{ x: badge + iconGap, y: 0, w: Math.max(1, innerW - badge - iconGap), h: tagH }}
+                      text={c.tag}
+                      size={labelSize(theme, unit, 0.9)}
+                    />
+                  </>
+                ) : numbered ? (
+                  <>
+                    <NumberBadge
+                      rect={{ x: 0, y: 0, w: badge, h: badge }}
+                      text={pad2(i + 1)}
+                      active={reached && (on || current < 0 || n === 1)}
+                      muted={!reached}
+                    />
+                    <AssetIcon
+                      src={c.icon}
+                      size={pairIconSize}
+                      color={iconColor}
+                      framed
+                      style={{ position: 'absolute', left: badge + iconGap, top: Math.max(0, (tagH - pairIconSize) / 2) }}
+                    />
+                  </>
+                ) : (
+                  <AssetIcon src={c.icon} size={badge} color={iconColor} framed style={{ position: 'absolute', left: 0, top: 0 }} />
+                )
+              ) : c.tag ? (
+                <Label rect={tagRect} text={c.tag} size={labelSize(theme, unit, 0.9)} />
+              ) : numbered ? (
+                <NumberBadge
+                  rect={{ x: 0, y: 0, w: badge, h: badge }}
+                  text={pad2(i + 1)}
+                  active={reached && (on || current < 0 || n === 1)}
+                  muted={!reached}
+                />
+              ) : null}
+              <TextBlock fit={heads[i]} text={c.title} style={hs} rect={hRect} color={theme.colors.text} />
+              {c.text ? <TextBlock fit={texts[i]} text={c.text} style={bs} rect={bRect} color={theme.colors.textMuted} /> : null}
+            </div>
           </Card>
         );
       })}
@@ -95,7 +151,7 @@ const Body: React.FC<{ props: CardGridProps; frames: number[] }> = ({ props, fra
 };
 
 /**
- * 卡片网格：2–8 张卡片（标题 + 说明），按画幅自动排成最合适的行列，依次弹出，当前卡片描边高亮。
+ * 卡片网格：2–8 张卡片（标题 + 说明 + 可选图标），首帧即以柔和预告态稳定占位，随口播逐张亮起微浮激活。
  * 所有卡片同一字号；卡片高度按内容收紧后整组居中。tag 可替换左上角的序号。
  */
 export const CardGrid: React.FC<SceneProps<CardGridProps>> = ({ props }) => {

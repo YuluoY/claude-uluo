@@ -3,7 +3,7 @@ import { Box, headingStyle, Label, labelSize, mixColor, Slide, TextBlock, useCue
 import type { SceneProps } from '../../engine';
 import { byAspect, requireText } from './common';
 
-export type StatementProps = { text: string; emphasis?: string[]; at?: string; align?: 'center' | 'left'; kicker?: string };
+export type StatementProps = { text: string; emphasis?: string | string[]; at?: string; align?: 'center' | 'left'; kicker?: string };
 
 const Body: React.FC<{ props: StatementProps }> = ({ props }) => {
   const { frame, theme, unit } = useSlide();

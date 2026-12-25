@@ -1,7 +1,7 @@
 {
   "name": "video",
-  "version": "2.2.0",
-  "description": "口播稿 → 讲解视频工程管线：React/Remotion 逐帧画面（17 套风格、版面自动检测、章节进度条）+ 词级配音 + ffmpeg 混音验收，支持录屏外部字幕/在线转写对齐",
+  "version": "4.1.0",
+  "description": "粗线刊物动态讲解视频工程管线：无边框全画幅 Stage + 7 大粗线刊物插画原语（editorial-kit）+ 5 大动效原语 + 高动态内置状态机剧场 + 多素材 CLI + 程序化微音效 + 版面/防漂移/防死图 QA + 词级配音混音",
   "author": { "name": "claude-uluo" },
   "keywords": ["video", "remotion", "tts", "edge-tts", "subtitles", "explainer", "algorithm", "视频", "字幕", "讲解视频"],
   "license": "MIT",

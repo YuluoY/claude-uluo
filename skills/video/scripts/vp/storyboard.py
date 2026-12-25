@@ -25,6 +25,7 @@ class Cue:
     edge: str = "start"
     offset: float = 0.0
     step: Optional[int] = None
+    sfx: Optional[str] = None
 
 
 @dataclass
@@ -53,6 +54,9 @@ class Shot:
     min_duration: float
     duration: Optional[float]
     sentences: list[Sentence]
+    sfx: Optional[str] = None
+    full_bleed: bool = False
+    chrome: str = "auto"
 
     @property
     def trace_id(self) -> Optional[str]:
@@ -176,7 +180,10 @@ def parse_storyboard(data: dict, cfg: dict, *, project: Optional[Project] = None
                         errs.append(f"{cwhere}：用了 step，但镜头 source 不是带 props.trace 的场景")
                     if steps is not None and not steps[0] <= step <= steps[1]:
                         errs.append(f"{cwhere}：step {step} 不在本句 steps {list(steps)} 范围内")
-                cues.append(Cue(rc["id"], rc["at"], occ, rc.get("edge", "start"), float(rc.get("offsetSec", 0.0)), step))
+                cues.append(Cue(
+                    rc["id"], rc["at"], occ, rc.get("edge", "start"),
+                    float(rc.get("offsetSec", 0.0)), step, rc.get("sfx"),
+                ))
 
             sentences.append(Sentence(
                 id=sid, shot_id=raw["id"], index=g, text=text, say=say,
@@ -184,11 +191,18 @@ def parse_storyboard(data: dict, cfg: dict, *, project: Optional[Project] = None
             ))
             g += 1
 
+        if "fullBleed" in raw:
+            full_bleed = bool(raw["fullBleed"])
+        else:
+            full_bleed = src.get("type") == "scene" and src.get("component") == "FullBleedMedia"
+        chrome = str(raw.get("chrome", "auto"))
+
         shots.append(Shot(
             id=raw["id"], index=si, chapter=raw.get("chapter"), intent=raw["intent"].strip(),
             visual=raw["visual"].strip(), source=src, transition=raw.get("transition"),
             hold=float(raw.get("holdSec", 0.0)), min_duration=float(raw.get("minDurationSec", 0.0)),
-            duration=raw.get("durationSec"), sentences=sentences,
+            duration=raw.get("durationSec"), sentences=sentences, sfx=raw.get("sfx"),
+            full_bleed=full_bleed, chrome=chrome,
         ))
 
     if not any(sh.sentences for sh in shots) and cfg["voice"]["engine"] != "none":

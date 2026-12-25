@@ -79,6 +79,18 @@
             "fadeOutSec": { "description": "BGM 结尾淡出时长", "type": "number", "minimum": 0, "maximum": 30 },
             "loop": { "description": "BGM 比成片短时循环播放", "type": "boolean" }
           }
+        },
+        "sfx": {
+          "description": "程序化微音效：镜头切换、章节切换与提示点触发的轻柔音效（零外部依赖）",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "auto", "volumeDb", "minGapSec"],
+          "properties": {
+            "enabled": { "description": "是否启用程序化微音效", "type": "boolean" },
+            "auto": { "description": "是否自动为新章节首镜（warm-chime）、普通镜头切换（gentle-whoosh）和提示点（soft-click）挂接微音效", "type": "boolean" },
+            "volumeDb": { "description": "微音效基础音量（dB），建议 -24 到 -14，避免盖过人声", "type": "number", "minimum": -60, "maximum": 0 },
+            "minGapSec": { "description": "相邻两个微音效之间的最小间隔（秒），防止密集吵闹", "type": "number", "minimum": 0, "maximum": 10 }
+          }
         }
       }
     },
@@ -192,7 +204,7 @@
       "required": ["pageNumber", "header", "sectionNumber", "watermark", "progressBar", "chapterBar"],
       "properties": {
         "pageNumber": { "description": "右上角页码，默认关闭；true 才画（还要主题 chrome.pageNumber 允许）。开了章节条且页码关闭时，不再预留空白页眉", "type": "boolean" },
-    "header": { "description": "页眉带：页码关掉后页眉是空白带，false 就不预留这块高度，内容整体上移", "type": "boolean" },
+    "header": { "description": "页眉带：默认关闭（无顶栏电影/编辑画幅）；开启且有页码/章节信息时才预留顶部高度", "type": "boolean" },
     "sectionNumber": { "description": "背景大号镜头序号（主题 decor.sectionNumber 开启时）；false 连它一起不画，画面只有章节刻度尺", "type": "boolean" },
     "watermark": {
           "type": "object",
@@ -225,7 +237,7 @@
           "additionalProperties": false,
           "required": ["enabled", "position", "style", "widths", "showProgress", "height", "tickPosition", "tickLength", "tickWidth", "tickColor", "tickColorIdle", "tickEvery", "rail", "railThickness", "railColor", "progressThickness", "progressColor", "trackColor", "labelGap", "labelAlign", "labelSize", "showLabels"],
           "properties": {
-            "enabled": { "description": "是否显示章节条", "type": "boolean" },
+            "enabled": { "description": "是否显示章节条（默认关闭；长教程如需章节刻度条请显式设为 true）", "type": "boolean" },
             "position": { "description": "贴着安全区上沿还是下沿（下沿时字幕整体上移）", "enum": ["top", "bottom"] },
             "style": { "description": "ruler 紧贴的刻度尺（连续轨尺 + 密排刻度 + 章节边界 + 游标，推荐）/ filled 实色格（当前章节强调色）/ outline 描边格 / underline 文字 + 下划进度线", "enum": ["ruler", "filled", "outline", "underline"] },
             "widths": { "description": "equal 等宽 / duration 按章节时长分宽（每格至少为平均宽度的 45%）", "enum": ["equal", "duration"] },
@@ -313,7 +325,11 @@
         "blackPixelThreshold": { "description": "blackdetect 的 pix_th：亮度低于此比例的像素算黑", "type": "number", "minimum": 0, "maximum": 1 },
         "freezeWarnSec": { "description": "画面静止超过多久报告（讲解视频允许短暂静止）", "type": "number", "exclusiveMinimum": 0, "maximum": 120 },
         "loudnessToleranceLu": { "description": "成片整体响度与 audio.loudness.targetLufs 的允许偏差", "type": "number", "minimum": 0.1, "maximum": 10 },
-        "stills": { "description": "验收时从成片每个镜头中点抽一帧到 renders/stills/final/", "type": "boolean" }
+        "stills": { "description": "验收时从成片每个镜头抽帧到 renders/stills/final/：true / mid 抽中点一帧，keyframes 抽首/中/末三帧，false 不抽", "enum": [true, false, "mid", "keyframes"] },
+        "motionSampleFps": { "description": "像素级画面动态率检测采样帧率（Hz），默认 4.0", "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+        "motionDiffThreshold": { "description": "像素级动态率检测的单像素灰度变化阈值（1–255），默认 8", "type": "integer", "minimum": 1, "maximum": 255 },
+        "motionMinChangedRatio": { "description": "判定单帧间隔发生有效动态的最小变化面积占比（0–1），默认 0.004", "type": "number", "minimum": 0, "maximum": 1 },
+        "staticShotWarnSec": { "description": "单镜头（时长 ≥ 4s）稳态窗口最长连续静止达到此秒数或动态率低于 15% 时发出 [static_ppt_detected] 告警，默认 4.0", "type": "number", "exclusiveMinimum": 0, "maximum": 60 }
       }
     },
     "cleanup": {

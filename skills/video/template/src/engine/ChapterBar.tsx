@@ -9,7 +9,35 @@ import { withAlpha } from './motion';
 import { bodyStyle } from './slide';
 import { textWidth } from './text';
 import { useTheme } from './theme';
-import type { Settings, Theme } from './types';
+import type { Settings, ShotData, Theme } from './types';
+
+/** 返回全局帧号 frame 对应的当前激活镜头（转场重叠时优先新镜头） */
+export const activeShotAt = (shots: ShotData[], frame: number): ShotData | null => {
+  for (let i = shots.length - 1; i >= 0; i--) {
+    const s = shots[i];
+    if (frame >= s.from && frame < s.from + s.durationInFrames) {
+      return s;
+    }
+  }
+  return null;
+};
+
+/** 决定当前镜头下全局叠加层（章节条/水印）的展示模式 */
+export const resolveShotChrome = (shot: ShotData | null): 'show' | 'scrim' | 'hidden' => {
+  if (!shot) {
+    return 'show';
+  }
+  if (shot.chrome === 'hidden') {
+    return 'hidden';
+  }
+  if (shot.chrome === 'scrim') {
+    return 'scrim';
+  }
+  if (shot.fullBleed) {
+    return 'hidden';
+  }
+  return 'show';
+};
 
 type Segment = { title: string; start: number; end: number };
 type Cfg = Settings['overlays']['chapterBar'];
@@ -163,13 +191,29 @@ const RulerBar: React.FC<{ bar: Rect; cells: Array<Rect & Segment>; u: number; t
 
 export const ChapterBar: React.FC = () => {
   const frame = useCurrentFrame();
-  const theme = useTheme();
-  const f = useFrameLayout(theme);
+  const baseTheme = useTheme();
+  const f = useFrameLayout(baseTheme);
   const cfg = settings.overlays.chapterBar;
   const segments = useMemo(chapterSegments, []);
-  if (!f.chapterBar || segments.length === 0) {
+  const shot = activeShotAt(timeline.shots, frame);
+  const chromeMode = resolveShotChrome(shot);
+  if (!f.chapterBar || segments.length === 0 || chromeMode === 'hidden') {
     return null;
   }
+  const isScrim = chromeMode === 'scrim';
+  const theme: Theme = isScrim
+    ? {
+        ...baseTheme,
+        dark: true,
+        colors: {
+          ...baseTheme.colors,
+          text: '#FFFFFF',
+          textMuted: '#D6DDF0',
+          accent: baseTheme.dark ? baseTheme.colors.accent : '#7AB0FF',
+          onAccent: '#0B1020',
+        },
+      }
+    : baseTheme;
   const bar = f.chapterBar;
   const u = f.unit;
   const ruler = cfg.style === 'ruler';
@@ -186,8 +230,26 @@ export const ChapterBar: React.FC = () => {
     x += w + gap;
     return c;
   });
+  const topBar = cfg.position !== 'bottom';
+  const scrimH = bar.h + Math.round(36 * u);
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      {isScrim ? (
+        <div
+          data-vp-ignore="1"
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: topBar ? 0 : undefined,
+            bottom: topBar ? undefined : 0,
+            height: scrimH,
+            background: topBar
+              ? 'linear-gradient(to bottom, rgba(8, 12, 22, 0.74) 0%, rgba(8, 12, 22, 0.36) 68%, rgba(8, 12, 22, 0) 100%)'
+              : 'linear-gradient(to top, rgba(8, 12, 22, 0.74) 0%, rgba(8, 12, 22, 0.36) 68%, rgba(8, 12, 22, 0) 100%)',
+          }}
+        />
+      ) : null}
       <div data-vp-box="chapter-bar" data-vp-region="canvas" data-vp-avoid="1" style={{ position: 'absolute', left: bar.x, top: bar.y, width: bar.w, height: bar.h }}>
         {ruler ? <RulerBar bar={bar} cells={cells} u={u} theme={theme} frame={frame} cfg={cfg} /> : <BoxesBar bar={bar} cells={cells} u={u} theme={theme} frame={frame} cfg={cfg} />}
       </div>

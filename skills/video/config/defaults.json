@@ -35,6 +35,12 @@
       "fadeInSec": 1.5,
       "fadeOutSec": 2.5,
       "loop": true
+    },
+    "sfx": {
+      "enabled": true,
+      "auto": true,
+      "volumeDb": -21,
+      "minGapSec": 0.45
     }
   },
   "voice": {
@@ -98,11 +104,11 @@
   "transition": { "type": "cut", "durationSec": 0.35 },
   "overlays": {
     "pageNumber": false,
-    "header": true,
-    "sectionNumber": true,
+    "header": false,
+    "sectionNumber": false,
     "watermark": { "enabled": false, "text": "", "image": null, "position": "top-right", "opacity": 0.6, "size": 28 },
     "progressBar": { "enabled": false, "position": "top", "height": 6, "showChapters": true },
-    "chapterBar": { "enabled": true, "position": "top", "style": "ruler", "widths": "duration", "showProgress": true, "height": 64, "tickPosition": "top", "tickLength": 22, "tickWidth": 2, "tickColor": "auto", "tickColorIdle": "auto", "tickEvery": 0, "rail": true, "railThickness": 2, "railColor": "auto", "progressThickness": 8, "progressColor": "auto", "trackColor": "auto", "labelGap": 10, "labelAlign": "center", "labelSize": 0, "showLabels": true }
+    "chapterBar": { "enabled": false, "position": "top", "style": "ruler", "widths": "duration", "showProgress": true, "height": 64, "tickPosition": "top", "tickLength": 22, "tickWidth": 2, "tickColor": "auto", "tickColorIdle": "auto", "tickEvery": 0, "rail": true, "railThickness": 2, "railColor": "auto", "progressThickness": 8, "progressColor": "auto", "trackColor": "auto", "labelGap": 10, "labelAlign": "center", "labelSize": 0, "showLabels": true }
   },
   "fonts": [],
   "cover": { "enabled": "auto", "aspect": "16:9" },
@@ -117,7 +123,11 @@
     "blackPixelThreshold": 0.05,
     "freezeWarnSec": 8,
     "loudnessToleranceLu": 1.5,
-    "stills": true
+    "stills": true,
+    "motionSampleFps": 4.0,
+    "motionDiffThreshold": 8,
+    "motionMinChangedRatio": 0.004,
+    "staticShotWarnSec": 4.0
   },
   "cleanup": { "removeNodeModules": true, "removeWorkDir": true, "removePreview": false }
 }

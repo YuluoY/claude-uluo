@@ -249,6 +249,153 @@ def detect_freeze(path: Path, min_sec: float) -> list[tuple[float, float]]:
     return out
 
 
+def _read_exact(stream, size: int) -> bytes:
+    """从管道流中读满 size 字节；到达 EOF 时返回已读字节（不足 size 表示结束）。"""
+    buf = bytearray()
+    while len(buf) < size:
+        chunk = stream.read(size - len(buf))
+        if not chunk:
+            break
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def measure_shot_motion(
+    video: Path,
+    shots: Sequence[dict],
+    *,
+    sample_fps: float = 4.0,
+    crop_y: tuple[float, float] = (0.08, 0.84),
+    diff_th: int = 8,
+    min_changed_ratio: float = 0.004,
+) -> list[dict]:
+    """像素级画面动态率检测：单次 ffmpeg 管道抽样灰度缩略帧（裁掉顶部章节条与底部字幕带），
+    统计每个镜头稳态窗口 [start + tr_sec + 0.5, end - 0.2] 的有效动态占比与最长连续静止秒数。
+    """
+    if sample_fps <= 0:
+        raise VPError(f"sample_fps 必须大于 0：{sample_fps}")
+    y0, y1 = float(crop_y[0]), float(crop_y[1])
+    if not (0.0 <= y0 < y1 <= 1.0):
+        raise VPError(f"crop_y 不合法：{crop_y}")
+    if not shots:
+        return []
+
+    w, h = 160, 90
+    frame_size = w * h
+    vf = f"fps={sample_fps:g},crop=iw:ih*{y1 - y0:.4f}:0:ih*{y0:.4f},scale={w}:{h},format=gray"
+    cmd = [
+        ffmpeg_bin(), "-hide_banner", "-nostdin", "-v", "error",
+        "-i", str(video), "-an", "-sn",
+        "-vf", vf, "-f", "rawvideo", "-pix_fmt", "gray", "-",
+    ]
+
+    intervals: list[tuple[float, float]] = []
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    stderr_bytes = b""
+    try:
+        assert proc.stdout is not None and proc.stderr is not None
+        prev: Optional[bytes] = None
+        frame_idx = 0
+        while True:
+            cur = _read_exact(proc.stdout, frame_size)
+            if len(cur) < frame_size:
+                break
+            if prev is not None:
+                if prev == cur:
+                    ratio = 0.0
+                else:
+                    changed = sum(1 for a, b in zip(prev, cur) if (a - b if a >= b else b - a) > diff_th)
+                    ratio = changed / frame_size
+                t_mid = (frame_idx - 0.5) / sample_fps
+                intervals.append((t_mid, ratio))
+            prev = cur
+            frame_idx += 1
+        proc.stdout.close()
+        stderr_bytes = proc.stderr.read()
+        proc.stderr.close()
+        rc = proc.wait()
+    except BaseException:
+        proc.kill()
+        proc.wait()
+        raise
+    finally:
+        for stream in (proc.stdout, proc.stderr):
+            if stream is not None and not stream.closed:
+                try:
+                    stream.close()
+                except OSError:
+                    pass
+
+    if rc != 0:
+        tail = "\n".join(stderr_bytes.decode("utf-8", "replace").strip().splitlines()[-10:])
+        raise VPError(f"画面动态率检测失败（退出码 {rc}）" + (f"：\n{tail}" if tail else ""))
+
+    dt = 1.0 / sample_fps
+    results: list[dict] = []
+    for sh in shots:
+        shot_id = str(sh["id"])
+        start = float(sh["start"])
+        end = float(sh["end"])
+        duration = max(0.0, end - start)
+        tr = sh.get("transition") or {}
+        if "durationSec" in tr and tr["durationSec"] is not None:
+            tr_sec = float(tr["durationSec"])
+        else:
+            tr_frames = int(tr.get("durationInFrames") or 0)
+            dur_frames = int(sh.get("durationInFrames") or 0)
+            shot_fps = (dur_frames / duration) if (duration > 0 and dur_frames > 0) else 30.0
+            tr_sec = tr_frames / shot_fps if shot_fps > 0 else 0.0
+
+        win_start = start + tr_sec + 0.5
+        win_end = end - 0.2
+        if win_end <= win_start:
+            results.append({
+                "shotId": shot_id,
+                "durationSec": round(duration, 3),
+                "windowSec": 0.0,
+                "samples": 0,
+                "activeRatio": 1.0,
+                "longestStaticSec": 0.0,
+                "meanChangedRatio": 0.0,
+            })
+            continue
+
+        win_ratios = [r for t_mid, r in intervals if win_start <= t_mid <= win_end]
+        if not win_ratios:
+            results.append({
+                "shotId": shot_id,
+                "durationSec": round(duration, 3),
+                "windowSec": round(win_end - win_start, 3),
+                "samples": 0,
+                "activeRatio": 1.0,
+                "longestStaticSec": 0.0,
+                "meanChangedRatio": 0.0,
+            })
+            continue
+
+        active_cnt = 0
+        cur_static = 0
+        max_static = 0
+        for r in win_ratios:
+            if r >= min_changed_ratio:
+                active_cnt += 1
+                cur_static = 0
+            else:
+                cur_static += 1
+                if cur_static > max_static:
+                    max_static = cur_static
+        results.append({
+            "shotId": shot_id,
+            "durationSec": round(duration, 3),
+            "windowSec": round(win_end - win_start, 3),
+            "samples": len(win_ratios),
+            "activeRatio": round(active_cnt / len(win_ratios), 4),
+            "longestStaticSec": round(max_static * dt, 3),
+            "meanChangedRatio": round(sum(win_ratios) / len(win_ratios), 5),
+        })
+    return results
+
+
 def extract_frame(video: Path, at_sec: float, out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg(

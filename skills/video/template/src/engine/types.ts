@@ -51,6 +51,8 @@ export type SentenceData = {
 
 export type StepMark = { step: number; frame: number };
 
+export type ShotChrome = 'auto' | 'scrim' | 'hidden';
+
 export type ShotData = {
   id: string;
   index: number;
@@ -67,7 +69,14 @@ export type ShotData = {
   cues: Record<string, number>;
   /** 算法步骤切换时刻（相对镜头起点），按帧号排序 */
   steps: StepMark[];
+  /** 全画幅无边框动态镜头：隐藏默认页眉与章节条/水印，字幕自动切高对比深色胶囊底 */
+  fullBleed?: boolean;
+  /** 叠加层显示策略：auto（默认）/ scrim（柔和暗底+白字）/ hidden（完全隐去） */
+  chrome?: ShotChrome;
 };
+
+/** 兼容别名：时间轴镜头数据 */
+export type TimelineShot = ShotData;
 
 export type ChapterData = { title: string; startFrame: number; endFrame: number };
 

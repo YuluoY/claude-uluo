@@ -12,6 +12,7 @@ from .textproc import (
     STRONG_END,
     WEAK_BREAK,
     align_display_to_say,
+    display_width,
     is_cjk,
     is_punct,
     is_space,
@@ -170,12 +171,57 @@ def estimate_tokens(display: str, span: tuple[float, float]) -> list[Token]:
     return _monotonic(tokens, span)
 
 
+def split_tokens_by_boundaries(tokens: list[Token], boundaries: Optional[set[int]]) -> list[Token]:
+    """按词边界拆分跨词粘连词元（如 edge-tts 吐出的 '成速度' → '成' + '速度'）。
+
+    ASCII 防误伤守卫：仅当切点左侧或右侧至少一侧为 CJK 字符时才执行拆分，
+    绝不拆开连续 ASCII/数字标识符（如 edge-tts、HTTP/2、v2.0、x86_64）。
+    """
+    if not tokens or not boundaries:
+        return list(tokens)
+    out: list[Token] = []
+    changed = False
+    for tok in tokens:
+        if len(tok.text) <= 1 or (tok.b - tok.a) != len(tok.text):
+            out.append(tok)
+            continue
+        cuts: list[int] = []
+        for p in sorted(boundaries):
+            if tok.a < p < tok.b:
+                local = p - tok.a
+                if is_cjk(tok.text[local - 1]) or is_cjk(tok.text[local]):
+                    cuts.append(p)
+        if not cuts:
+            out.append(tok)
+            continue
+        changed = True
+        points = [tok.a, *cuts, tok.b]
+        parts = [tok.text[p0 - tok.a : p1 - tok.a] for p0, p1 in zip(points, points[1:])]
+        weights = [max(0.5, display_width(part)) for part in parts]
+        total_w = sum(weights)
+        dur = max(0.0, tok.end - tok.start)
+        cum = 0.0
+        last_idx = len(parts) - 1
+        for idx, (p0, p1, part, w) in enumerate(zip(points, points[1:], parts, weights)):
+            sub_start = tok.start + dur * (cum / total_w)
+            cum += w
+            sub_end = tok.end if idx == last_idx else tok.start + dur * (cum / total_w)
+            out.append(Token(part, p0, p1, sub_start, sub_end))
+    if not changed:
+        return out
+    lo = min(t.start for t in tokens)
+    hi = max(t.end for t in tokens)
+    return _monotonic(out, (lo, hi))
+
+
 def tokens_for_sentence(
     display: str,
     say: str,
     words: Optional[list[Word]],
     span: tuple[float, float],
     kind_when_matched: str = "word",
+    *,
+    boundaries: Optional[set[int]] = None,
 ) -> tuple[list[Token], str, dict]:
     """词时间可用且覆盖率达标就用，否则退回按字数估算。返回（词元, 时间来源, 诊断信息）。"""
     info: dict = {}
@@ -184,6 +230,8 @@ def tokens_for_sentence(
         tokens, coverage = build_tokens(display, say, mapping, span)
         info = {"coverage": round(coverage, 3), "unmatchedWords": mapping.unmatched_words}
         if coverage >= MIN_WORD_COVERAGE and tokens:
+            if boundaries:
+                tokens = split_tokens_by_boundaries(tokens, boundaries)
             return tokens, kind_when_matched, info
     return estimate_tokens(display, span), "estimated", info
 

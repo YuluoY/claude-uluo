@@ -3,7 +3,7 @@
 // - 进度条贴着安全区的上沿或下沿，按章节分段（章节名由页眉显示）
 import React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { ChapterBar } from './ChapterBar';
+import { activeShotAt, ChapterBar, resolveShotChrome } from './ChapterBar';
 import { settings, timeline } from './data';
 import { type FrameLayout, useFrameLayout } from './layout';
 import { withAlpha } from './motion';
@@ -24,7 +24,7 @@ const watermarkBox = (f: FrameLayout, size: number, position: string): { top: nu
   return { top: stripTop + Math.max(0, (strip - size) / 2), height: Math.max(0, Math.min(size, strip)) };
 };
 
-const Watermark: React.FC = () => {
+const Watermark: React.FC<{ scrim?: boolean }> = ({ scrim = false }) => {
   const wm = settings.overlays.watermark;
   const theme = useTheme();
   const f = useFrameLayout(theme);
@@ -37,7 +37,19 @@ const Watermark: React.FC = () => {
         {wm.image ? (
           <Img src={staticFile(wm.image)} style={{ height, width: 'auto' }} />
         ) : (
-          <span style={{ fontFamily: fontStack(theme.fonts.body), fontSize: height * 0.9, lineHeight: 1, color: theme.colors.text, fontWeight: 600, whiteSpace: 'nowrap' }}>{wm.text}</span>
+          <span
+            style={{
+              fontFamily: fontStack(theme.fonts.body),
+              fontSize: height * 0.9,
+              lineHeight: 1,
+              color: scrim ? '#FFFFFF' : theme.colors.text,
+              textShadow: scrim ? '0 1px 6px rgba(0, 0, 0, 0.55)' : undefined,
+              fontWeight: 600,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {wm.text}
+          </span>
         )}
       </div>
     </AbsoluteFill>
@@ -72,10 +84,15 @@ const ProgressBar: React.FC = () => {
   );
 };
 
-export const Overlays: React.FC = () => (
-  <>
-    {settings.overlays.progressBar.enabled ? <ProgressBar /> : null}
-    {settings.overlays.chapterBar?.enabled && settings.mode === 'produce' ? <ChapterBar /> : null}
-    {settings.overlays.watermark.enabled ? <Watermark /> : null}
-  </>
-);
+export const Overlays: React.FC = () => {
+  const frame = useCurrentFrame();
+  const shot = activeShotAt(timeline.shots, frame);
+  const chromeMode = resolveShotChrome(shot);
+  return (
+    <>
+      {settings.overlays.progressBar.enabled ? <ProgressBar /> : null}
+      {settings.overlays.chapterBar?.enabled && settings.mode === 'produce' ? <ChapterBar /> : null}
+      {settings.overlays.watermark.enabled && chromeMode !== 'hidden' ? <Watermark scrim={chromeMode === 'scrim'} /> : null}
+    </>
+  );
+};

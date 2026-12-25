@@ -313,7 +313,12 @@ def cmd_qa(args) -> int:
     from .qa import run
 
     project = _project(args)
-    r = run(project, Path(args.video).resolve() if args.video else None, preview=args.preview)
+    r = run(
+        project,
+        Path(args.video).resolve() if args.video else None,
+        preview=args.preview,
+        keyframes=True if getattr(args, "keyframes", False) else None,
+    )
     human = f"验收：{'通过' if r['ok'] else '不通过'}（{len(r['errors'])} 个错误，{len(r['warnings'])} 个警告）"
     for e in r["errors"]:
         human += f"\n  x {e}"
@@ -321,6 +326,33 @@ def cmd_qa(args) -> int:
         human += f"\n  ! {w}"
     _emit(args, r, human)
     return 0 if r["ok"] else 1
+
+
+def cmd_asset(args) -> int:
+    from . import assets as assets_mod
+
+    project = _project(args)
+    sub = args.asset_cmd
+    if sub == "list":
+        entries = assets_mod.list_assets(project)
+        _emit(args, entries, assets_mod.format_asset_list(entries))
+        return 0
+    if sub == "icon":
+        entry = assets_mod.resolve_icon(project, args.query, color=args.color, out=args.out)
+    elif sub == "photo":
+        entry = assets_mod.resolve_photo(project, args.query, source=args.source, out=args.out)
+    elif sub == "meme":
+        entry = assets_mod.resolve_meme(project, args.query, out=args.out)
+    elif sub == "fetch":
+        entry = assets_mod.resolve_fetch(project, args.url, out=args.out)
+    elif sub == "diagram":
+        entry = assets_mod.resolve_diagram(
+            project, args.src_file, mode=args.mode, diagram_type=args.type, out=args.out,
+        )
+    else:
+        raise VPError(f"未知 asset 子命令：{sub}")
+    _emit(args, entry, assets_mod.format_resolved(entry))
+    return 0
 
 
 def cmd_cover(args) -> int:
@@ -436,7 +468,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--force", action="store_true")
     s.set_defaults(func=cmd_init)
 
+    def _add_common_flags(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--project", default=argparse.SUPPRESS, help="项目目录（默认从当前目录向上查找 video.config.json）")
+        sp.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="输出 JSON 结果")
+
     s = sub.add_parser("check", help="校验配置与分镜，生成 script.md（不配音）")
+    _add_common_flags(s)
     s.set_defaults(func=cmd_check)
 
     s = sub.add_parser("build", help="配音/转写 → 时间轴 → 混音 → 字幕 → 生成数据")
@@ -482,7 +519,51 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("qa", help="验收成片")
     s.add_argument("video", nargs="?")
     s.add_argument("--preview", action="store_true")
+    s.add_argument("--keyframes", action="store_true", help="每个镜头抽取首/中/末三帧关键帧")
+    _add_common_flags(s)
     s.set_defaults(func=cmd_qa)
+
+    sa = sub.add_parser("asset", help="多素材与图解获取：icon / photo / meme / fetch / diagram / list")
+    _add_common_flags(sa)
+    asub = sa.add_subparsers(dest="asset_cmd", required=True)
+
+    a_icon = asub.add_parser("icon", help="从 Iconify 拉取 SVG 图标并安全净化")
+    a_icon.add_argument("query", help="Iconify 标识（如 lucide:shield-check）或搜索关键词")
+    a_icon.add_argument("--color", default="auto", help="图标颜色（#RRGGBB 或 auto 使用项目主题强调色）")
+    a_icon.add_argument("--out", help="输出文件名（不含扩展名）")
+    _add_common_flags(a_icon)
+    a_icon.set_defaults(func=cmd_asset)
+
+    a_photo = asub.add_parser("photo", help="免密钥检索高质量实拍图（Wikimedia/Openverse，可选 Unsplash/Pexels/Pixabay）")
+    a_photo.add_argument("query", help="图片搜索关键词")
+    a_photo.add_argument("--source", choices=["auto", "wikimedia", "openverse", "unsplash", "pexels", "pixabay"], default="auto")
+    a_photo.add_argument("--out", help="输出文件名（不含扩展名）")
+    _add_common_flags(a_photo)
+    a_photo.set_defaults(func=cmd_asset)
+
+    a_meme = asub.add_parser("meme", help="检索经典梗图模板或动图（GIF/动图 WebP 自动转确定性 MP4）")
+    a_meme.add_argument("query", help="中英文情绪词或模板名（如 shocked / choice / 震惊）")
+    a_meme.add_argument("--out", help="输出文件名（不含扩展名）")
+    _add_common_flags(a_meme)
+    a_meme.set_defaults(func=cmd_asset)
+
+    a_fetch = asub.add_parser("fetch", help="安全下载远程图片/动图/SVG/视频 URL（含 SSRF/水印闸门与动图转 MP4）")
+    a_fetch.add_argument("url", help="http/https 资源链接")
+    a_fetch.add_argument("--out", help="输出文件名（不含扩展名）")
+    _add_common_flags(a_fetch)
+    a_fetch.set_defaults(func=cmd_asset)
+
+    a_diag = asub.add_parser("diagram", help="调用同仓 skills/diagram 渲染透明背景 PNG 图解")
+    a_diag.add_argument("src_file", help=".mmd / .yaml / .json 图解源文件")
+    a_diag.add_argument("--mode", choices=["auto", "mermaid", "layered", "generate"], default="auto")
+    a_diag.add_argument("--type", help="generate 模式下的图表类型（如 radar / sankey / quadrant）")
+    a_diag.add_argument("--out", help="输出文件名（不含扩展名）")
+    _add_common_flags(a_diag)
+    a_diag.set_defaults(func=cmd_asset)
+
+    a_list = asub.add_parser("list", help="列出 public/assets/manifest.jsonl 中已落盘素材")
+    _add_common_flags(a_list)
+    a_list.set_defaults(func=cmd_asset)
 
     s = sub.add_parser("cover", help="用背景图 + 标题合成封面（没有背景图时按配置跳过）")
     s.add_argument("--background")

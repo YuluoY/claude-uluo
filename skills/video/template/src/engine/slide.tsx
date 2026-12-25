@@ -31,8 +31,8 @@ export const monoStyle = (theme: Theme): TextStyle => ({ family: fontStack(theme
 // ---------- 上下文 ----------
 
 /** unit：场景里字号、部件尺寸的单位（短边 / 1080 × 画幅的文字放大系数） */
-type SlideCtx = { frame: FrameLayout; theme: Theme; unit: number };
-const SlideContext = createContext<SlideCtx | null>(null);
+export type SlideCtx = { frame: FrameLayout; theme: Theme; unit: number };
+export const SlideContext = createContext<SlideCtx | null>(null);
 
 /** 当前幻灯片的版面几何与风格。必须在 <Slide> 里使用 */
 export const useSlide = (): SlideCtx => {
@@ -130,7 +130,6 @@ const Motif: React.FC<{ theme: Theme; frame: FrameLayout }> = ({ theme, frame })
           {[0.2, 0.3, 0.4].map((k, i) => (
             <circle key={i} cx={cx} cy={cy} r={H * k} fill="none" stroke={withAlpha(border, 0.9 - i * 0.25)} strokeWidth={1.5 * u} />
           ))}
-          <circle cx={safe.x + W * 0.035} cy={safe.y + safe.h - H * 0.05} r={10 * u} fill={a} />
         </svg>
       );
     }
@@ -246,14 +245,14 @@ export const Decor: React.FC<{ theme: Theme; frame: FrameLayout; sectionNumber?:
         <div
           style={{
             position: 'absolute',
-            right: frame.width - (safe.x + safe.w) + (inner.x - safe.x) * 0.5,
-            top: inner.y + inner.h * 0.18,
+            right: frame.width - (safe.x + safe.w) + 24 * u,
+            bottom: frame.height - (safe.y + safe.h) + 16 * u,
             fontFamily: fontStack(theme.fonts.heading),
-            fontWeight: 900,
-            fontSize: frame.height * 0.42,
-            lineHeight: 1,
+            fontWeight: 800,
+            fontSize: Math.round(88 * u),
+            lineHeight: 0.9,
             color: withAlpha(theme.colors.text, theme.dark ? 0.035 : 0.04),
-            letterSpacing: '-0.04em',
+            letterSpacing: '-0.03em',
           }}
         >
           {sectionNumber}

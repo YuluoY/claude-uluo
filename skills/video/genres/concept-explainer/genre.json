@@ -1,9 +1,10 @@
 {
   "name": "concept-explainer",
   "title": "概念讲解",
-  "description": "通用讲解：片头、目录、章节页、要点、卡片、流程、对比、定义、数据（大数字/数据卡/柱状图）、时间线、图文、图片局部、代码片段、引用",
+  "description": "通用讲解与全画幅动态表达：片头、目录、章节页、要点、卡片、流程、对比、定义、数据（大数字/数据卡/柱状图）、时间线、图文、图片局部、代码片段、引用、热梗图、全画幅实拍聚焦（FullBleedMedia）、实时动画链路剧场（FlowCanvas）、分屏竞速（SplitRace）与终端/浏览器模拟舞台（AppStage）",
   "scenes": [
     "Agenda",
+    "AppStage",
     "BarChart",
     "BigNumber",
     "BulletList",
@@ -12,11 +13,15 @@
     "Compare",
     "Definition",
     "EventLine",
+    "FlowCanvas",
     "FlowSteps",
+    "FullBleedMedia",
     "ImageFocus",
     "ImageText",
+    "MemeCallout",
     "Quote",
     "Section",
+    "SplitRace",
     "StatGrid",
     "Statement",
     "TitleCard"

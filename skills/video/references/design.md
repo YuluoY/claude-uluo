@@ -69,22 +69,32 @@
 
 ## 风格
 
-风格 = `styles/<名字>/theme.json`（格式见 `styles/style.schema.json`，出处与授权见 `styles/README.md`）。字体全部是随项目安装的 npm 字体包（fontsource，OFL 授权），打包进渲染，Mac / Linux 渲染结果一致，不依赖系统字体、不联网。
+风格 = `styles/<名字>/theme.json`（格式见 `styles/style.schema.json`，出处与授权见 `styles/README.md`）。字体全部是随项目安装的 npm 字体包（fontsource，OFL 授权），打包进渲染，Mac / Linux 渲染结果一致，不依赖系统字体、不联网。内置共 **17 套**（实时完整列表见 `vp.py styles`），核心常用如下：
 
 | 风格 | 适合 | 标题 / 正文字体 |
 |---|---|---|
-| `paper`（默认） | 米白纸面、衬线标题、朱红强调：科普、人文、概念讲解 | Fraunces + 思源宋体 / 思源黑体 |
-| `midnight` | 深靛蓝柔光、毛玻璃卡片：技术讲解、产品介绍 | Inter / Inter + 思源黑体 |
-| `swiss` | 白底黑字、信号红、网格与几何块：观点、数据、结构化讲解 | Archivo Black / Inter |
-| `bold-signal` | 炭黑渐变、橙色色块、大号页码：观点输出、强节奏内容 | Archivo Black / Space Grotesk |
-| `electric` | 白底 + 电光蓝色带、描边卡片：产品、教程、干货清单 | Manrope / Manrope |
-| `botanical` | 近黑底、暖金柔光、衬线标题：故事、人文、品牌 | Cormorant + 思源宋体 / 思源黑体 |
-| `editorial` | 奶油纸、双线页眉、胭脂红：评论、历史、深度解读 | Fraunces + 思源宋体 / 思源黑体 |
-| `pastel` | 雾蓝底、白色大圆角卡片、彩色色签：轻松科普、生活方式 | Plus Jakarta Sans / 同 |
+| `editorial`（编辑风首选） | 奶油纸、双线页眉、胭脂红：科普、评论、历史、深度解读 | Fraunces + 思源宋体 / 思源黑体 |
+| `swiss`（结构数据首选） | 白底黑字、信号红、网格与几何块：观点、数据、结构化讲解 | Archivo Black / Inter |
+| `cobalt`（系统趋势首选） | 暖纸底、钴蓝强调、全程方格：趋势、系统机制、杂志式讲解 | Newsreader + 思源宋体 / DM Sans + 思源黑体 |
+| `paper`（默认） | 米白纸面、衬线标题、朱红强调：安静科普、人文、概念讲解 | Fraunces + 思源宋体 / 思源黑体 |
+| `midnight` | 深石板蓝微环境光（已收敛刺眼光斑）、克制毛玻璃卡片：技术讲解、产品介绍 | Inter / Inter + 思源黑体 |
 | `terminal` | GitHub 暗色、等宽标题、终端绿：编程、算法、命令行 | JetBrains Mono / 思源黑体 |
+| `electric` | 白底 + 电光蓝色带、描边卡片：产品、教程、干货清单 | Manrope / Manrope |
+| `bold-signal` | 炭黑渐变、橙色色块、超粗标题：观点输出、强节奏内容 | Archivo Black / Space Grotesk |
+| `botanical` | 近黑底、暖金柔光、衬线标题：故事、人文、品牌 | Cormorant + 思源宋体 / 思源黑体 |
+| `pastel` | 雾蓝底、白色大圆角卡片、彩色色签：轻松科普、生活方式 | Plus Jakarta Sans / 同 |
 | `neon` | 深海军蓝、青色洋红辉光、发光网格：科技前沿、游戏 | Syne / Inter |
 
-选风格：`vp.py stills --styles a,b,c` 出三套静帧给用户挑；选定写进 `video.config.json` 的 `style`。
+> 其余 6 套风格：`biennale`（双年展黄）、`capsule`（胶囊奶油）、`daisy-days`（雏菊日）、`forest`（森林编辑）、`notebook`（笔记本页）、`vellum`（羊皮纸墙）。
+
+### 去 AI 味视觉规则
+
+1. **按内容气质选风格，打破“技术 = 暗黑紫光”条件反射**：默认优先浅色克制编辑风（`editorial` / `swiss` / `cobalt` / `paper`），只有代码演示、命令行或确需暗调氛围时才选已收敛环境光的 `midnight` 或 `terminal`。
+2. **取消默认压字巨型背景水印**：`overlays.sectionNumber` 默认为 `false`（不再在画面背景叠巨型大号序号；即便显式开启，尺寸与不透明度也已大幅收敛，不抢主体）。`produce` 模式下烧录字幕默认取消厚重黑描边（浅色直接用主题字色，深色配柔和半透明胶囊底），仅 `footage` 实拍录屏保留高对比白字黑描边。
+3. **图文互补不复读**：主标题点题、正文给结构或证据、结论条给判断、底部字幕跟口播，严禁同屏三处重复同一句话，也严禁在 `Statement` 中把整句口播原文搬上屏（屏幕仅留 8–20 字提炼金句）。
+4. **视觉节奏与多样性**：≥ 3 镜的视频至少包含 1 个真实视觉/图解/素材/矢量图标镜头，避免连续 ≥ 3 个纯文字无图标镜头；`Compare` 仅在真正对立取舍时用 `badge: "vs"`，协作/互补分工设 `badge: "pair"` 或 `"none"`。`vp.py check` 与 `build` 内置叙事软告警（`no_visual_assets` / `text_wall_streak` / `narration_echo` / `duplicate_copy` / `compare_vs_hint`）自动提醒。
+
+选风格：`vp.py stills --styles editorial,swiss,cobalt` 出三套静帧对比；选定后写进 `video.config.json` 的 `style`。
 
 **新增或派生风格**：在项目里建 `styles/<名字>/theme.json`（复制一个最接近的改），`name` 与目录名一致，`vp.py build` 后可用。要求：
 
@@ -115,7 +125,7 @@
 
 | 参数 | 说明 |
 |---|---|
-| `enabled` | 开关（默认开；只用于 produce 模式。footage 忽略） |
+| `enabled` | 开关（默认 `false` 关闭，短平快科普无顶栏更干净；长教程按需设 `true`，只用于 produce 模式，footage 忽略） |
 | `position` | `top` 贴安全区上沿；`bottom` 贴下沿，字幕整体上移让开 |
 | `style` | `ruler` 刻度尺 / `filled` 色块 / `outline` 描边 / `underline` 只有下划线 |
 | `widths` | `duration`（默认）按章节时长，进度色块和正在播的章节对齐；`equal` 等宽。每章至少平均宽度的 45%，短章节名也放得下 |
@@ -151,10 +161,10 @@
 |---|---|---|
 | `overlays.chapterBar.showLabels` | `true` | 刻度尺上的章节名不画（进度色块与刻度保留） |
 | `overlays.pageNumber` | `false` | 右上角页码不画（默认就是关的；要画还得主题 `chrome.pageNumber` 允许） |
-| `overlays.header` | `true` | 页眉带整条不预留，内容区上边界跟着上移（页码关掉后就不会剩一条空带） |
-| `overlays.sectionNumber` | `true` | 背景里那个淡淡的大号镜头序号（主题 `decor.sectionNumber`）不画 |
+| `overlays.header` | `false` | 默认关闭，不预留页眉带，内容区充分利用顶部空间（设为 `true` 才恢复页眉） |
+| `overlays.sectionNumber` | `false` | 背景里淡淡的镜头序号水印默认关闭，消除压字干扰（需要时可设为 `true`，且需主题 `decor.sectionNumber` 允许） |
 
-只要"顶部刻度尺 + 干净画面"就三个都关：`pageNumber=false, header=false, sectionNumber=false`。
+短平快科普默认全画幅无顶栏（`chapterBar.enabled`、`header`、`pageNumber`、`sectionNumber` 均默认 `false`）；长教程需要“顶部刻度尺 + 干净画面”时，仅开启 `overlays.chapterBar.enabled: true` 即可。
 
 ## 画面文字总开关（sceneText）
 
