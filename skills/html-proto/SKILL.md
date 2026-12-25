@@ -38,9 +38,12 @@ license: MIT
    - 在 `:root`（及可选 `[data-theme="dark"]`）定义清晰的语义 CSS 变量（surface / text / border / accent / radius / spacing），所有组件样式引用 `var(--...)`。
 3. **工程交接标注（`data-component`）**：
    - 在每个核心可复用区块/控件根节点标注 `data-component="SearchBar"`、`data-component="FilterPills"`、`data-component="PreviewPane"` 等语义组件名（可选附 `data-state` 标示当前交互态），方便前端直接映射组件树。
-4. **真实可用交互 + 高审美上限**：
-   - 交互原型必须真能点（例如筛选、搜索过滤、Tab/主题切换、空状态切换），而非死图片；
-   - 保持视觉克制与清晰信息层级（避免默认紫色渐变、无意义霓虹发光或千篇一律的均等卡片墙）；强模型可在契约内自由发挥高水准版式与微交互。
+4. **信息优先级、渐进披露与空间容器选型**：
+   - **主次分明，拒绝全量平铺**：主画布只直显核心 20% 高频信息与唯一主动作，同决策点并行组块控制在 ≤4–5 组，优先靠留白与字阶区分层级而非堆砌等重卡片或冗余说明小字；
+   - **按打断度由低到高选空间载体**：补充明细优先**就地展开**（`<details>`/Inline）→ 极短只读释义用 **`hover+focus` Tooltip**（不含交互控件）→ 局部筛选/菜单/快览用 **点击 Popover**（锚定轻退）→ 需对照主画布上下文的详情/配置用 **Drawer / Sheet** → **仅高危确认或强聚焦流才用阻断 Modal**。
+5. **真实可用交互 + 高审美上限**：
+   - 交互原型必须真能点（例如筛选、搜索过滤、Tab/主题切换、抽屉/浮层开关、空状态切换），而非死图片；
+   - 保持视觉克制（避免默认紫色渐变、无意义霓虹发光或千篇一律的均等卡片墙）；强模型可在契约内自由发挥高水准版式与微交互。
 
 ## 确定性离线校验
 
@@ -57,10 +60,12 @@ node "<SKILL>/scripts/validate.mjs" <index.html或原型目录> --strict
 - **明确区分“交接原型”与“生产页面”**：若用户已在 React/Vue/Next.js 仓库里做正式页面开发或视觉改版，直接退出并交由 `impeccable`，不要硬写静态 HTML 覆盖工程代码。
 - **暗黑主题不是硬编码反色**：通过 `[data-theme="dark"]` 覆盖语义变量即可，确保正文与占位符在双主题下都具备清晰对比度（≥4.5:1）。
 - **窄屏不横向溢出**：使用响应式 Grid / Flex 与 `max-width` / `clamp()`，避免大像素固定宽度。
+- **核心信息不藏进纯 Hover**：Hover 仅用于桌面端只读微提示或非阻塞辅助显露，关键操作与校验规则须兼顾键盘 `:focus-visible` 与触屏点击可达。
 
 ## 按需查阅 references/
 
 | 文件 | 何时读取 |
 |---|---|
+| [references/disclosure-and-spatial.md](references/disclosure-and-spatial.md) | 信息优先级分层、渐进披露深度与 6 级空间容器（Inline/Tooltip/Popover/Drawer/Modal/Page）选型矩阵 |
 | [references/handoff-contract.md](references/handoff-contract.md) | `data-component` 命名规范、状态标注与多页蓝图组织建议 |
 | [references/token-skeleton.md](references/token-skeleton.md) | 轻量 `:root` + `[data-theme="dark"]` 语义 Token 起手骨架 |

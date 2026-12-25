@@ -45,10 +45,10 @@ license: MIT
    - 先检查工作区是否已有 `tokens.css` / 主题变量（如 `--brand-primary`、`--surface-elevated`、`--text-primary`）；
    - 样式必须消费宿主变量（`background: var(--brand-primary, ...)`），**绝不硬编码特定大厂配色覆盖宿主品牌**；
    - 三层样式分离思想：结构定位（布局/层级）与语义 Token（表面/前景色/边框/圆角）分离，避免在组件内部写死全局不可覆盖的 `!important` 或任意 `z-index: 9999`。
-3. **无障碍与键盘一等公民**：
-   - 弹层类（Dialog/Modal/Drawer）：必须提供 `role="dialog"`、`aria-modal="true"`、`aria-labelledby`/`aria-describedby`、`Escape` 键关闭、合理焦点落点与关闭还原；
-   - 选择/菜单/选项卡类：支持键盘方向键与 `Enter`/`Space` 激活，禁用态不接受误操作；
-   - 按钮与交互元素优先使用原生语义标签（`<button>`、`<dialog>`），少用可点击 `<div>`。
+3. **无障碍、键盘与浮层语义一等公民**：
+   - 模态/抽屉类（Dialog/Modal/Drawer）：阻断式提供 `role="dialog"`、`aria-modal="true"`、`aria-labelledby`/`aria-describedby`、`Escape` 关闭与焦点进入/归还；非阻断侧栏（Drawer）允许保留主画布交互上下文；
+   - 轻浮层区分职责：**Tooltip** 仅承载只读短释义（`hover + focus-visible` 触发、`role="tooltip"`、严禁内嵌交互控件）；**Popover** 承载轻量交互内容（`click` 触发、锚定源元素、支持点击外部与 `Escape` 轻退）；
+   - 选择/菜单/选项卡类：支持键盘方向键与 `Enter`/`Space` 激活，禁用态不接受误操作；交互元素优先原生语义标签（`<button>`、`<dialog>`、Popover API），少用可点击 `<div>`。
 4. **严格类型，零 `any`**：公开 Props/Emits/Slots/Expose 全量导出，可空性标在使用处，不依赖编译器私有宏锁死外部消费方的类型推导。
 5. **文档克制务实**：若项目需要文档，写清组件定位、核心 Props/Slots 表和 1–2 个最小可运行示例即可，不搞机械套节填空。
 
