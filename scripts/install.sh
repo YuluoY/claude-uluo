@@ -21,12 +21,17 @@ echo -e "${GREEN}✓${NC} marketplace 已注册"
 
 # ---- 全部安装 ----
 ALL=(
-  diagram-compiler
-  frontend-visual-qa
-  html-blueprint
-  uluo-spec-driven
-  uluo-web-standards
+  natural-writing
+  diagram
+  video
+  persona-forge
+  html-proto
+  component-kit
+  web-guard
+  spec-flow
   impeccable
+  modern-web-guidance
+  web-design-guidelines
   skill-creator
   memex
 )

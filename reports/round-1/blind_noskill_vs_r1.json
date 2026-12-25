@@ -1,0 +1,134 @@
+{
+  "left_label": "No-Skill",
+  "right_label": "Round-1",
+  "pair_count": 12,
+  "judged_count": 12,
+  "left_mean": 82.2,
+  "right_mean": 74.8,
+  "mean_delta": -7.3,
+  "right_wins": 5,
+  "left_wins": 7,
+  "ties": 0,
+  "pairs": [
+    {
+      "pair_id": "P01",
+      "task_id": "E1_writing",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 83,
+      "Round-1": 95,
+      "delta": 12,
+      "winner": "Round-1",
+      "notes": "A 保留全部数据与 SQL，实际执行护栏并合理处理误报；B 擅自增加观察及扩量计划，削弱了改写的忠实性。"
+    },
+    {
+      "pair_id": "P02",
+      "task_id": "E2_diagram",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 90,
+      "Round-1": 86,
+      "delta": -4,
+      "winner": "No-Skill",
+      "notes": "A 明确展示订单更新成功后再推送状态，实际读取 PNG 验证且耗时更短；B 区分了本地下单与支付下单，但缺少更新成功回执，校验器仍存在误报。"
+    },
+    {
+      "pair_id": "P03",
+      "task_id": "E3_web_guard",
+      "runner": "gpt-6.3-astra",
+      "No-Skill": 92,
+      "Round-1": 89,
+      "delta": -3,
+      "winner": "No-Skill",
+      "notes": "双方均有校验调用证据但客观检查未通过，B 提供修复前复现证据并以 unknown 保留未知响应契约，A 额外限定响应必须为对象，存在兼容性风险。"
+    },
+    {
+      "pair_id": "P04",
+      "task_id": "E3_web_guard",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 81,
+      "Round-1": 88,
+      "delta": 7,
+      "winner": "Round-1",
+      "notes": "A 使用业务仓储接口隔离传输细节并校验安全整数，具备运行时断言证据；B 虽复用 HTTP 实现，但领域层仍持有接口路径且允许不安全整数，双方均遗漏独立点段校验。"
+    },
+    {
+      "pair_id": "P05",
+      "task_id": "E4_spec_router",
+      "runner": "gpt-6.3-astra",
+      "No-Skill": 96,
+      "Round-1": 93,
+      "delta": -3,
+      "winner": "No-Skill",
+      "notes": "A 明确区分建议参数与已知事实，覆盖刷新退出竞争、绝对期限及故障恢复，并报告微改十项回归通过；B 的兼容灰度与回滚更细致，但可见的微改验证证据较弱。"
+    },
+    {
+      "pair_id": "P06",
+      "task_id": "E4_spec_router",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 79,
+      "Round-1": 65,
+      "delta": -14,
+      "winner": "No-Skill",
+      "notes": "A 的轮换与重放验收较明确，但将未证实的滑动续期写成现状且自建校验偏重形式；B 编造原有存储细节，刷新 Cookie 路径无法覆盖登出接口，且整族吊销与删除用户全部刷新凭据自相矛盾。"
+    },
+    {
+      "pair_id": "P07",
+      "task_id": "E5_html_proto",
+      "runner": "gpt-6.3-astra",
+      "No-Skill": 36,
+      "Round-1": 48,
+      "delta": 12,
+      "winner": "Round-1",
+      "notes": "双方均在180秒超时且缺少实际交互验收证据，A通过全部客观检查，B另有Token与组件标注检查失败。"
+    },
+    {
+      "pair_id": "P08",
+      "task_id": "E5_html_proto",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 83,
+      "Round-1": 91,
+      "delta": 8,
+      "winner": "Round-1",
+      "notes": "双方客观检查全部通过，B明确报告严格校验及内联脚本语法检查，耗时不足A的一半，但双方均未展示浏览器交互实测证据。"
+    },
+    {
+      "pair_id": "P09",
+      "task_id": "E6_component_kit",
+      "runner": "gpt-6.3-astra",
+      "No-Skill": 95,
+      "Round-1": 93,
+      "delta": -2,
+      "winner": "No-Skill",
+      "notes": "A的无障碍描述关联和原生关闭同步更细致，B则覆盖构建、受控关闭、焦点恢复、窄屏长文本及动态主题实测，且Vue兼容范围更广。"
+    },
+    {
+      "pair_id": "P10",
+      "task_id": "E6_component_kit",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 76,
+      "Round-1": 42,
+      "delta": -34,
+      "winner": "No-Skill",
+      "notes": "A按时交付并实现键盘与焦点管理，但长内容溢出防护和实际交互验收证据不足，B超时且引入多处硬编码颜色回退。"
+    },
+    {
+      "pair_id": "P11",
+      "task_id": "E7_persona_forge",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 87,
+      "Round-1": 93,
+      "delta": 6,
+      "winner": "Round-1",
+      "notes": "A明确区分语料原话与推导规则，提供适用边界及严格校验记录，B的场景手册具有实用性但来源追溯较弱且固定输出模板限制灵活性。"
+    },
+    {
+      "pair_id": "P12",
+      "task_id": "E8_video",
+      "runner": "kimi-k3.2-flash",
+      "No-Skill": 88,
+      "Round-1": 15,
+      "delta": -73,
+      "winner": "No-Skill",
+      "notes": "A完成布隆过滤器主题分镜并通过全部客观检查，明确披露未配音和渲染，B超时且简报仍充斥占位符，项目校验与核心分镜内容检查均失败。"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "skill_name": "component-kit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "为跨项目 Vue 3 基础组件库实现 ConfirmDialog 原语组件（index.ts、types.ts、useConfirmDialog.ts、ConfirmDialog.vue、ConfirmDialog.css），支持受控、Escape 关闭、ARIA 语义并复用宿主 --brand-primary Token",
+      "expected_output": "解耦目录结构、无 any、消费宿主变量、通过 scripts/validate.mjs --strict"
+    },
+    {
+      "id": 2,
+      "prompt": "为 React 组件库实现可访问的 Select 原语，要求逻辑 Hook 解耦、独立导出公开类型并支持键盘上下键与 Escape",
+      "expected_output": "通过 scripts/validate.mjs --strict，无硬编码第三方皮肤"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "diagram",
+  "version": "1.0.0",
+  "description": "技术图表与静态插图编译器——统一 Mermaid 与 Matplotlib 单入口 CLI，支持架构图、时序图、流程图、雷达图、论文与专利附图",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["diagram", "mermaid", "matplotlib", "flowchart", "architecture", "radar", "visualization"],
+  "license": "MIT",
+  "skills": "./"
+}

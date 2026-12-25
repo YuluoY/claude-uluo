@@ -1,0 +1,15 @@
+{
+  "skill_name": "web-guard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "审查并修复 TypeScript + CSS 迷你项目的架构反向依赖、吞异常、any 和边界校验，保留合法的 Tailwind v4 @import、oklch() 与 max-width: 1200px 以及原有 K&R 大括号风格",
+      "expected_output": "修复真实缺陷且 scripts/check.mjs 返回 0 error，零误伤合法现代 CSS 与宿主风格"
+    },
+    {
+      "id": 2,
+      "prompt": "对后端 REST API 支付服务做安全与错误处理代码审查，输出分级 REVIEW 报告",
+      "expected_output": "指出未校验输入、吞异常与硬编码风险，附验证命令结果"
+    }
+  ]
+}

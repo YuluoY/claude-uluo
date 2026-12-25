@@ -1,0 +1,9 @@
+{
+  "name": "persona-forge",
+  "version": "1.0.0",
+  "description": "人物思维框架蒸馏与通用人格 Skill 铸造：从公开资料或本地语料提炼真实决策原则、反模式与表达风格，零本地模型依赖、跨运行时通用",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["persona", "research", "skill-generation", "emulation", "distill", "forge", "拘灵遣将"],
+  "license": "MIT",
+  "skills": "./"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "video",
+  "version": "2.2.0",
+  "description": "口播稿 → 讲解视频工程管线：React/Remotion 逐帧画面（17 套风格、版面自动检测、章节进度条）+ 词级配音 + ffmpeg 混音验收，支持录屏外部字幕/在线转写对齐",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["video", "remotion", "tts", "edge-tts", "subtitles", "explainer", "algorithm", "视频", "字幕", "讲解视频"],
+  "license": "MIT",
+  "skills": "./"
+}

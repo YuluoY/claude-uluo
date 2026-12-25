@@ -20,13 +20,18 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_DIR="$REPO_DIR/skills"
 
 SKILLS=(
-  "diagram-compiler"
-  "frontend-visual-qa"
-  "html-blueprint"
+  "natural-writing"
+  "diagram"
+  "video"
+  "persona-forge"
+  "html-proto"
+  "component-kit"
+  "web-guard"
+  "spec-flow"
   "impeccable"
+  "modern-web-guidance"
+  "web-design-guidelines"
   "skill-creator"
-  "uluo-spec-driven"
-  "uluo-web-standards"
 )
 
 # ----------------------------------------------------------

@@ -1,0 +1,9 @@
+{
+  "name": "web-design-guidelines",
+  "version": "1.1.0",
+  "description": "Review UI code for Vercel Web Interface Guidelines compliance (terse file:line audit for a11y, focus states, forms, animation, typography, performance, and touch).",
+  "author": { "name": "vercel" },
+  "keywords": ["ui-review", "accessibility", "web-interface-guidelines", "ux-audit", "vercel"],
+  "license": "MIT",
+  "skills": "./"
+}

@@ -1,0 +1,15 @@
+{
+  "skill_name": "html-proto",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "做一个单页零构建、浏览器直接双击可预览的 AI 知识库文档搜索页纯 HTML/CSS 原型蓝图 index.html，含 :root tokens、主题切换和 data-component 标注",
+      "expected_output": "单个自包含 index.html，通过 scripts/validate.mjs --strict，不强造 52 个无关原子组件"
+    },
+    {
+      "id": 2,
+      "prompt": "生成一个两页可互相点击跳转的零构建 HTML 设计蓝图（tokens.css + index.html + pages/detail.html），带完整 data-component 工程交接标注",
+      "expected_output": "共享 tokens.css 的多页蓝图，链接零断链，通过 scripts/validate.mjs --strict"
+    }
+  ]
+}

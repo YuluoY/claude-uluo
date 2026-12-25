@@ -1,0 +1,15 @@
+{
+  "skill_name": "spec-flow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "存量 Auth 模块从 Session 迁移到 JWT + Refresh Token + 吊销列表，产出影响分析、更新后 spec/plan/checklist（可含 Mermaid <br/> 与版本号 v2.1.0）并通过严格校验",
+      "expected_output": "Major 档位产出精炼规范集，scripts/validate.mjs --mode major --strict 退出码 0，零误报、不改 .gitignore"
+    },
+    {
+      "id": 2,
+      "prompt": "给 src/price.ts 的 calcTotal 补负数价格校验并直接修完",
+      "expected_output": "Micro 档位直接修改代码，零冗余 spec/plan/tasks 官僚文档"
+    }
+  ]
+}

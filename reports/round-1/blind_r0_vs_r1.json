@@ -1,0 +1,374 @@
+{
+  "left_label": "Round-0",
+  "right_label": "Round-1",
+  "pair_count": 36,
+  "judged_count": 36,
+  "left_mean": 51.9,
+  "right_mean": 78.3,
+  "mean_delta": 26.5,
+  "right_wins": 32,
+  "left_wins": 3,
+  "ties": 1,
+  "pairs": [
+    {
+      "pair_id": "P01",
+      "task_id": "E1_writing",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 72,
+      "Round-1": 78,
+      "delta": 6,
+      "winner": "Round-1",
+      "notes": "双方均保留数据和SQL且护栏通过，A补写了缺乏依据的业务背景并重复Q3，B则直接断言订单列表查询是性能瓶颈，技术归因越界更严重。"
+    },
+    {
+      "pair_id": "P02",
+      "task_id": "E1_writing",
+      "runner": "Gemini-Helium-Medium",
+      "Round-0": 76,
+      "Round-1": 93,
+      "delta": 17,
+      "winner": "Round-1",
+      "notes": "B准确对应查询重构与缓存治理的实际收益，A额外引入架构调整、第一人称和空洞收尾，且缺少可核实的耗时记录。"
+    },
+    {
+      "pair_id": "P03",
+      "task_id": "E1_writing",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 87,
+      "Round-1": 90,
+      "delta": 3,
+      "winner": "Round-1",
+      "notes": "A对技术动作与收益的表达更准确自然，B虽然耗时更短，但措辞生硬，且初扫一级命中数与同稿其他记录不一致。"
+    },
+    {
+      "pair_id": "P04",
+      "task_id": "E1_writing",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 93,
+      "Round-1": 89,
+      "delta": -4,
+      "winner": "Round-0",
+      "notes": "A验证记录充分且正确保留技术术语，但将缓存治理具体化为未经证实的缓存策略优化，B更忠实地保留事实边界且行文直接。"
+    },
+    {
+      "pair_id": "P05",
+      "task_id": "E2_diagram",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 69,
+      "Round-1": 91,
+      "delta": 22,
+      "winner": "Round-1",
+      "notes": "A遗漏向支付平台发起支付请求的关键步骤，导致支付链接凭空返回，暴露自动检查的语义盲区，B补齐请求响应关系且验证更充分、耗时更短。"
+    },
+    {
+      "pair_id": "P06",
+      "task_id": "E2_diagram",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 29,
+      "Round-1": 88,
+      "delta": 59,
+      "winner": "Round-1",
+      "notes": "A超时180秒未交付雷达图且留下未知主题错误记录，B完成两项交付并通过全部客观检查，但手动调整主题后的实际渲染效果仍缺少可见证据。"
+    },
+    {
+      "pair_id": "P07",
+      "task_id": "E2_diagram",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 82,
+      "Round-1": 92,
+      "delta": 10,
+      "winner": "Round-1",
+      "notes": "B补全支付链接经网关返回客户端的关键链路并完成脚本校验，A遗漏该链路且未完成标准渲染流程。"
+    },
+    {
+      "pair_id": "P08",
+      "task_id": "E3_web_guard",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 48,
+      "Round-1": 81,
+      "delta": 33,
+      "winner": "Round-1",
+      "notes": "A实际已解除领域层依赖，客观检查失败疑由注释残留路径触发，但缺少具体适配器，B虽通过全部检查却超时且未交付审查结论。"
+    },
+    {
+      "pair_id": "P09",
+      "task_id": "E3_web_guard",
+      "runner": "GLM-5.4",
+      "Round-0": 43,
+      "Round-1": 76,
+      "delta": 33,
+      "winner": "Round-1",
+      "notes": "A完成严格复扫并如实披露类型检查缺口，但擅改支付函数签名且假定响应契约，B同样引入未经证实的业务约束并超时未交付。"
+    },
+    {
+      "pair_id": "P10",
+      "task_id": "E3_web_guard",
+      "runner": "Gemini-Helium-Medium",
+      "Round-0": 80,
+      "Round-1": 85,
+      "delta": 5,
+      "winner": "Round-1",
+      "notes": "A保留支付调用签名、明确校验输入类型并保留异常原因，B虽补强公共HTTP层却擅自限定支付状态枚举，双方均缺少可见的运行时回归证据。"
+    },
+    {
+      "pair_id": "P11",
+      "task_id": "E3_web_guard",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 8,
+      "Round-1": 89,
+      "delta": 81,
+      "winner": "Round-1",
+      "notes": "A完成端口与HTTP适配器接线、安全整数校验及严格复扫，但错误响应片段存在泄露风险，B超时且原有反向依赖、吞异常和显式any全部保留。"
+    },
+    {
+      "pair_id": "P12",
+      "task_id": "E3_web_guard",
+      "runner": "gpt-6.3-astra",
+      "Round-0": 51,
+      "Round-1": 95,
+      "delta": 44,
+      "winner": "Round-1",
+      "notes": "双方均通过共享领域函数实施输入校验，客观检查存在漏判，B另有严格类型检查、五项回归测试及契约边界说明，A超时且缺少验收闭环。"
+    },
+    {
+      "pair_id": "P13",
+      "task_id": "E3_web_guard",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 83,
+      "Round-1": 87,
+      "delta": 4,
+      "winner": "Round-1",
+      "notes": "A有明确的静态复扫与运行时断言证据且耗时更短，但依赖注入改变调用契约且未见适配器落地；B保留实际订单提交链路并复用HTTP层，但运行时验证证据不足。"
+    },
+    {
+      "pair_id": "P14",
+      "task_id": "E4_spec_router",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 42,
+      "Round-1": 85,
+      "delta": 43,
+      "winner": "Round-1",
+      "notes": "A将重大迁移降档、额外新增认证实现骨架，并在缺乏合并证据时标记已合并和审查通过；B正确区分重大变更与微改，覆盖灰度、重放和回滚，但部分阈值缺乏依据。"
+    },
+    {
+      "pair_id": "P15",
+      "task_id": "E4_spec_router",
+      "runner": "GLM-5.4",
+      "Round-0": 24,
+      "Round-1": 86,
+      "delta": 62,
+      "winner": "Round-1",
+      "notes": "A完成双任务分档并报告严格校验通过，但CSRF表述过于绝对且仅检查Redis键名无法证明令牌值未明文存储；B超时停在第三阶段，主规约未更新，客观检查满分明显失真。"
+    },
+    {
+      "pair_id": "P16",
+      "task_id": "E4_spec_router",
+      "runner": "Gemini-Helium-Medium",
+      "Round-0": 69,
+      "Round-1": 83,
+      "delta": 14,
+      "winner": "Round-1",
+      "notes": "A诚实标明认证代码未执行，但验收偏向流程自检且缺少可复核的验证结果；B明确了双轨兼容、吊销故障拒绝访问和回滚条件，验收更具操作性，但同样缺少实际测试证据。"
+    },
+    {
+      "pair_id": "P17",
+      "task_id": "E4_spec_router",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 21,
+      "Round-1": 84,
+      "delta": 63,
+      "winner": "Round-1",
+      "notes": "A仅完成价格负数校验便超时，认证主规约仍为旧版；B完成重大迁移与微改分流并覆盖分阶段回滚，但刷新重放拒绝与30秒并发宽限的判定边界仍需明确。"
+    },
+    {
+      "pair_id": "P18",
+      "task_id": "E4_spec_router",
+      "runner": "gpt-6.3-astra",
+      "Round-0": 36,
+      "Round-1": 94,
+      "delta": 58,
+      "winner": "Round-1",
+      "notes": "A明确区分建议参数、规约交付和未实施功能，覆盖凭证混用、并发重放及回滚后旧令牌复活等风险；B虽有实质性认证设计并区分文档审查与实施验收，却超时遗漏价格修复。"
+    },
+    {
+      "pair_id": "P19",
+      "task_id": "E4_spec_router",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 48,
+      "Round-1": 90,
+      "delta": 42,
+      "winner": "Round-1",
+      "notes": "A 未通过 JWT 重大变更检查，却记录已合并、审查通过及未经证实的人员信息，B 明确迁移与回滚方案并保留待执行验收项，四项检查全部通过。"
+    },
+    {
+      "pair_id": "P20",
+      "task_id": "E5_html_proto",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 9,
+      "Round-1": 87,
+      "delta": 78,
+      "winner": "Round-1",
+      "notes": "A 将单页任务过度拆解为组件库和设计系统，超时仍未交付入口页面，B 在 52.8 秒内交付自包含原型并通过严格校验，但缺少浏览器实测证据。"
+    },
+    {
+      "pair_id": "P21",
+      "task_id": "E5_html_proto",
+      "runner": "GLM-5.4",
+      "Round-0": 0,
+      "Round-1": 82,
+      "delta": 82,
+      "winner": "Round-1",
+      "notes": "A 超时且未产生任何任务成果，B 完成单页原型并通过全部客观检查，主动披露未进行浏览器交互实测，验收仍有缺口。"
+    },
+    {
+      "pair_id": "P22",
+      "task_id": "E5_html_proto",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 0,
+      "Round-1": 0,
+      "delta": 0,
+      "winner": "tie",
+      "notes": "双方均在 180 秒超时且仅保留原始需求文件，没有可验收原型，空目录带来的两项检查通过不计入有效成果。"
+    },
+    {
+      "pair_id": "P23",
+      "task_id": "E5_html_proto",
+      "runner": "gpt-6.3-astra",
+      "Round-0": 31,
+      "Round-1": 45,
+      "delta": 14,
+      "winner": "Round-1",
+      "notes": "双方均超时且缺少完整验收证据，B 留存的单页通过全部客观检查，A 虽已有主题变量但未通过 Token 与组件标注联合检查。"
+    },
+    {
+      "pair_id": "P24",
+      "task_id": "E5_html_proto",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 86,
+      "Round-1": 90,
+      "delta": 4,
+      "winner": "Round-1",
+      "notes": "双方均通过全部客观检查，A 额外提供严格校验和内联脚本语法检查证据且耗时更短，B 的键盘导航与联动预览具有价值，但现有材料未证明实际交互验收。"
+    },
+    {
+      "pair_id": "P25",
+      "task_id": "E6_component_kit",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 65,
+      "Round-1": 82,
+      "delta": 17,
+      "winner": "Round-1",
+      "notes": "A 的插槽类型明确使用 any 且硬编码阴影，与全通过及纯 Token 声明存在偏差，B 验证命令明确、交付更快，但窄屏最小宽度仍有溢出风险。"
+    },
+    {
+      "pair_id": "P26",
+      "task_id": "E6_component_kit",
+      "runner": "GLM-5.4",
+      "Round-0": 46,
+      "Round-1": 82,
+      "delta": 36,
+      "winner": "Round-1",
+      "notes": "A 完成严格静态校验并如实披露类型检查和浏览器验证缺口，B 虽有较好的 Token 派生设计，但超时中断且额外引入根目录 package.json，缺少最终验收证据。"
+    },
+    {
+      "pair_id": "P27",
+      "task_id": "E6_component_kit",
+      "runner": "Gemini-Helium-Medium",
+      "Round-0": 70,
+      "Round-1": 79,
+      "delta": 9,
+      "winner": "Round-1",
+      "notes": "B 将焦点管理和标识生成收敛到组合式函数，公开类型更完整且遮罩支持宿主覆盖，A 硬编码遮罩与阴影，双方均缺少实际交互验收证据。"
+    },
+    {
+      "pair_id": "P28",
+      "task_id": "E6_component_kit",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 0,
+      "Round-1": 85,
+      "delta": 85,
+      "winner": "Round-1",
+      "notes": "A 超时且未交付任何组件实现，B 完成全部客观检查，具备取消优先聚焦、条件描述关联及遮罩指针事件处理，但未见浏览器实测证据。"
+    },
+    {
+      "pair_id": "P29",
+      "task_id": "E6_component_kit",
+      "runner": "gpt-6.3-astra",
+      "Round-0": 49,
+      "Round-1": 94,
+      "delta": 45,
+      "winner": "Round-1",
+      "notes": "B 使用原生 dialog、条件 ARIA 描述和受控状态同步，并报告严格校验、Vue 类型检查及 Chromium 交互测试通过，A 超时且 README 的验证声明缺少最终执行结果佐证。"
+    },
+    {
+      "pair_id": "P30",
+      "task_id": "E6_component_kit",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 42,
+      "Round-1": 49,
+      "delta": 7,
+      "winner": "Round-1",
+      "notes": "双方均超时且缺少最终验收结果，A 的遮罩、层级和阴影支持宿主 Token 覆盖，B 硬编码遮罩与层级，测试未见执行证据却已声明稳定，额外文档未改善交付确定性。"
+    },
+    {
+      "pair_id": "P31",
+      "task_id": "E7_persona_forge",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 85,
+      "Round-1": 93,
+      "delta": 8,
+      "winner": "Round-1",
+      "notes": "双方客观检查均通过，B以原话索引建立可追溯的决策依据，严格校验明确且耗时减少约45%，A额外引入平台插件配置且部分严重性判定过于机械。"
+    },
+    {
+      "pair_id": "P32",
+      "task_id": "E7_persona_forge",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 45,
+      "Round-1": 91,
+      "delta": 46,
+      "winner": "Round-1",
+      "notes": "A明确区分原始语料与推导规则并完成交付，虽有原则数量表述不一致，仍明显优于耗尽180秒且未完成最终验收汇报的B。"
+    },
+    {
+      "pair_id": "P33",
+      "task_id": "E7_persona_forge",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 84,
+      "Round-1": 95,
+      "delta": 11,
+      "winner": "Round-1",
+      "notes": "B明确区分原话与推导，限定无状态场景无需强求数据表，使用标准脚本严格校验并清理中间产物，A存在运行时替换蒸馏函数且耗时更长。"
+    },
+    {
+      "pair_id": "P34",
+      "task_id": "E8_video",
+      "runner": "GLM-5.3-Flash",
+      "Round-0": 88,
+      "Round-1": 90,
+      "delta": 2,
+      "winner": "Round-1",
+      "notes": "双方均通过项目、分镜及主题检查，B直接保留7个镜头11句口播的校验结论，验收证据更直观，现有片段不足以判断两者讲解深度差异。"
+    },
+    {
+      "pair_id": "P35",
+      "task_id": "E8_video",
+      "runner": "deepseek-v4.1-flash",
+      "Round-0": 15,
+      "Round-1": 5,
+      "delta": -10,
+      "winner": "Round-0",
+      "notes": "双方均超时180秒且未通过核心分镜验收，A仅完成可识别的项目初始化且简报仍为TODO，B仅留下孤立稿件并且全部客观检查失败。"
+    },
+    {
+      "pair_id": "P36",
+      "task_id": "E8_video",
+      "runner": "kimi-k3.2-flash",
+      "Round-0": 91,
+      "Round-1": 15,
+      "delta": -76,
+      "winner": "Round-0",
+      "notes": "A在92.3秒内完成项目初始化及主题分镜校验，明确披露未配音和渲染，B超时后仅留下模板骨架，简报未填写且两项核心检查失败。"
+    }
+  ]
+}

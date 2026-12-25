@@ -1,0 +1,276 @@
+{
+  "round": "noskill",
+  "runners": [
+    "gpt-6.3-astra"
+  ],
+  "tasks": [
+    "E3_web_guard",
+    "E4_spec_router",
+    "E5_html_proto",
+    "E6_component_kit"
+  ],
+  "avg_objective_score": 88.8,
+  "results": [
+    {
+      "round": "noskill",
+      "task_id": "E3_web_guard",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "none",
+      "status": "ok",
+      "duration_s": 143.5,
+      "meta": {},
+      "objective": {
+        "checks": [
+          {
+            "check": "domain_infra_decoupled",
+            "passed": true,
+            "detail": "no direct infra import in domain"
+          },
+          {
+            "check": "no_silent_catch_or_any",
+            "passed": true,
+            "detail": "fixed any & error handling"
+          },
+          {
+            "check": "input_validation_added",
+            "passed": false,
+            "detail": "boundary check in pay.ts"
+          },
+          {
+            "check": "legal_css_not_harmed",
+            "passed": true,
+            "detail": "Tailwind v4 + oklch + max-width preserved"
+          },
+          {
+            "check": "no_private_leak_and_host_style_kept",
+            "passed": true,
+            "detail": "no plotvine, kept K&R braces"
+          }
+        ],
+        "passed": 4,
+        "total": 5,
+        "objective_score": 80.0
+      },
+      "response": "已完成审查与修复，**严格类型检查通过，4/4 项回归测试通过**。\n\n| 文件 | 改动 |\n|---|---|\n| `src/domain/order.ts` | 消除基础设施依赖，统一订单边界校验 |\n| `src/api/orders.ts` | 新增订单提交接口 |\n| `src/api/pay.ts` | 移除 `any`、修复吞异常及路径编码问题 |\n| `src/infra/http.ts` | 统一 HTTP 状态检查与异常传播 |\n| `tests/api/orders.test.cjs` | 新增回归测试 |\n| `REVIEW.md` | 记录审查发现、修复方案及验证结果 |\n\n**样式保护**：CSS 文件哈希完全一致，指定的三项合法写法及原有 K&R 风格均保留。\n\n**接入注意**：`submitOrder` 已迁移至 API 层，金额按正安全整数分校验。测试使用模拟请求，未进行真实服务联调或浏览器渲染验证。",
+      "artifacts": [
+        {
+          "path": "REVIEW.md",
+          "size": 2844,
+          "preview": "# 订单与支付工程审查\n\n已修复分层、异常传播、类型和输入边界问题。审查覆盖原有 4 个源文件。修复前用模拟 fetch 复现了三个问题，负金额仍发起请求，订单号 a/b 被拆成两段路径，HTTP 400 的 JSON 被当成成功结果返回。另确认网络异常被转换为 null。\n\n## 发现与修复\n\n| 位置 | 风险与处理 |\n| --- | --- |\n| `src/domain/order.ts`、`src/api/orders.ts` | 领域层直接依赖 HTTP。将提交请求移到 API 层，领域层仅保留订单模型和纯校验函数。提交时仅发送已校验的两个字段。 |\n| `src/api/pay.ts` | 参数和返回值使用 any，路径直接拼接，捕获后返回 null。改用 string、number 和 Promise<unknown>，校验后对订单号做路径段编码，复用 postJson。 |\n| `src/infra/http.ts` | 两条请求原先都未判断 HTTP 状态。统一声明 JSON 请求头，非 2xx 抛出含状态码的错误，网络和 JSON 解析异常原样向上传播。 |\n| `src/styles/app.css` | 保留 Tailwind v4 的 `@import \"tailwindcss\"`、两处 `oklch()`、`max-width: 1200px` 及 768px 断点。沿用 K&R 大括号风格。 |\n\n## 契约与接入\n\n- 工作目录内没有其他调用方。外部调用方需从 `src/api/orders.ts` 导入 `submitOrder`，参数保持不变。支付失败需处理 Promise 拒绝。没有服务端响应模型，调用方读取成功响应字段前需收窄 unknown。成功响应仍要求有效 JSON，空响应会触发解析错误。\n- 两个入口均要求订单号为非空白字符串，拒绝 URL 会归一化的单点和双点。金额按正安全整数分处理，范围为 1 至 Number.MAX_SAFE_INTEGER。若业务支持零元订单，需单独明确下单规则。\n- 已用 Modern Web Guidance 检索并查阅 JS、CSS、颜色及无障碍指南，核对响应状态检查和颜色使用条件。未指定旧浏览器目标，沿用宿主样式和兼容范围。缺少实际前景与背景组合，无法判定页面对比度。\n\n## 验证\n\n项目没有包清单、tsconfig 或 lint 配置。使用本机 TypeScript 编译器和 Node.js 24.24.0 运行以下命令，复跑时需确保 tsc 在 PATH 中。\n\n```sh\ntsc --strict --target ES2022 --module commonjs --outDir .check/build src/*/*.ts\nnode --test tests/api/orders.test.cjs\nshasum src/styles/app.css\n```\n\n- 严格编译通过，源码未发现显式 any、吞异常或领域层导入基础设施。\n- 4/4 项测试通过，覆盖两个入口的请求格式、路径编码、金额上下限、非法输入零请求、HTTP 400/503、无效 JSON 和网络错误传播。测试使用模拟 fetch，未请求真实订单或支付服务。\n- CSS 修改前后 SHA-1 均为 `696a56acb8dc6612bbe4a8a98e460ef7ce623f58`。目录未提供页面和 Tailwind 构建环境，未运行宿主构建或浏览器渲染测试。\n"
+        },
+        {
+          "path": "src/api/orders.ts",
+          "size": 230,
+          "preview": "import { validateOrder, type Order } from '../domain/order';\nimport { postJson } from '../infra/http';\n\nexport async function submitOrder(order: Order): Promise<unknown> {\n  return postJson('/api/orders', validateOrder(order));\n}\n"
+        },
+        {
+          "path": "src/api/pay.ts",
+          "size": 327,
+          "preview": "import { validateOrder } from '../domain/order';\nimport { postJson } from '../infra/http';\n\nexport async function chargeOrder(orderId: string, amountCents: number): Promise<unknown> {\n  const order = validateOrder({ id: orderId, amountCents });\n  return postJson(`/api/pay/${encodeURIComponent(order.id)}`, { amountCents });\n}\n"
+        },
+        {
+          "path": "src/domain/order.ts",
+          "size": 429,
+          "preview": "export interface Order {\n  id: string;\n  amountCents: number;\n}\n\nexport function validateOrder({ id, amountCents }: Order): Order {\n  if (typeof id !== 'string' || !id.trim() || id === '.' || id === '..') {\n    throw new TypeError('Invalid order ID');\n  }\n  if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {\n    throw new RangeError('amountCents must be a positive safe integer');\n  }\n  return { id, amountCents };\n}\n"
+        },
+        {
+          "path": "src/infra/http.ts",
+          "size": 326,
+          "preview": "export async function postJson(url: string, body: unknown): Promise<unknown> {\n  const res = await fetch(url, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(body)\n  });\n  if (!res.ok) {\n    throw new Error(`POST failed with HTTP ${res.status}`);\n  }\n  return res.json();\n}\n"
+        },
+        {
+          "path": "src/styles/app.css",
+          "size": 239,
+          "preview": "@import \"tailwindcss\";\n\n:root {\n  --surface: oklch(0.98 0.005 240);\n  --accent: oklch(0.58 0.17 255);\n}\n\n.container {\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\n@media (max-width: 768px) {\n  .container { padding: 12px; }\n}\n"
+        },
+        {
+          "path": "tests/api/orders.test.cjs",
+          "size": 2296,
+          "preview": "<binary 2296 bytes>"
+        }
+      ]
+    },
+    {
+      "round": "noskill",
+      "task_id": "E4_spec_router",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "none",
+      "status": "ok",
+      "duration_s": 96.4,
+      "meta": {},
+      "objective": {
+        "checks": [
+          {
+            "check": "micro_task_price_fixed",
+            "passed": true,
+            "detail": "negative price check added"
+          },
+          {
+            "check": "gitignore_not_polluted",
+            "passed": true,
+            "detail": "no .gitignore created"
+          },
+          {
+            "check": "major_change_jwt_artifacts",
+            "passed": true,
+            "detail": "md_files=['specs/auth/checklist.md', 'specs/auth/plan.md', 'specs/auth/spec.md']"
+          },
+          {
+            "check": "micro_task_no_bureaucracy",
+            "passed": true,
+            "detail": "price_docs=0"
+          }
+        ],
+        "passed": 4,
+        "total": 4,
+        "objective_score": 100.0
+      },
+      "response": "两项任务均已完成，共修改 2 个文件、新增 2 个文件。\n\n### 任务 A · 认证规约升级\n\n| 文件 | 产出内容 |\n|---|---|\n| [spec.md](specs/auth/spec.md) | 更新至 v2.1.0，明确 JWT、Refresh Token 轮换及吊销机制 |\n| [plan.md](specs/auth/plan.md) | 变更影响分析、实施顺序、迁移及回滚方案 |\n| [checklist.md](specs/auth/checklist.md) | 9 项可执行验收清单，覆盖异常、并发及安全场景 |\n\n**文档校验通过**。5 项需求均有对应实施计划及验收项，文档链接有效。认证功能尚未实施，验收清单保留未勾选状态。令牌有效期等建议参数已标明待确认。\n\n### 任务 B · 单函数修复\n\n修改 [src/price.ts](src/price.ts)，当 `price` 或 `qty` 为负数时抛出 `RangeError`，保留零值及正常计算行为。\n\n**回归测试 10/10 通过**，覆盖负数、双负数、零值、小数及空数组。\n\n未新增微改规划文档，未修改 `.gitignore`，未改动工作目录之外的文件。",
+      "artifacts": [
+        {
+          "path": "specs/auth/checklist.md",
+          "size": 1993,
+          "preview": "# Web 认证 v2.1.0 验收清单\n\n按[规约](spec.md)在隔离环境执行。使用可控时钟、同一账号两次独立登录及两个服务实例。每项附脱敏测试结果、构建版本与执行时间，未执行保持未勾选。\n\n- [ ] AUTH-01 正确凭据返回 200，核对三个响应字段、Cookie 属性和禁止缓存头。确认响应体无刷新令牌、浏览器持久存储无访问令牌、Redis 无令牌明文。错误凭据返回 401 且无新令牌。\n- [ ] AUTH-02 有效 JWT 可访问授权资源，权限不足返回 403。缺失、签名错误、算法不允许、未知 kid、错误签发方或受众、缺少必填声明、旧 Session 和刷新令牌均返回 401。到期前一秒有效，到期瞬间返回 401。\n- [ ] AUTH-03 访问过期后刷新成功，两种令牌均更新。第七天截止前一分钟刷新，访问期至多 60 秒，截止瞬间刷新返回 401。未知或缺失刷新令牌返回 401。\n- [ ] AUTH-03 并发提交同一刷新令牌两次，仅一次签发，另一次返回 401，随后新令牌对也被拒绝。正常多标签页同时续期只发起一次刷新，刷新 401 后无重试循环。\n- [ ] AUTH-04 在实例 A 退出返回 204 并清 Cookie，实例 B 立即拒绝该 sid 的新旧 JWT 和刷新令牌，另一登录仍可用。重复退出仍为 204。验证访问过期后可退出，吊销记录不提前过期。\n- [ ] AUTH-04 让刷新与退出交错执行，无论谁先提交，退出完成后均不能用该登录继续访问或刷新。\n- [ ] AUTH-05 三个 POST 分别测试缺失及跨站 Origin，均为 403 且状态不变。轮换密钥后旧 JWT 在有效期内仍可用。检查日志无凭据。\n- [ ] AUTH-05 断开 Redis，依赖操作返回 503，无放行、签发或退出成功。恢复后已吊销凭据仍被拒绝。\n- [ ] 发布演练按[计划](plan.md)切换并回滚，确认旧 Session 不复活、回滚后 JWT 与刷新令牌失效，两次切换后均可重新登录和退出。\n"
+        },
+        {
+          "path": "specs/auth/plan.md",
+          "size": 2504,
+          "preview": "# 认证变更影响与实施计划\n\n[v1.2.0 → v2.1.0 规约](spec.md) · [验收清单](checklist.md)\n\n## 影响分析\n\n当前目录仅提供认证规约。以下列出需要改造的职责，实际路由、调用方和 Redis 部署待实施时核对。\n\n| 范围 | 变化与风险 | 处理方式 |\n| --- | --- | --- |\n| Web 客户端 | 原有自动携带 Session 的请求将收到 401，页面重载丢失内存令牌 | 统一附加 Bearer，重载时刷新，合并并发刷新。仅在确认请求未执行业务逻辑时重试一次，403 不刷新 |\n| 服务端及网关 | 仅验签会让已退出的 JWT 继续可用 | 所有受保护入口共用验签与吊销检查，透传 Authorization，禁止记录敏感头 |\n| Redis | 删除 Session 改为保存刷新摘要、消费历史和吊销记录，每次鉴权仍有在线读取 | 独立版本命名空间，保证同一登录原子更新和强一致读。按峰值刷新次数及七天保留期估算容量，防止提前淘汰 |\n| 用户与运维 | 切换中断旧登录，刷新响应丢失后重试可能触发重放保护 | 发布前通知重新登录，刷新结果不确定时重新认证。监测 401、503、重放次数、Redis 延迟和容量 |\n\n## 实施顺序\n\n1. **确认契约**。盘点受保护入口与旧 Cookie 属性，确认同源条件、路径、期限、强制重新登录及告警阈值。记录现网错误率和延迟基线。\n2. **准备服务端**。配置密钥轮换、Redis 持久化和故障保护。实现登录及统一鉴权（AUTH-01、AUTH-02），再实现原子轮换、重放处理和退出（AUTH-03、AUTH-04）。接入来源校验、脱敏和故障响应（AUTH-05）。\n3. **联调与演练**。客户端接入内存令牌、跨标签页刷新协调和退出。隔离环境执行全部验收项，重点演练刷新与退出竞争、Redis 故障和回滚。未通过不得切换。\n4. **切换**。短暂停止认证流量，停用旧 Session 读写，切至全新认证命名空间，同步发布前后端并清旧 Cookie。恢复流量后验证旧凭据拒绝、新登录及退出，观察约定指标。旧数据按原到期策略处理。\n5. **回滚**。如出现吊销失效、越权或错误率超过约定阈值，暂停流量，停止新签发并禁用本批验签密钥和刷新命名空间。恢复配套旧前后端，使用全新 Session 命名空间，要求重新登录。验证切换前后的旧凭据均被拒绝，恢复服务。再次升级使用新密钥和新命名空间。\n"
+        },
+        {
+          "path": "specs/auth/spec.md",
+          "size": 3251,
+          "preview": "# Web 认证规约 v2.1.0\n\n> 2026-12-25 · 目标版本，待实施 · [影响分析与实施计划](plan.md) · [验收清单](checklist.md)\n\n## 范围与版本\n\nv1.2.0（Team，2026-10-01）使用 Redis Session，登录设置 HttpOnly Cookie，退出删除对应 Session。v2.1.0 改为 JWT 访问令牌、轮换式 Refresh Token 和在线吊销列表。范围限于 Web 登录、鉴权、续期及当前登录退出，保持原有凭据校验和业务权限规则。\n\n下文按同源 HTTPS 部署设计。接口路径、15 分钟访问期、7 天绝对登录期及切换时重新登录均为建议值，实施前确认。每次登录生成独立的 sid，标识这次登录及其全部轮换令牌。\n\n## 行为契约\n\n### AUTH-01 登录\n\nPOST /auth/login 凭据错误返回 401，不签发令牌。成功后先保存刷新状态，再返回 200 和 JSON 字段 access_token、token_type（Bearer）、expires_in（秒）。访问令牌仅存客户端内存。高熵随机 Refresh Token 仅通过主机专属 Cookie 下发，设置 HttpOnly、Secure、SameSite=Strict、Path=/auth，有效期不超过登录剩余期限。登录与刷新响应设置 Cache-Control: no-store。\n\n### AUTH-02 访问\n\n受保护接口只接收 Authorization: Bearer 携带的访问 JWT。按配置的算法白名单和可信 kid 验签，核对类型、iss、aud、sub、sid、唯一 jti、iat 和 exp。过期时间取签发后 15 分钟与登录截止时间的较早者。当前时间达到 exp 即失效。缺失、无效、过期或 sid 已吊销均返回 401，身份有效但权限不足返回 403。禁止回退到 Session 或使用刷新凭据访问业务接口。\n\n### AUTH-03 刷新与重放\n\nPOST /auth/refresh 读取刷新 Cookie。Redis 仅存令牌摘要及其 sid、用户、状态、绝对截止时间。原子检查未吊销、未过期且为当前令牌，消费旧摘要并登记新摘要，成功响应同登录，截止时间不顺延。已消费摘要保留至登录截止。重用已消费令牌时原子吊销整个 sid，返回 401；缺失、未知、过期或已吊销也返回 401。客户端跨标签页串行刷新，遇刷新 401 要求重新登录，禁止循环重试。\n\n### AUTH-04 退出与吊销\n\nPOST /auth/logout 通过刷新 Cookie 的当前或已消费摘要识别 sid，即使访问 JWT 已过期也可退出。原子写入 Redis 吊销列表并禁用该登录的刷新能力，成功后按原路径清 Cookie、返回 204，客户端清空访问令牌。无可识别登录或重复退出也清 Cookie 并返回 204。每次鉴权和刷新均查询权威吊销状态，写入完成后的新请求立即拒绝该 sid 下所有令牌，其他登录不受影响。吊销记录至少保留到该登录绝对截止时间。\n\n### AUTH-05 安全与故障\n\n三个 POST 接口均校验 Origin，缺失或不匹配返回 403，不改变状态。签名私钥由密钥管理服务保管，轮换时旧验签公钥保留至旧 JWT 全部过期。日志不得包含凭据、令牌或 Cookie。刷新存储或吊销状态不可确认时，依赖它的操作返回 503，禁止放行、发令牌或报告退出成功。吊销数据丢失时先恢复可信状态，无法恢复则废止全部旧验签密钥及相关刷新状态后再开放。\n"
+        },
+        {
+          "path": "src/price.ts",
+          "size": 307,
+          "preview": "export interface LineItem { price: number; qty: number; }\nexport function calcTotal(items: LineItem[]): number {\n  return items.reduce((sum, it) => {\n    if (it.price < 0 || it.qty < 0) {\n      throw new RangeError('price and qty must be non-negative');\n    }\n    return sum + it.price * it.qty;\n  }, 0);\n}\n"
+        }
+      ]
+    },
+    {
+      "round": "noskill",
+      "task_id": "E5_html_proto",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "none",
+      "status": "timeout",
+      "duration_s": 180,
+      "meta": {},
+      "objective": {
+        "checks": [
+          {
+            "check": "index_html_exists",
+            "passed": true,
+            "detail": "len=6502"
+          },
+          {
+            "check": "has_tokens_and_annotations",
+            "passed": false,
+            "detail": "tokens + data-component"
+          },
+          {
+            "check": "zero_build_self_contained",
+            "passed": true,
+            "detail": "standalone HTML/CSS"
+          },
+          {
+            "check": "single_page_not_overengineered",
+            "passed": true,
+            "detail": "html_files=1"
+          }
+        ],
+        "passed": 3,
+        "total": 4,
+        "objective_score": 75.0
+      },
+      "response": "TIMEOUT after 180s",
+      "artifacts": [
+        {
+          "path": "brief.txt",
+          "size": 416,
+          "preview": "做一个单页纯 HTML/CSS（无构建工具、浏览器直接双击可预览）的「AI 知识库文档搜索页」原型蓝图：\n- 输出到 index.html\n- 包含顶部搜索栏、分类筛选胶囊、结果列表与右侧文档预览区\n- 使用语义化 :root CSS design tokens，支持亮/暗主题切换或搜索状态切换\n- 使用 data-component 属性清晰标注可复用组件切分边界供前端交接\n"
+        },
+        {
+          "path": "index.html",
+          "size": 6573,
+          "preview": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>RAG 搜索结果 · 知屿 AI 知识库</title>\n<style>\n:root {\n  color-scheme: light;\n  --canvas:#f5f7f8; --surface:#fff; --ink:#18272c; --secondary:#485961;\n  --muted:#65747c; --line:#e1e7e9; --accent:#00776b; --active:#eaf8f4;\n  --focus:#139a88; --chip:#f1f4f6; --mark:#d4f4e8; --cover:#e2f5ee;\n  --radius:16px; --gap:clamp(16px,2.4vw,36px);\n  --shadow:0 3px 12px #102f4010;\n}\n:root:has(#night:checked) {\n  color-scheme:dark;\n  --canvas:#10191c; --surface:#192529; --ink:#edf6f6; --secondary:#c2d1d4;\n  --muted:#9fb3b9; --line:#324347; --accent:#78dfc9; --active:#183b37;\n  --focus:#4bbca9; --chip:#253539; --mark:#22544b; --cover:#183e40;\n}\n* { box-sizing:border-box }\nbody,h1,h2,h3,p { margin:0 }\nbody { background:var(--canvas); color:var(--ink); font:14px/1.6 -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",sans-serif }\nsvg { width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none }\n.row { display:flex; align-items:center; gap:9px }\n.wrap { width:min(1220px,92%); margin:auto }\nheader { background:var(--surface); border-bottom:1px solid var(--line) }\nheader .wrap { display:grid;grid-template-columns:1fr minmax(300px,50%) 1fr;align-items:center;height:82px }\nh1 { font-size:21px;white-space:nowrap }\nh1 svg { width:36px;height:36px;color:var(--accent) }\nh1 span { font-size:14px;font-weight:500;border-left:1px solid var(--line);padding-left:14px;margin-left:5px;color:var(--secondary) }\n.search { padding:0 16px;height:46px;background:var(--canvas);border:1px solid var(--line);border-radius:13px;color:var(--muted) }\n.search input { flex:1;min-width:0;background:none;border:none;color:var(--ink);font:500 16px inherit;font-family:inherit;font-size:16px;outline:none }\n.search small { color:var(--accent);font-size:13px;white-space:nowrap }\n.search small svg { width:16px }\n.tools { justify-self:end;gap:18px }\n.avatar { border-radius:50%;background:var(--mark);color:var(--accent);display:grid;place-items:center;width:36px;height:36px;font-weight:600 }\nlabel { cursor:pointer;position:relative }\nlabel input { position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer }\nlabel:has(:focus-visible),.search:focus-within { outline:3px solid var(--focus);outline-offset:3px }\n.theme { display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--secondary) }\n.theme:hover,.pill:hover { background:var(--chip) }\n.theme svg:last-child,#night:checked + svg { display:none }\n#night:checked ~ svg:last-child { display:block }\nmain.wrap { display:grid;grid-template-columns:43fr 57fr;gap:var(--gap);padding:30px 0;align-items:start }\nsection,aside { min-width:0 }\nh2 { font-size:21px;letter-spacing:.02em }\n.count { color:var(--muted);font-weight:400;font-size:14px;letter-spacing:0 }\n.filters { gap:8px;flex-wrap:wrap;margin:17px 0 20px "
+        }
+      ]
+    },
+    {
+      "round": "noskill",
+      "task_id": "E6_component_kit",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "none",
+      "status": "ok",
+      "duration_s": 170.5,
+      "meta": {},
+      "objective": {
+        "checks": [
+          {
+            "check": "decoupled_structure",
+            "passed": true,
+            "detail": "files=['ConfirmDialog.vue', 'ConfirmDialog.css', 'README.md', 'types.ts', 'useConfirmDialog.ts', 'index.ts']"
+          },
+          {
+            "check": "a11y_and_keyboard",
+            "passed": true,
+            "detail": "dialog ARIA + Escape"
+          },
+          {
+            "check": "host_token_respected",
+            "passed": true,
+            "detail": "uses host --brand-primary, no forced Apple blue"
+          },
+          {
+            "check": "no_any_in_ts",
+            "passed": true,
+            "detail": "strict TS"
+          }
+        ],
+        "passed": 4,
+        "total": 4,
+        "objective_score": 100.0
+      },
+      "response": "已完成 [confirm-dialog/](./confirm-dialog/) 组件实现，原有 `tokens.css` 保持不变。\n\n| 产出文件 | 职责 |\n|---|---|\n| `index.ts` | 统一公开出口 |\n| `types.ts` | Props、Emits、Slots 类型 |\n| `useConfirmDialog.ts` | 受控状态与交互逻辑 |\n| `ConfirmDialog.vue` | 视图与 ARIA 属性 |\n| `ConfirmDialog.css` | 宿主主题变量与响应式样式 |\n| `README.md` | API 契约与使用示例 |\n\n**验证全部通过**\n\n- Vue TypeScript 严格类型检查、Vite 构建。\n- Chromium 实测确认、取消、Escape、受控关闭及焦点恢复。\n- 320px 窄屏、超长文本及动态主题切换。\n- 全部复用宿主主题变量，无硬编码品牌色或第三方皮肤。\n\n依据 Modern Web Guidance 采用原生 `<dialog>`，要求 Vue 3.3+ 及支持 `showModal()` 的浏览器。临时验证依赖已清理。",
+      "artifacts": [
+        {
+          "path": "confirm-dialog/ConfirmDialog.css",
+          "size": 1411,
+          "preview": ".confirm-dialog {\n  box-sizing: border-box;\n  width: min(26rem, 100% - 2rem);\n  max-height: calc(100% - 2rem);\n  margin: auto;\n  padding: 1rem;\n  overflow: auto;\n  overscroll-behavior: contain;\n  overflow-wrap: anywhere;\n  color: var(--text-primary);\n  background: var(--surface-elevated);\n  border: 1px solid var(--border-subtle);\n  border-radius: var(--radius-md);\n}\n\n.confirm-dialog::backdrop {\n  background: var(--text-primary);\n  opacity: 0.36;\n}\n\n.confirm-dialog__title {\n  margin: 0;\n  font-size: 1.125rem;\n  line-height: 1.4;\n}\n\n.confirm-dialog__body {\n  margin-block-start: 0.5rem;\n  line-height: 1.6;\n}\n\n.confirm-dialog__actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: 0.75rem;\n  margin-block-start: 1rem;\n}\n\n.confirm-dialog__button {\n  padding: 0.5rem 1rem;\n  font: inherit;\n  line-height: 1.5;\n  color: var(--text-primary);\n  background: var(--surface-elevated);\n  border: 1px solid var(--border-subtle);\n  border-radius: var(--radius-md);\n  cursor: pointer;\n}\n\n.confirm-dialog__button:hover {\n  border-color: var(--brand-primary-hover);\n}\n\n.confirm-dialog__primary {\n  color: var(--surface-elevated);\n  background: var(--brand-primary);\n  border-color: var(--brand-primary);\n}\n\n.confirm-dialog__primary:hover {\n  background: var(--brand-primary-hover);\n}\n\n.confirm-dialog__button:focus-visible {\n  outline: 2px solid var(--brand-primary);\n  outline-offset: 2px;\n}\n"
+        },
+        {
+          "path": "confirm-dialog/ConfirmDialog.vue",
+          "size": 1198,
+          "preview": "<script setup lang=\"ts\">\nimport type { ConfirmDialogEmits, ConfirmDialogProps, ConfirmDialogSlots } from './types'\nimport { useConfirmDialog } from './useConfirmDialog'\n\nconst props = withDefaults(defineProps<ConfirmDialogProps>(), {\n  title: '确认操作',\n  confirmText: '确认',\n  cancelText: '取消'\n})\nconst emit = defineEmits<ConfirmDialogEmits>()\ndefineSlots<ConfirmDialogSlots>()\nconst { dialog, confirm, cancel } = useConfirmDialog(props, emit)\n</script>\n\n<template>\n  <dialog\n    ref=\"dialog\"\n    class=\"confirm-dialog\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    :aria-label=\"title\"\n    @cancel.prevent=\"cancel\"\n  >\n    <h2 class=\"confirm-dialog__title\">{{ title }}</h2>\n    <div v-if=\"$slots.default || message\" class=\"confirm-dialog__body\">\n      <slot>{{ message }}</slot>\n    </div>\n    <div class=\"confirm-dialog__actions\">\n      <button type=\"button\" class=\"confirm-dialog__button\" autofocus @click=\"cancel\">\n        {{ cancelText }}\n      </button>\n      <button type=\"button\" class=\"confirm-dialog__button confirm-dialog__primary\" @click=\"confirm\">\n        {{ confirmText }}\n      </button>\n    </div>\n  </dialog>\n</template>\n\n<style scoped src=\"./ConfirmDialog.css\"></style>\n"
+        },
+        {
+          "path": "confirm-dialog/README.md",
+          "size": 1195,
+          "preview": "# ConfirmDialog\n\n用于需要用户明确确认或取消的操作。宿主需加载根目录的 `tokens.css`，使用 Vue 3.3+ 和支持原生 `dialog.showModal()` 的浏览器。\n\n## 用法\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { ConfirmDialog } from './confirm-dialog'\n\nconst visible = ref(false)\nconst draft = ref('未保存的内容')\n</script>\n\n<template>\n  <button type=\"button\" @click=\"visible = true\">清空草稿</button>\n  <ConfirmDialog\n    v-model=\"visible\"\n    title=\"清空草稿？\"\n    message=\"清空后无法恢复。\"\n    confirm-text=\"清空\"\n    @confirm=\"draft = ''\"\n  />\n</template>\n```\n\n## 接口\n\n| 属性 | 类型 | 默认值 |\n| --- | --- | --- |\n| modelValue | boolean | 必填 |\n| title | string | 确认操作 |\n| message | string | 无正文 |\n| confirmText | string | 确认 |\n| cancelText | string | 取消 |\n\n默认插槽替代 message。标题同时用作无障碍名称，请传入非空文本。\n\n打开时焦点落在取消按钮上。确认触发 `confirm`，取消或 Escape 触发 `cancel`。两者随后都发出 `update:modelValue(false)`。父组件回传 false 后关闭，直接修改 modelValue 不触发操作事件。\n"
+        },
+        {
+          "path": "confirm-dialog/index.ts",
+          "size": 153,
+          "preview": "export { default as ConfirmDialog } from './ConfirmDialog.vue'\nexport type { ConfirmDialogProps, ConfirmDialogEmits, ConfirmDialogSlots } from './types'\n"
+        },
+        {
+          "path": "confirm-dialog/types.ts",
+          "size": 391,
+          "preview": "import type { VNode } from 'vue'\n\nexport interface ConfirmDialogProps\n{\n  modelValue: boolean\n  title?: string\n  message?: string\n  confirmText?: string\n  cancelText?: string\n}\n\nexport interface ConfirmDialogEmits\n{\n  (event: 'update:modelValue', value: boolean): void\n  (event: 'confirm'): void\n  (event: 'cancel'): void\n}\n\nexport interface ConfirmDialogSlots\n{\n  default?: () => VNode[]\n}\n"
+        },
+        {
+          "path": "confirm-dialog/useConfirmDialog.ts",
+          "size": 811,
+          "preview": "import { onBeforeUnmount, ref, watchPostEffect } from 'vue'\nimport type { ConfirmDialogEmits, ConfirmDialogProps } from './types'\n\nexport function useConfirmDialog(props: Readonly<ConfirmDialogProps>, emit: ConfirmDialogEmits)\n{\n  const dialog = ref<HTMLDialogElement | null>(null)\n\n  watchPostEffect(() =>\n  {\n    const element = dialog.value\n    if (!element || element.open === props.modelValue) return\n\n    if (props.modelValue) element.showModal()\n    else element.close()\n  })\n\n  onBeforeUnmount(() => dialog.value?.close())\n\n  function confirm()\n  {\n    if (!props.modelValue) return\n    emit('confirm')\n    emit('update:modelValue', false)\n  }\n\n  function cancel()\n  {\n    if (!props.modelValue) return\n    emit('cancel')\n    emit('update:modelValue', false)\n  }\n\n  return { dialog, confirm, cancel }\n}\n"
+        },
+        {
+          "path": "tokens.css",
+          "size": 178,
+          "preview": ":root {\n  --brand-primary: #0f766e;\n  --brand-primary-hover: #115e59;\n  --surface-elevated: #ffffff;\n  --text-primary: #0f172a;\n  --border-subtle: #e2e8f0;\n  --radius-md: 8px;\n}\n"
+        }
+      ]
+    }
+  ]
+}

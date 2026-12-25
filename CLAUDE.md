@@ -11,8 +11,8 @@ claude-uluo/
 ├── plugins/                     ← Plugin 目录
 │   └── memex/
 ├── skills/                      ← Skill 目录（每个也包装为 plugin）
-│   ├── diagram-compiler/
-│   ├── frontend-visual-qa/
+│   ├── diagram/
+│   ├── web-guard/
 │   └── ...
 ├── scripts/
 │   └── setup.sh                 ← 一键引入脚本
@@ -81,7 +81,7 @@ curl -fsSL https://raw.githubusercontent.com/YuluoY/claude-uluo/main/scripts/ins
 
 ## Workspace 打包规范
 
-claude-uluo workspace 内的 skill 需创建 `.claude-plugin/plugin.json` 用于 plugin 分发。此规范是 workspace 级别，不影响 uluo-skill-creator 创建的 skill 本身。
+claude-uluo workspace 内的 skill 需创建 `.claude-plugin/plugin.json` 用于 plugin 分发。此规范是 workspace 级别，不影响 `skill-creator` 创建的独立 skill 本身。
 
 ### plugin.json 必需字段
 
@@ -96,9 +96,9 @@ claude-uluo workspace 内的 skill 需创建 `.claude-plugin/plugin.json` 用于
 
 ```json
 {
-  "name": "uluo-skill-creator",
-  "version": "0.3.0",
-  "description": "规范化+流程化的 skill 创建器",
+  "name": "web-guard",
+  "version": "1.0.0",
+  "description": "Web 工程质量、架构边界与无偏见静态检查护栏",
   "skills": "./"
 }
 ```
@@ -109,16 +109,17 @@ claude-uluo workspace 内的 skill 需创建 `.claude-plugin/plugin.json` 用于
 |------|------|------|
 | Meta | claude-uluo-all | `plugins/claude-uluo-all/` |
 | Plugin | memex | `plugins/memex/` |
-| Plugin | diagram-compiler | `skills/diagram-compiler/` |
-| Plugin | frontend-visual-qa | `skills/frontend-visual-qa/` |
-| Plugin | html-blueprint | `skills/html-blueprint/` |
-| Plugin | impeccable | `skills/impeccable/` |
-| Plugin | skill-creator | `skills/skill-creator/` |
-| Plugin | spirit-forge | `skills/spirit-forge/` |
-| Plugin | uluo-change-flow | `skills/uluo-change-flow/` |
-| Plugin | uluo-spec-driven | `skills/uluo-spec-driven/` |
-| Plugin | uluo-skill-creator | `skills/uluo-skill-creator/` |
-| Plugin | uluo-web-standards | `skills/uluo-web-standards/` |
-| Plugin | ui-component-creator | `skills/ui-component-creator/` |
-| Plugin | avoid-ai-writing | `skills/avoid-ai-writing/` |
-| Plugin | video-production | `skills/video-production/` |
+| Skill (收录) | impeccable | `skills/impeccable/` |
+| Skill (收录) | modern-web-guidance | `skills/modern-web-guidance/` |
+| Skill (收录) | web-design-guidelines | `skills/web-design-guidelines/` |
+| Skill (收录) | skill-creator | `skills/skill-creator/` |
+| Skill (自研) | natural-writing | `skills/natural-writing/` |
+| Skill (自研) | diagram | `skills/diagram/` |
+| Skill (自研) | video | `skills/video/` |
+| Skill (自研) | persona-forge | `skills/persona-forge/` |
+| Skill (自研) | html-proto | `skills/html-proto/` |
+| Skill (自研) | component-kit | `skills/component-kit/` |
+| Skill (自研) | web-guard | `skills/web-guard/` |
+| Skill (自研) | spec-flow | `skills/spec-flow/` |
+
+> 仓库级离线 Skill 静态校验工具：`node scripts/skill-lint.mjs --strict`（开源收录区唯一真源为根目录 `curated-upstream.json`，可用 `node scripts/skill-lint.mjs --check-upstream` 检查上游版本更新；创建/迭代/评测 Skill 统一使用官方 `skill-creator`）。

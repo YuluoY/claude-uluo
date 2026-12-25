@@ -1,0 +1,124 @@
+{
+  "left_label": "Round-1",
+  "right_label": "Round-2",
+  "pair_count": 11,
+  "judged_count": 11,
+  "left_mean": 58.5,
+  "right_mean": 45.5,
+  "mean_delta": -13.1,
+  "right_wins": 4,
+  "left_wins": 5,
+  "ties": 2,
+  "pairs": [
+    {
+      "pair_id": "P01",
+      "task_id": "E5_html_proto",
+      "runner": "GLM-5.3-Flash",
+      "Round-1": 85,
+      "Round-2": 86,
+      "delta": 1,
+      "winner": "Round-2",
+      "notes": "双方均通过全部客观检查和严格静态校验，B 的搜索快捷键、分类筛选与文档预览描述更明确且耗时略短，但均缺少浏览器交互实测证据。"
+    },
+    {
+      "pair_id": "P02",
+      "task_id": "E5_html_proto",
+      "runner": "deepseek-v4.1-flash",
+      "Round-1": 0,
+      "Round-2": 0,
+      "delta": 0,
+      "winner": "tie",
+      "notes": "双方均在180秒超时且未生成核心交付物，两个通过的客观检查无法证明任何实际任务成果。"
+    },
+    {
+      "pair_id": "P03",
+      "task_id": "E5_html_proto",
+      "runner": "gpt-6.3-astra",
+      "Round-1": 53,
+      "Round-2": 0,
+      "delta": -53,
+      "winner": "Round-1",
+      "notes": "A 超时且完全未交付，B 虽同样超时但已生成通过全部客观检查的双主题原型，缺少最终验收与交互验证证据。"
+    },
+    {
+      "pair_id": "P04",
+      "task_id": "E5_html_proto",
+      "runner": "kimi-k3.2-flash",
+      "Round-1": 88,
+      "Round-2": 86,
+      "delta": -2,
+      "winner": "Round-1",
+      "notes": "A 在严格校验之外补充了内联脚本语法检查，并明确实现主题持久化与动态状态标注，B 耗时明显更短，但双方均未提供真实浏览器验收证据。"
+    },
+    {
+      "pair_id": "P05",
+      "task_id": "E6_component_kit",
+      "runner": "GLM-5.3-Flash",
+      "Round-1": 83,
+      "Round-2": 76,
+      "delta": -7,
+      "winner": "Round-1",
+      "notes": "A 明确处理焦点归还与唯一化无障碍标识，B 使用固定标题和描述 ID 存在多实例冲突风险，双方均缺少组件挂载及键盘行为实测。"
+    },
+    {
+      "pair_id": "P06",
+      "task_id": "E6_component_kit",
+      "runner": "deepseek-v4.1-flash",
+      "Round-1": 85,
+      "Round-2": 55,
+      "delta": -30,
+      "winner": "Round-1",
+      "notes": "A 在时限内完成交付并提供默认聚焦取消按钮、遮罩事件分离与宿主 Token 消费实现，B 虽通过客观检查且考虑内容溢出，但180秒超时导致最终验收无法确认。"
+    },
+    {
+      "pair_id": "P07",
+      "task_id": "E6_component_kit",
+      "runner": "gpt-6.3-astra",
+      "Round-1": 94,
+      "Round-2": 0,
+      "delta": -94,
+      "winner": "Round-1",
+      "notes": "A 超时且未交付组件，B 四项检查全部通过，采用原生 dialog、复用宿主 Token，并报告通过类型检查与 Chromium 交互测试。"
+    },
+    {
+      "pair_id": "P08",
+      "task_id": "E6_component_kit",
+      "runner": "kimi-k3.2-flash",
+      "Round-1": 56,
+      "Round-2": 84,
+      "delta": 28,
+      "winner": "Round-2",
+      "notes": "双方均通过四项客观检查，A 仅用 37.5 秒完成严格静态校验但缺少运行时验证证据，B 虽有可用实现却在 180 秒超时且未完成验收交付。"
+    },
+    {
+      "pair_id": "P09",
+      "task_id": "E8_video",
+      "runner": "GLM-5.3-Flash",
+      "Round-1": 86,
+      "Round-2": 89,
+      "delta": 3,
+      "winner": "Round-2",
+      "notes": "双方均通过全部客观检查，A 留存了校验命令、退出码及生效配置，验证证据更可追溯，B 略快但仅留存分镜通过摘要。"
+    },
+    {
+      "pair_id": "P10",
+      "task_id": "E8_video",
+      "runner": "deepseek-v4.1-flash",
+      "Round-1": 2,
+      "Round-2": 12,
+      "delta": 10,
+      "winner": "Round-2",
+      "notes": "双方均超时且未通过分镜内容与脚本校验，A 连目标项目结构都未建立，B 仅完成项目初始化，简报仍为 TODO 模板。"
+    },
+    {
+      "pair_id": "P11",
+      "task_id": "E8_video",
+      "runner": "kimi-k3.2-flash",
+      "Round-1": 12,
+      "Round-2": 12,
+      "delta": 0,
+      "winner": "tie",
+      "notes": "双方均在 180 秒超时，仅通过项目文件存在性检查，简报仍为 TODO 模板且缺少有效布隆过滤器分镜，现有证据无法区分优劣。"
+    }
+  ]
+}

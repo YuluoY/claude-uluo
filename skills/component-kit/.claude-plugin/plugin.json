@@ -1,0 +1,9 @@
+{
+  "name": "component-kit",
+  "version": "1.0.0",
+  "description": "跨项目 UI 组件库原语工程契约：独立公开类型、headless 逻辑解耦、宿主设计 Token 消费与 ARIA/键盘无障碍，配源码级零依赖校验器",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["component-library", "ui-primitives", "vue", "react", "web-components", "a11y", "design-tokens"],
+  "license": "MIT",
+  "skills": "./"
+}

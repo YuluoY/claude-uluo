@@ -1,9 +1,9 @@
 {
   "name": "impeccable",
-  "version": "0.1.0",
-  "description": "Design, critique, audit, polish, or improve frontend interfaces. Covers UX review, visual hierarchy, accessibility, theming, typography, color, and motion.",
-  "author": { "name": "claude-uluo" },
-  "keywords": ["frontend", "design", "ux", "ui", "accessibility", "theming"],
-  "license": "MIT",
+  "version": "4.13.20",
+  "description": "Design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+  "author": { "name": "pbakaus" },
+  "keywords": ["frontend", "design", "ux", "ui", "accessibility", "theming", "ios", "android"],
+  "license": "Apache-2.0",
   "skills": "./"
 }

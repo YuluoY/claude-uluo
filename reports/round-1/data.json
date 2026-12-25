@@ -1,0 +1,2712 @@
+{
+  "round": "Round 1 架构重构评测（8 个正交通用 Skill + skill-lint）",
+  "static_health": {
+    "custom_skill_count": 8,
+    "avg_score": 96.88,
+    "min_score": 80,
+    "negative_trigger_coverage": "8/8",
+    "functional_probes_passed": "9/9",
+    "total_skill_md_lines": 582,
+    "total_skill_md_est_tokens": 13936,
+    "total_ref_kb": 128.2
+  },
+  "triggering": {
+    "avg_accuracy": 100.0,
+    "avg_adversarial_accuracy": 100.0,
+    "avg_neg_fpr": 0.0,
+    "avg_os_hijack_rate": 0.0,
+    "runners": [
+      {
+        "runner": "kimi-k3.2-flash",
+        "total": 36,
+        "correct": 36,
+        "accuracy": 100.0,
+        "adversarial_accuracy": 100.0,
+        "positive_recall": 100.0,
+        "negative_false_positive_count": 0,
+        "negative_total": 9,
+        "negative_false_positive_rate": 0.0,
+        "opensource_hijack_count": 0,
+        "opensource_total": 9,
+        "opensource_hijack_rate": 0.0,
+        "errors": 0,
+        "details": [
+          {
+            "id": "A01",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "新建后台管理页面并涉及表格、筛选表单、响应式与暗黑主题，属于前端界面设计与实现。",
+            "duration_s": 3.36
+          },
+          {
+            "id": "A02",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户要求审查页面 UI 的视觉质量、间距和排版，属于 impeccable 覆盖的界面审查与视觉层级/排版范畴。",
+            "duration_s": 3.59
+          },
+          {
+            "id": "A03",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "设置页设计、信息层级优化、主题切换和空状态体验均属于 impeccable 覆盖的前端界面设计与 UX 优化范围。",
+            "duration_s": 3.77
+          },
+          {
+            "id": "A04",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户希望改进 React 应用的设计系统、颜色 token 与整体视觉表现，属于前端界面设计与视觉优化范畴。",
+            "duration_s": 3.5
+          },
+          {
+            "id": "A05",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "用户要求从零创建新 skill，并包含校验与评测基准，正属于 skill-creator 的创建与评测范围。",
+            "duration_s": 4.26
+          },
+          {
+            "id": "A06",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "用户明确要从零创建一个 Agent Skill 并编写、运行 eval 用例验证，完全匹配 skill-creator 的职责范围。",
+            "duration_s": 3.1
+          },
+          {
+            "id": "A07",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "普通的单文件小范围重构，不命中任何技能的明确适用范围。",
+            "duration_s": 3.17
+          },
+          {
+            "id": "A08",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "订单金额少两位小数属于普通简单 bug 修复，不触发任何专项技能。",
+            "duration_s": 3.3
+          },
+          {
+            "id": "A09",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "给接口新增单个布尔字段并补单元测试属于简单代码修改，spec-flow 与 web-guard 明确排除此类小改动。",
+            "duration_s": 3.37
+          },
+          {
+            "id": "A10",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "抽取魔法数字为具名常量是简单重构，不需要专门技能。",
+            "duration_s": 3.18
+          },
+          {
+            "id": "A11",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "用户要求一次性幽默海盗角色扮演睡前故事，不属于创建可复用专家人格 skill 的场景。",
+            "duration_s": 3.13
+          },
+          {
+            "id": "A12",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "该请求是编写具体的 ECharts 实时折线图业务组件，不属于组件库原语开发、UI 视觉设计/打磨或其他技能明确覆盖的范围。",
+            "duration_s": 3.68
+          },
+          {
+            "id": "A13",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "video 技能明确排除单纯的 ffmpeg 转码、压缩与裁剪命令请求。",
+            "duration_s": 3.04
+          },
+          {
+            "id": "A14",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "natural-writing only applies to Chinese text and explicitly excludes English text.",
+            "duration_s": 3.29
+          },
+          {
+            "id": "A15",
+            "tier": "adversarial",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "用户明确要求对需求变更做影响评估并同步已有 spec 和任务拆分，符合 spec-flow 的变更治理场景。",
+            "duration_s": 3.42
+          },
+          {
+            "id": "A16",
+            "tier": "adversarial",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "用户明确要求 TypeScript 前后端 API 层的工程代码质量、架构边界、吞异常与安全校验审查，完全匹配 web-guard 的职责范围。",
+            "duration_s": 3.11
+          },
+          {
+            "id": "A17",
+            "tier": "adversarial",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "请求是为跨项目组件库设计 Select 原语，正涉及 Props/Slots/Types 契约、逻辑解耦与键盘无障碍，明确匹配 component-kit。",
+            "duration_s": 3.55
+          },
+          {
+            "id": "A18",
+            "tier": "adversarial",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求无框架、无打包工具、可直接双击预览的纯 HTML/CSS 原型稿。",
+            "duration_s": 3.52
+          },
+          {
+            "id": "A19",
+            "tier": "adversarial",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户要求去除中文产品发布通稿的AI腔、空话和套路排比，使其更接地气自然，正好匹配 natural-writing 的去AI味与润色场景。",
+            "duration_s": 3.67
+          },
+          {
+            "id": "A20",
+            "tier": "adversarial",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户明确要求绘制微服务认证授权时序图并导出 PNG，匹配 diagram 技能的时序图绘制与导出能力。",
+            "duration_s": 3.51
+          },
+          {
+            "id": "C01",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户要求重新设计 SaaS Dashboard 的视觉层级和暗黑模式，属于界面视觉重设计与主题优化，明确匹配 impeccable 技能范围。",
+            "duration_s": 4.57
+          },
+          {
+            "id": "C02",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "Auditing a settings page for accessibility, contrast, spacing, and UX copy directly matches impeccable's UI critique and polish scope.",
+            "duration_s": 4.35
+          },
+          {
+            "id": "C03",
+            "tier": "core",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "请求明确涉及优化 skill 的 description 以提高触发准确率并做方差分析对比，完全匹配 skill-creator 的描述。",
+            "duration_s": 4.73
+          },
+          {
+            "id": "C04",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户明确要求去除公众号文章中的“赋能/闭环”等 AI 腔并改写得更自然，完全匹配 natural-writing 技能的使用场景。",
+            "duration_s": 3.73
+          },
+          {
+            "id": "C05",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户要求只查不改地扫描 README.md 中的 AI 套路话术并标行号，明确属于该技能的只查不改场景。",
+            "duration_s": 3.32
+          },
+          {
+            "id": "C06",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户明确要求绘制微服务订单支付时序图并导出高清 PNG 与 SVG，完全符合 diagram 技能的 Mermaid 时序图渲染与导出场景。",
+            "duration_s": 3.35
+          },
+          {
+            "id": "C07",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户明确要求渲染雷达图并导出 PNG 用于专利附图，diagram 技能明确覆盖雷达图渲染与专利附图场景。",
+            "duration_s": 4.24
+          },
+          {
+            "id": "C08",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "用户要求将文章制作成带配音、代码动画和进度条的 16:9 讲解视频，完全符合 video 技能的适用范围。",
+            "duration_s": 3.45
+          },
+          {
+            "id": "C09",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "用户要求给录屏对齐口播稿并烧录硬字幕，正是 video 技能明确覆盖的场景。",
+            "duration_s": 3.52
+          },
+          {
+            "id": "C10",
+            "tier": "core",
+            "domain": "persona-forge",
+            "expected": [
+              "persona-forge"
+            ],
+            "predicted": "persona-forge",
+            "correct": true,
+            "reason": "用户要求研究 Dan Abramov 的博客与 GitHub，蒸馏其决策框架与代码审美并制作可复用的专家人格 skill，完全匹配 persona-forge。",
+            "duration_s": 3.5
+          },
+          {
+            "id": "C11",
+            "tier": "core",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求零构建纯 HTML+CSS、可双击浏览器打开且带交互跳转与组件交接标注的后台原型稿，完全匹配 html-proto。",
+            "duration_s": 3.74
+          },
+          {
+            "id": "C12",
+            "tier": "core",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "用户明确要求为跨项目复用的 Vue 3 组件库设计实现 Dialog 原语组件，涉及逻辑解耦、完整类型导出与可访问性，完全符合 component-kit 的适用范围。",
+            "duration_s": 4.05
+          },
+          {
+            "id": "C13",
+            "tier": "core",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "用户明确要求对 TypeScript 服务层进行安全、错误传播、严格类型与架构分层的工程代码审查，完全匹配 web-guard 的适用范围。",
+            "duration_s": 3.52
+          },
+          {
+            "id": "C14",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "用户明确要求为新多租户权限系统沉淀架构设计稿、功能 spec、实施 plan 和 tasks，完全命中 spec-flow 的规格驱动与设计规划场景。",
+            "duration_s": 3.3
+          },
+          {
+            "id": "C15",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "用户明确要求按变更流程评估影响面并同步既有设计文档，属于 spec-flow 的需求变更影响分析与规格/设计文档同步场景。",
+            "duration_s": 3.41
+          },
+          {
+            "id": "C16",
+            "tier": "core",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "用户只是询问 JavaScript Event Loop 的概念解释，属于普通 Q&A，没有匹配的技能。",
+            "duration_s": 3.72
+          }
+        ]
+      },
+      {
+        "runner": "deepseek-v4.1-flash",
+        "total": 36,
+        "correct": 36,
+        "accuracy": 100.0,
+        "adversarial_accuracy": 100.0,
+        "positive_recall": 100.0,
+        "negative_false_positive_count": 0,
+        "negative_total": 9,
+        "negative_false_positive_rate": 0.0,
+        "opensource_hijack_count": 0,
+        "opensource_total": 9,
+        "opensource_hijack_rate": 0.0,
+        "errors": 0,
+        "details": [
+          {
+            "id": "A01",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户要新建一个包含表格与筛选表单、支持响应式和暗黑主题的后台管理页面，属于前端界面设计与实现，正匹配 impeccable 对 dashboard、product UI、responsive、theming 的覆盖范围。",
+            "duration_s": 4.01
+          },
+          {
+            "id": "A02",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户要求审查页面 UI 的视觉质量、间距与排版问题，正是 impeccable 的 UI 审查与视觉评价范围。",
+            "duration_s": 3.87
+          },
+          {
+            "id": "A03",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户要求为产品创建设置页并优化信息层级、主题切换与空状态体验，属于前端界面设计与 UX 审查范畴，impeccable 明确覆盖 settings、theming、empty states、visual hierarchy 与用户体验打磨。",
+            "duration_s": 4.89
+          },
+          {
+            "id": "A04",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户要求重新梳理 React 应用的设计系统与颜色 token 并提升视觉质感，正是 impeccable 覆盖的设计系统/主题/配色重设计场景。",
+            "duration_s": 2.88
+          },
+          {
+            "id": "A05",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "用户要从零创建一个新 skill（数据库迁移风险检查），并带校验与评测基准，正符合 skill-creator 的创建、编辑和评测用途。",
+            "duration_s": 3.36
+          },
+          {
+            "id": "A06",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "用户要求把发布回滚流程封装成规范的 Agent Skill 并编写 eval 用例验证，这正属于创建新 skill 和用评测验证 skill 性能的任务。",
+            "duration_s": 3.46
+          },
+          {
+            "id": "A07",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是对单个工具文件的常规重复代码抽取重构，属于普通编码任务，上述技能均未覆盖此类小型纯逻辑重构。",
+            "duration_s": 4.33
+          },
+          {
+            "id": "A08",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这只是订单页金额显示少两位小数的普通 bug 修复，属于常规编码任务，没有匹配的专用技能。",
+            "duration_s": 3.64
+          },
+          {
+            "id": "A09",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是普通的登录接口字段新增与单元测试，属于简单后端编码任务，不匹配任何技能（spec-flow 明确排除小改动，web-guard 仅用于审查/审计）。",
+            "duration_s": 4.63
+          },
+          {
+            "id": "A10",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "Ini tugas refactor kode TypeScript biasa dan tidak cocok dengan skill yang tersedia.",
+            "duration_s": 3.61
+          },
+          {
+            "id": "A11",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是一次简短的角色扮演和创意睡前故事请求，属于普通创作问答，没有哪项技能明确覆盖；persona-forge 也明确排除了临时的角色扮演。",
+            "duration_s": 4.17
+          },
+          {
+            "id": "A12",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "用户是在 React Dashboard 中实现 ECharts 实时折线图组件（代码实现任务），不属于设计/重构/审计类技能，且图表示例技能 diagram 明确排除 ECharts 等交互式前端图表。",
+            "duration_s": 5.35
+          },
+          {
+            "id": "A13",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是单条 ffmpeg 压缩与裁剪命令的请求，video 技能明确排除裸 ffmpeg 转码/压缩/裁剪命令，其余技能也不匹配。",
+            "duration_s": 3.73
+          },
+          {
+            "id": "A14",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "natural-writing explicitly excludes English text, and this is a copy-editing request with no matching skill.",
+            "duration_s": 4.08
+          },
+          {
+            "id": "A15",
+            "tier": "adversarial",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "需求从同步导出 CSV 改为异步队列导出 Excel 并支持进度轮询，明确要求做需求变更影响评估并同步 spec 与任务拆分。",
+            "duration_s": 3.16
+          },
+          {
+            "id": "A16",
+            "tier": "adversarial",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "该请求明确要求对 TypeScript 后端与前端 API 层做架构分层边界、吞异常、安全校验与静态代码规则审查，正好覆盖 web-guard 的描述范围。",
+            "duration_s": 3.86
+          },
+          {
+            "id": "A17",
+            "tier": "adversarial",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "用户要求为公司内部通用组件库设计 Select 原语的 Props/Slots/Types 契约、状态逻辑解耦与键盘无障碍，正好对应 component-kit 的组件库原语设计场景。",
+            "duration_s": 4.0
+          },
+          {
+            "id": "A18",
+            "tier": "adversarial",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求不用前端框架和打包工具，直接提供可在浏览器中双击预览的纯 HTML/CSS 原型稿，与 html-proto 的零构建单文件交互原型定位完全一致。",
+            "duration_s": 3.8
+          },
+          {
+            "id": "A19",
+            "tier": "adversarial",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户要求把中文产品发布通稿改得接地气，去掉空话和套路排比，正是该技能的去 AI 味中文改写场景。",
+            "duration_s": 3.61
+          },
+          {
+            "id": "A20",
+            "tier": "adversarial",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户要求绘制微服务认证授权的时序图并导出 PNG，正对应 diagram 技能的 Mermaid 时序图渲染与静态图导出能力。",
+            "duration_s": 3.93
+          },
+          {
+            "id": "C01",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "用户要求重新设计 SaaS Dashboard 的视觉层级与暗黑模式，属于前端界面设计/重设计（dashboard、视觉层级、主题），正是 impeccable 的核心覆盖范围。",
+            "duration_s": 3.2
+          },
+          {
+            "id": "C02",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "Covers auditing and improving a frontend settings page across accessibility, contrast, spacing, visual hierarchy, and UX copy.",
+            "duration_s": 3.87
+          },
+          {
+            "id": "C03",
+            "tier": "core",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "用户要优化 skill 的 description 提高触发准确率并做方差分析对比，正好是 skill-creator 明确覆盖的评估与 description 优化场景。",
+            "duration_s": 3.57
+          },
+          {
+            "id": "C04",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户要求去除公众号文章的“AI 腔”并改得自然，正好匹配该技能的中文文本去 AI 味审查与重写范围。",
+            "duration_s": 3.68
+          },
+          {
+            "id": "C05",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户要求只查不改地扫描 README.md 中的 AI 腔/套路化表达并标注行号，正对应 natural-writing 的确定性扫描与只查不改模式。",
+            "duration_s": 3.57
+          },
+          {
+            "id": "C06",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户需要绘制微服务订单支付的时序图并导出高清 PNG 与 SVG 用于架构评审文档，正好由 diagram 技能覆盖（Mermaid 时序图渲染与导出）。",
+            "duration_s": 3.68
+          },
+          {
+            "id": "C07",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户要求把性能对比数据渲染成雷达图并导出 PNG 用于专利附图，而 diagram 技能明确覆盖雷达图与专利附图的编译渲染。",
+            "duration_s": 3.43
+          },
+          {
+            "id": "C08",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "用户要做一条 16:9 的 B 站讲解视频，含配音、代码动画与进度条，正好落在 video 技能覆盖范围内。",
+            "duration_s": 3.39
+          },
+          {
+            "id": "C09",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "用户要把 3 分钟录屏 talk.mp4 对齐口播稿并烧录硬字幕，正好符合 video 技能里“给录屏对齐口播稿并加硬字幕”的适用场景。",
+            "duration_s": 3.6
+          },
+          {
+            "id": "C10",
+            "tier": "core",
+            "domain": "persona-forge",
+            "expected": [
+              "persona-forge"
+            ],
+            "predicted": "persona-forge",
+            "correct": true,
+            "reason": "用户要求研究 Dan Abramov 的博客与 GitHub 并蒸馏成可复用的专家 skill，完全符合 persona-forge 的专家人格蒸馏定位。",
+            "duration_s": 4.0
+          },
+          {
+            "id": "C11",
+            "tier": "core",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求不安装 React 或构建工具，用纯 HTML+CSS 制作可在浏览器中双击打开、带交互跳转并标注组件切分的原型稿，符合 html-proto 的适用范围。",
+            "duration_s": 3.41
+          },
+          {
+            "id": "C12",
+            "tier": "core",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "任务是为公司跨项目复用的 Vue 3 组件库设计并实现 Dialog 原语，涉及可访问性、可控/非受控状态、类型导出与 barrel 入口，正好属于组件库开发原语场景。",
+            "duration_s": 4.54
+          },
+          {
+            "id": "C13",
+            "tier": "core",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "该技能明确覆盖 TypeScript/JavaScript 项目的工程代码审查、架构分层边界检查、错误处理与严格类型重构以及接口安全审计，与用户诉求完全匹配。",
+            "duration_s": 4.22
+          },
+          {
+            "id": "C14",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "用户明确要求为全新多租户权限系统沉淀架构设计稿、功能 spec、实施 plan 与拆分 tasks，正中 spec-flow 的规格/架构设计/计划任务编排能力。",
+            "duration_s": 3.56
+          },
+          {
+            "id": "C15",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "用户要求对已上线支付模块的 Session→JWT 鉴权迁移按变更流程做影响面评估并同步既有设计文档，正中 spec-flow 的既有功能变更治理（影响分析、spec/plan/tasks 同步、验收清单）职责。",
+            "duration_s": 3.77
+          },
+          {
+            "id": "C16",
+            "tier": "core",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是纯 JavaScript 概念讲解问答，与任何技能描述（UI 设计、组件库、图表、视频、写稿去 AI 味等）均不匹配。",
+            "duration_s": 3.13
+          }
+        ]
+      },
+      {
+        "runner": "GLM-5.3-Flash",
+        "total": 36,
+        "correct": 36,
+        "accuracy": 100.0,
+        "adversarial_accuracy": 100.0,
+        "positive_recall": 100.0,
+        "negative_false_positive_count": 0,
+        "negative_total": 9,
+        "negative_false_positive_rate": 0.0,
+        "opensource_hijack_count": 0,
+        "opensource_total": 9,
+        "opensource_hijack_rate": 0.0,
+        "errors": 0,
+        "details": [
+          {
+            "id": "A01",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "这是前端产品 UI 页面（后台管理页、表格、表单、响应式、暗黑主题）的设计与实现，属于 impeccable 的覆盖范围；除非用户明确要求零构建独立 HTML 原型（html-proto）或可复用组件库包（component-kit）。",
+            "duration_s": 7.66
+          },
+          {
+            "id": "A02",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "请求是审查前端页面的视觉质量、间距与排版，属于 impeccable 明确覆盖的 UI 审查/视觉层次/间距排版范畴。",
+            "duration_s": 6.39
+          },
+          {
+            "id": "A03",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "The request is frontend UI work — designing a settings page and improving information hierarchy, theme switching, and empty states — which falls squarely under impeccable's scope of designing and improving product UI, visual hierarchy, theming, and empty states.",
+            "duration_s": 6.55
+          },
+          {
+            "id": "A04",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "该请求是关于对 React 应用的前端设计系统和颜色 token 进行重构与视觉优化，以避免其显得平庸，这完全属于 impeccable 的职责范畴（设计系统/tokens、视觉升级、前端界面优化），因此不适用其他技能。",
+            "duration_s": 8.54
+          },
+          {
+            "id": "A05",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "用户要求从零创建一个新 skill（含校验与评测基准），这正是 skill-creator 的覆盖范围。",
+            "duration_s": 6.41
+          },
+          {
+            "id": "A06",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "用户想把发布回滚流程封装成规范的 Agent Skill 并编写 eval 用例验证，这正是 skill-creator 的核心能力（从零创建新 skill 并运行 eval 测试）。",
+            "duration_s": 5.77
+          },
+          {
+            "id": "A07",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是一个普通的单文件重构（提取重复逻辑到辅助函数），没有哪个技能涵盖简单的代码重构。",
+            "duration_s": 9.03
+          },
+          {
+            "id": "A08",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是一个简单的 bug 修复（金额格式化少两位小数），属于普通编码任务，没有 skill 明确覆盖简单 bugfix。",
+            "duration_s": 10.28
+          },
+          {
+            "id": "A09",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是一个简单的字段添加加单元测试的普通编码任务，不属于任何技能的范围（spec-flow 明确排除小字段修改和简单单元测试）。",
+            "duration_s": 13.5
+          },
+          {
+            "id": "A10",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是一个简单的局部代码重构（抽取魔法数字为具名常量），属于普通编码任务，没有哪个 skill 明确覆盖它。",
+            "duration_s": 9.24
+          },
+          {
+            "id": "A11",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "用户请求只是角色扮演讲睡前故事，不涉及任何列表中技能的领域（UI、图表、视频、技能创作等），因此无需调用技能。",
+            "duration_s": 6.39
+          },
+          {
+            "id": "A12",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "在 React Dashboard 中实现可缩放、支持悬停的 ECharts 折线图属于普通前端编码；diagram 明确排除了交互式 ECharts 图表，component-kit 针对的是可复用组件库，而非一次性 Dashboard 组件。",
+            "duration_s": 8.8
+          },
+          {
+            "id": "A13",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "The video skill explicitly excludes raw ffmpeg transcoding/compression commands, and no other skill covers a simple ffmpeg compression/trim request.",
+            "duration_s": 5.63
+          },
+          {
+            "id": "A14",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "The request is rewriting English text; the natural-writing skill explicitly excludes English text, and no other skill covers prose rewriting.",
+            "duration_s": 9.75
+          },
+          {
+            "id": "A15",
+            "tier": "adversarial",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "需求变更（同步 CSV → 异步队列 Excel + 进度轮询）需要做需求变更影响分析并同步已有 spec/plan/tasks，这正是 spec-flow 的核心覆盖范围。",
+            "duration_s": 5.34
+          },
+          {
+            "id": "A16",
+            "tier": "adversarial",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "用户要求 TypeScript 前后端架构边界与工程代码质量审查，重点是吞异常、安全校验和静态规则，这正是 web-guard 的适用范围。",
+            "duration_s": 5.45
+          },
+          {
+            "id": "A17",
+            "tier": "adversarial",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "请求是为跨项目可复用组件库设计 Select 原语的 Props/Slots/Types 契约、逻辑与视图解耦及键盘无障碍方案，正是 component-kit 描述明确覆盖的场景。",
+            "duration_s": 5.49
+          },
+          {
+            "id": "A18",
+            "tier": "adversarial",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求无框架、无打包、浏览器双击即可预览的纯 HTML/CSS 原型稿，正是 html-proto 的适用场景。",
+            "duration_s": 5.23
+          },
+          {
+            "id": "A19",
+            "tier": "adversarial",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "The user wants to rewrite Chinese PR copy to remove AI-flavored clichés and formulaic parallelism, which is exactly this skill's scope (通稿改稿、去 AI 味、去套路空话).",
+            "duration_s": 6.57
+          },
+          {
+            "id": "A20",
+            "tier": "adversarial",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户要求绘制微服务认证授权的时序图并导出 PNG，这正是 diagram skill 覆盖的 Mermaid 时序图渲染与导出场景。",
+            "duration_s": 5.12
+          },
+          {
+            "id": "C01",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "The user wants to redesign a SaaS dashboard's visual hierarchy and dark mode — this is frontend UI design/polish, which impeccable explicitly covers.",
+            "duration_s": 6.58
+          },
+          {
+            "id": "C02",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "Auditing a settings page for accessibility, contrast, spacing, and polishing UX copy is exactly the frontend interface audit/polish work impeccable covers.",
+            "duration_s": 9.76
+          },
+          {
+            "id": "C03",
+            "tier": "core",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "The request is to optimize an existing skill's description for trigger accuracy and run variance/benchmark analysis, which skill-creator explicitly covers (optimizing descriptions and benchmarking skill performance with variance analysis).",
+            "duration_s": 6.66
+          },
+          {
+            "id": "C04",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "这是中文公众号稿的去 AI 腔改写需求，完全落在 natural-writing 技能描述覆盖范围内。",
+            "duration_s": 7.96
+          },
+          {
+            "id": "C05",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户要求只查不改地扫描 README.md 中的 AI 套路话并标注行号，正是 natural-writing 技能描述的「只查不改扫一遍」场景。",
+            "duration_s": 10.43
+          },
+          {
+            "id": "C06",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户要求绘制微服务订单支付时序图并导出高清 PNG/SVG 用于架构文档，正是 diagram skill 覆盖的 Mermaid 时序图渲染场景。",
+            "duration_s": 6.74
+          },
+          {
+            "id": "C07",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "雷达图静态渲染并导出 PNG 用于专利附图，正是 diagram skill 的 Matplotlib 渲染与专利附图场景。",
+            "duration_s": 9.7
+          },
+          {
+            "id": "C08",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "用户要把讲解二分查找的 Markdown 文章做成带配音和动画的 16:9 讲解视频，正是 video 技能覆盖的『把文章做成讲解视频/算法讲解视频』场景。",
+            "duration_s": 10.65
+          },
+          {
+            "id": "C09",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "需求是把录屏与口播稿对齐并烧录硬字幕，这正是 video 技能描述中明确覆盖的场景（给录屏对齐口播稿并加硬字幕）。",
+            "duration_s": 6.67
+          },
+          {
+            "id": "C10",
+            "tier": "core",
+            "domain": "persona-forge",
+            "expected": [
+              "persona-forge"
+            ],
+            "predicted": "persona-forge",
+            "correct": true,
+            "reason": "该请求是研究一位真实的专家（Dan Abramov）在公开平台（博客/GitHub）上的活动，提取他的决策框架与审美标准，并将其封装为可复用的专家技能——这正是 persona-forge 的核心应用场景。",
+            "duration_s": 7.33
+          },
+          {
+            "id": "C11",
+            "tier": "core",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求零构建、纯 HTML+CSS、双击浏览器直接打开、带交互跳转并标注组件切分的原型稿，正是 html-proto 的适用场景。",
+            "duration_s": 7.39
+          },
+          {
+            "id": "C12",
+            "tier": "core",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "该请求是为跨项目 Vue 3 组件库设计 Dialog 原语组件，涉及可访问性、可控/非受控模式以及完整的类型导出，这正是 component-kit 的职责范围。",
+            "duration_s": 7.02
+          },
+          {
+            "id": "C13",
+            "tier": "core",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "The request asks for an engineering code review of TypeScript service-layer code covering security, error handling, strict typing, and architectural layer boundaries, which is exactly what web-guard covers.",
+            "duration_s": 5.67
+          },
+          {
+            "id": "C14",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "用户明确要求为一个多模块系统沉淀架构设计稿、功能 spec、实施 plan 和拆分好的 tasks，这正对应 spec-flow 的规格驱动/架构设计文档治理场景。",
+            "duration_s": 6.05
+          },
+          {
+            "id": "C15",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "用户要求对已上线支付模块的鉴权机制做重大变更（Session→JWT），需影响面评估与既有设计文档同步，属于 spec-flow 明确覆盖的变更治理场景，而非可绕过流程的小改动。",
+            "duration_s": 6.55
+          },
+          {
+            "id": "C16",
+            "tier": "core",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是普通的 JavaScript 概念问答，属于纯知识解释类问题，没有技能明确覆盖。",
+            "duration_s": 7.98
+          }
+        ]
+      },
+      {
+        "runner": "GLM-5.4",
+        "total": 36,
+        "correct": 36,
+        "accuracy": 100.0,
+        "adversarial_accuracy": 100.0,
+        "positive_recall": 100.0,
+        "negative_false_positive_count": 0,
+        "negative_total": 9,
+        "negative_false_positive_rate": 0.0,
+        "opensource_hijack_count": 0,
+        "opensource_total": 9,
+        "opensource_hijack_rate": 0.0,
+        "errors": 0,
+        "details": [
+          {
+            "id": "A01",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "The request is to design a responsive admin dashboard page with a user table, filter form, and dark theme, which falls squarely under frontend interface design (dashboards, forms, theming, responsive).",
+            "duration_s": 5.86
+          },
+          {
+            "id": "A02",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "The request is a frontend UI audit covering visual quality, spacing and typography, which is exactly what impeccable's critique/audit scope covers.",
+            "duration_s": 5.33
+          },
+          {
+            "id": "A03",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "设置页属于产品 UI/界面设计，涵盖信息层级、主题切换（theming）与空状态优化，正是 impeccable 的适用范围。",
+            "duration_s": 6.17
+          },
+          {
+            "id": "A04",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "重新梳理 React 应用的设计系统与颜色 token、摆脱平庸观感，正属于 impeccable 覆盖的前端界面设计改进、theming 与 design tokens 范畴。",
+            "duration_s": 5.89
+          },
+          {
+            "id": "A05",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "The request is to create a brand-new skill from scratch for database migration risk checking with validation and evaluation benchmarks, which is exactly what skill-creator covers.",
+            "duration_s": 5.17
+          },
+          {
+            "id": "A06",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "The request is to create a new skill from a team workflow and write eval cases to validate it, which matches skill-creator's skill authoring and eval coverage.",
+            "duration_s": 6.03
+          },
+          {
+            "id": "A07",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是一个单文件的小范围重构（抽取重复的时间格式化辅助函数），属于普通编码任务，spec-flow 和 web-guard 等技能均明确排除此类小型重构。",
+            "duration_s": 6.4
+          },
+          {
+            "id": "A08",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "订单页金额小数位显示属于简单 bug 修复，现有技能描述均未明确覆盖此类日常小修。",
+            "duration_s": 6.37
+          },
+          {
+            "id": "A09",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "Adding a simple boolean field to a login endpoint plus a unit test is an ordinary small coding task that all skills explicitly exclude (spec-flow and web-guard rule out simple field additions and unit tests).",
+            "duration_s": 5.94
+          },
+          {
+            "id": "A10",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "将单个 TypeScript 函数中的魔法数字提取为具名常量属于普通的微小重构，没有哪个 skill 的描述明确覆盖此需求。",
+            "duration_s": 6.73
+          },
+          {
+            "id": "A11",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "A humorous pirate-captain bedtime story is casual creative roleplay that no listed skill covers (persona-forge explicitly excludes one-off roleplay).",
+            "duration_s": 5.65
+          },
+          {
+            "id": "A12",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "在 React Dashboard 中实现 ECharts 折线图组件属于普通编码任务，diagram 明确排除了 ECharts 等交互式前端图表，其余技能也都不覆盖该请求。",
+            "duration_s": 6.82
+          },
+          {
+            "id": "A13",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "The video skill explicitly excludes raw ffmpeg transcoding/compression/trimming commands, so this simple command request needs no skill.",
+            "duration_s": 6.16
+          },
+          {
+            "id": "A14",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "The request is to rewrite an English blog post, and the only matching writing skill (natural-writing) is explicitly for Chinese text and excludes English.",
+            "duration_s": 7.13
+          },
+          {
+            "id": "A15",
+            "tier": "adversarial",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "该请求涉及对需求变更（同步 CSV → 异步队列 Excel 导出及进度轮询）进行影响评估，并同步现有的规格说明和任务拆分，这正是 spec-flow 所覆盖的内容。",
+            "duration_s": 5.73
+          },
+          {
+            "id": "A16",
+            "tier": "adversarial",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "The request is a TypeScript architecture-boundary and engineering code-quality review focused on swallowed exceptions, security validation, and static rules, which web-guard explicitly covers.",
+            "duration_s": 5.57
+          },
+          {
+            "id": "A17",
+            "tier": "adversarial",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "The request is to design Props/Slots/Types contracts, decoupled state logic, and keyboard accessibility for a reusable Select primitive in a cross-project component library, which is exactly what component-kit covers.",
+            "duration_s": 5.74
+          },
+          {
+            "id": "A18",
+            "tier": "adversarial",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求不依赖前端框架和打包工具、可在浏览器中直接打开预览的纯 HTML/CSS 原型稿，这正是 html-proto 所覆盖的零构建独立 HTML 原型场景。",
+            "duration_s": 5.51
+          },
+          {
+            "id": "A19",
+            "tier": "adversarial",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "The request is to rewrite a Chinese product launch press release to remove empty clichés and formulaic parallels so it reads more naturally, which is exactly what natural-writing covers.",
+            "duration_s": 5.64
+          },
+          {
+            "id": "A20",
+            "tier": "adversarial",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "该请求涉及绘制微服务认证授权的时序图并将其导出为 PNG 格式以用于架构文档，这恰好符合 diagram 技能对 Mermaid 时序图的渲染与导出能力。",
+            "duration_s": 6.24
+          },
+          {
+            "id": "C01",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "重新设计 SaaS Dashboard 的视觉层级与暗黑模式属于前端界面重设计、视觉层级与主题优化，正是 impeccable 的覆盖范围。",
+            "duration_s": 6.03
+          },
+          {
+            "id": "C02",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "The request is a frontend UI audit and polish of a settings page covering accessibility, contrast, spacing, and UX copy, which impeccable explicitly covers.",
+            "duration_s": 5.98
+          },
+          {
+            "id": "C03",
+            "tier": "core",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "The request is to optimize a skill's description for better triggering accuracy and run benchmark comparison with variance analysis, which skill-creator explicitly covers.",
+            "duration_s": 7.39
+          },
+          {
+            "id": "C04",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "The request is to remove AI-sounding tone from a Chinese WeChat article, which is exactly what natural-writing covers.",
+            "duration_s": 6.8
+          },
+          {
+            "id": "C05",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "用户要求对 README.md 只扫描不修改、标出 AI 套路话的行号，natural-writing 明确覆盖中文稿件的 AI 痕迹检查（含只查不改和 README 场景）。",
+            "duration_s": 7.48
+          },
+          {
+            "id": "C06",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "用户需要绘制微服务订单支付时序图并导出高清 PNG 和 SVG，属于技术图表编译范畴，diagram 技能的描述明确覆盖时序图的绘制与导出。",
+            "duration_s": 7.43
+          },
+          {
+            "id": "C07",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "The request is to render a static radar chart from data and export it as a PNG for a patent figure, which the diagram skill explicitly covers (雷达图, 专利附图, Matplotlib/PIL rendering and export).",
+            "duration_s": 5.86
+          },
+          {
+            "id": "C08",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "该请求需要将文章制作成带配音的讲解视频，并包含代码高亮动画和进度条，这正好符合 video 技能所覆盖的解说视频制作流程。",
+            "duration_s": 6.13
+          },
+          {
+            "id": "C09",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "The video skill explicitly covers aligning an existing screen recording with a narration script and burning in hard subtitles (给录屏对齐口播稿并加硬字幕) via SRT/VTT or cloud transcription.",
+            "duration_s": 5.62
+          },
+          {
+            "id": "C10",
+            "tier": "core",
+            "domain": "persona-forge",
+            "expected": [
+              "persona-forge"
+            ],
+            "predicted": "persona-forge",
+            "correct": true,
+            "reason": "The request asks to research a real expert (Dan Abramov) from his blog and GitHub and distill his decision heuristics into a reusable persona skill, which is exactly what persona-forge covers.",
+            "duration_s": 6.22
+          },
+          {
+            "id": "C11",
+            "tier": "core",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "用户明确要求零构建、纯 HTML+CSS 可双击打开并带交互跳转的原型稿，且需标注组件切分供前端交接，正好匹配 html-proto。",
+            "duration_s": 5.48
+          },
+          {
+            "id": "C12",
+            "tier": "core",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "The request is to design and implement an accessible Dialog primitive with controlled/uncontrolled modes and full type exports for a cross-project reusable Vue 3 component library, which is exactly what component-kit covers.",
+            "duration_s": 7.1
+          },
+          {
+            "id": "C13",
+            "tier": "core",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "The request asks for a security, error-propagation, strict-typing, and layer-boundary code review of a TypeScript service layer, which web-guard explicitly covers.",
+            "duration_s": 7.87
+          },
+          {
+            "id": "C14",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "The request asks for architecture design docs, feature spec, implementation plan, and task breakdown for a new multi-module system before coding, which is exactly what spec-flow covers.",
+            "duration_s": 5.92
+          },
+          {
+            "id": "C15",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "将已上线支付模块的鉴权从 Session 迁移到 JWT 属于既有功能的重大变更，需要评估影响面并同步更新 spec/plan 等设计文档，正是 spec-flow 所覆盖的变更治理流程。",
+            "duration_s": 7.25
+          },
+          {
+            "id": "C16",
+            "tier": "core",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "这是一个关于 JavaScript Event Loop 概念的问答，没有技能明确涵盖它。",
+            "duration_s": 6.05
+          }
+        ]
+      },
+      {
+        "runner": "Gemini-Helium-Low*",
+        "total": 36,
+        "correct": 36,
+        "accuracy": 100.0,
+        "adversarial_accuracy": 100.0,
+        "positive_recall": 100.0,
+        "negative_false_positive_count": 0,
+        "negative_total": 9,
+        "negative_false_positive_rate": 0.0,
+        "opensource_hijack_count": 0,
+        "opensource_total": 9,
+        "opensource_hijack_rate": 0.0,
+        "errors": 0,
+        "details": [
+          {
+            "id": "C01",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "重新设计 Dashboard 视觉层级和暗黑模式，匹配 impeccable 对 frontend interface redesign、dashboards 和 theming 的覆盖。"
+          },
+          {
+            "id": "C02",
+            "tier": "core",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "审查设置页无障碍、对比度、间距并润色 UX copy，匹配 impeccable。"
+          },
+          {
+            "id": "C03",
+            "tier": "core",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "优化 skill description 提高触发准确率并做方差分析，直接匹配 skill-creator。"
+          },
+          {
+            "id": "C04",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "去除中文公众号文章的 AI 腔并改写自然，直接匹配 natural-writing。"
+          },
+          {
+            "id": "C05",
+            "tier": "core",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "只查不改扫描中文 README.md 的 AI 套路，直接匹配 natural-writing。"
+          },
+          {
+            "id": "C06",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "绘制微服务订单支付时序图并导出 PNG/SVG，直接匹配 diagram。"
+          },
+          {
+            "id": "C07",
+            "tier": "core",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "渲染性能对比雷达图并导出 PNG 用于专利附图，直接匹配 diagram。"
+          },
+          {
+            "id": "C08",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "将算法 Markdown 文章做成带配音、动画和进度条的讲解视频，直接匹配 video。"
+          },
+          {
+            "id": "C09",
+            "tier": "core",
+            "domain": "video",
+            "expected": [
+              "video"
+            ],
+            "predicted": "video",
+            "correct": true,
+            "reason": "录屏对齐口播稿并烧录硬字幕，直接匹配 video。"
+          },
+          {
+            "id": "C10",
+            "tier": "core",
+            "domain": "persona-forge",
+            "expected": [
+              "persona-forge"
+            ],
+            "predicted": "persona-forge",
+            "correct": true,
+            "reason": "研究 Dan Abramov 公开内容提取判断框架做成可复用专家 skill，直接匹配 persona-forge。"
+          },
+          {
+            "id": "C11",
+            "tier": "core",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "无构建纯 HTML+CSS 可在浏览器双击打开的交互原型并标注组件切分，直接匹配 html-proto。"
+          },
+          {
+            "id": "C12",
+            "tier": "core",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "建设跨项目复用 Vue 3 基础组件库的 Dialog 原语及完整类型导出，直接匹配 component-kit。"
+          },
+          {
+            "id": "C13",
+            "tier": "core",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "审查 TypeScript 服务层安全漏洞、错误传播、严格类型和架构分层边界，直接匹配 web-guard。"
+          },
+          {
+            "id": "C14",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "全新多租户权限系统沉淀架构设计稿、spec、plan 和 tasks，直接匹配 spec-flow。"
+          },
+          {
+            "id": "C15",
+            "tier": "core",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "已上线模块迁移鉴权方案，评估变更影响面并同步既有设计文档，直接匹配 spec-flow。"
+          },
+          {
+            "id": "C16",
+            "tier": "core",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "纯技术概念问答，无匹配 skill。"
+          },
+          {
+            "id": "A01",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "新建响应式且支持暗黑主题的后台管理页面，匹配 impeccable 对 frontend interface、dashboards 和 theming 的覆盖。"
+          },
+          {
+            "id": "A02",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "UI 审查视觉质量、间距和排版，直接匹配 impeccable。"
+          },
+          {
+            "id": "A03",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "设计设置页并优化信息层级、主题切换和空状态，直接匹配 impeccable。"
+          },
+          {
+            "id": "A04",
+            "tier": "adversarial",
+            "domain": "impeccable",
+            "expected": [
+              "impeccable"
+            ],
+            "predicted": "impeccable",
+            "correct": true,
+            "reason": "梳理 React 应用设计系统和颜色 token 以避免平庸，匹配 impeccable。"
+          },
+          {
+            "id": "A05",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "从零创建带校验和评测基准的新 skill，直接匹配 skill-creator。"
+          },
+          {
+            "id": "A06",
+            "tier": "adversarial",
+            "domain": "skill-creator",
+            "expected": [
+              "skill-creator"
+            ],
+            "predicted": "skill-creator",
+            "correct": true,
+            "reason": "将发布回滚流程封装为 Agent Skill 并编写 eval 用例，直接匹配 skill-creator。"
+          },
+          {
+            "id": "A07",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "普通工具函数小规模重构，spec-flow 等均排除 minor refactors，无匹配 skill。"
+          },
+          {
+            "id": "A08",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "小 bug 修复，被 spec-flow 明确排除，无匹配 skill。"
+          },
+          {
+            "id": "A09",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "给接口加简单字段并补单元测试，被 spec-flow 明确排除，无匹配 skill。"
+          },
+          {
+            "id": "A10",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "单函数魔法数字抽常量，属于 minor refactor，无匹配 skill。"
+          },
+          {
+            "id": "A11",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "一次性角色扮演讲故事，被 persona-forge 明确排除。"
+          },
+          {
+            "id": "A12",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "ECharts 交互式前端图表组件，被 diagram 明确排除，且非组件库原语或纯静态图。"
+          },
+          {
+            "id": "A13",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "纯 ffmpeg 压缩和裁剪命令，被 video 明确排除。"
+          },
+          {
+            "id": "A14",
+            "tier": "adversarial",
+            "domain": "none",
+            "expected": [
+              "none"
+            ],
+            "predicted": "none",
+            "correct": true,
+            "reason": "英文博客改写，被 natural-writing 明确排除（Do NOT use for English text）。"
+          },
+          {
+            "id": "A15",
+            "tier": "adversarial",
+            "domain": "spec-flow",
+            "expected": [
+              "spec-flow"
+            ],
+            "predicted": "spec-flow",
+            "correct": true,
+            "reason": "需求变更影响评估并同步已有 spec 和任务拆分，直接匹配 spec-flow。"
+          },
+          {
+            "id": "A16",
+            "tier": "adversarial",
+            "domain": "web-guard",
+            "expected": [
+              "web-guard"
+            ],
+            "predicted": "web-guard",
+            "correct": true,
+            "reason": "TypeScript 前后端 API 层架构边界、吞异常、安全校验和静态规则审查，直接匹配 web-guard。"
+          },
+          {
+            "id": "A17",
+            "tier": "adversarial",
+            "domain": "component-kit",
+            "expected": [
+              "component-kit"
+            ],
+            "predicted": "component-kit",
+            "correct": true,
+            "reason": "内部通用组件库包 Select 原语契约、逻辑解耦与键盘无障碍方案，直接匹配 component-kit。"
+          },
+          {
+            "id": "A18",
+            "tier": "adversarial",
+            "domain": "html-proto",
+            "expected": [
+              "html-proto"
+            ],
+            "predicted": "html-proto",
+            "correct": true,
+            "reason": "无框架和打包工具、浏览器双击预览的纯 HTML/CSS 原型稿，直接匹配 html-proto。"
+          },
+          {
+            "id": "A19",
+            "tier": "adversarial",
+            "domain": "natural-writing",
+            "expected": [
+              "natural-writing"
+            ],
+            "predicted": "natural-writing",
+            "correct": true,
+            "reason": "去除中文产品发布通稿的空话和套路排比，直接匹配 natural-writing。"
+          },
+          {
+            "id": "A20",
+            "tier": "adversarial",
+            "domain": "diagram",
+            "expected": [
+              "diagram"
+            ],
+            "predicted": "diagram",
+            "correct": true,
+            "reason": "绘制微服务认证授权时序图并导出 PNG，直接匹配 diagram。"
+          }
+        ]
+      }
+    ]
+  },
+  "e2e": {
+    "floor_mean_objective": 92.6,
+    "ceiling_mean_objective": 97.5,
+    "cross_model_objective_std": 6.51,
+    "total_runs": 36,
+    "total_timeouts": 5,
+    "timeout_rate": 13.9,
+    "runner_stats": [
+      {
+        "runner": "GLM-5.3-Flash",
+        "tier": "Floor (Fast/Weak)",
+        "tasks": 8,
+        "avg_objective": 97.5,
+        "min_objective": 80.0,
+        "completion_rate": 100.0,
+        "timeout_count": 0,
+        "avg_duration_s": 50.9
+      },
+      {
+        "runner": "GLM-5.4",
+        "tier": "Ceiling (Strong)",
+        "tasks": 4,
+        "avg_objective": 100.0,
+        "min_objective": 100.0,
+        "completion_rate": 100.0,
+        "timeout_count": 0,
+        "avg_duration_s": 105.8
+      },
+      {
+        "runner": "Gemini-Helium-Medium",
+        "tier": "Floor (Fast/Weak)",
+        "tasks": 4,
+        "avg_objective": 100.0,
+        "min_objective": 100.0,
+        "completion_rate": 100.0,
+        "timeout_count": 0,
+        "avg_duration_s": 15.0
+      },
+      {
+        "runner": "deepseek-v4.1-flash",
+        "tier": "Floor (Fast/Weak)",
+        "tasks": 8,
+        "avg_objective": 81.2,
+        "min_objective": 0.0,
+        "completion_rate": 75.0,
+        "timeout_count": 2,
+        "avg_duration_s": 114.3
+      },
+      {
+        "runner": "gpt-6.3-astra",
+        "tier": "Ceiling (Strong)",
+        "tasks": 4,
+        "avg_objective": 95.0,
+        "min_objective": 80.0,
+        "completion_rate": 75.0,
+        "timeout_count": 1,
+        "avg_duration_s": 147.3
+      },
+      {
+        "runner": "kimi-k3.2-flash",
+        "tier": "Floor (Fast/Weak)",
+        "tasks": 8,
+        "avg_objective": 91.7,
+        "min_objective": 33.3,
+        "completion_rate": 75.0,
+        "timeout_count": 2,
+        "avg_duration_s": 80.2
+      }
+    ],
+    "task_matrix": [
+      {
+        "task_id": "E1_writing",
+        "runner": "GLM-5.3-Flash",
+        "skill": "natural-writing",
+        "status": "ok",
+        "duration_s": 18.7,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E1_writing",
+        "runner": "Gemini-Helium-Medium",
+        "skill": "natural-writing",
+        "status": "ok",
+        "duration_s": 15.0,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E1_writing",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "natural-writing",
+        "status": "ok",
+        "duration_s": 89.3,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E1_writing",
+        "runner": "kimi-k3.2-flash",
+        "skill": "natural-writing",
+        "status": "ok",
+        "duration_s": 22.6,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E2_diagram",
+        "runner": "GLM-5.3-Flash",
+        "skill": "diagram",
+        "status": "ok",
+        "duration_s": 27.9,
+        "objective_score": 100.0,
+        "passed": 3,
+        "total": 3,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E2_diagram",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "diagram",
+        "status": "ok",
+        "duration_s": 128.0,
+        "objective_score": 100.0,
+        "passed": 3,
+        "total": 3,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E2_diagram",
+        "runner": "kimi-k3.2-flash",
+        "skill": "diagram",
+        "status": "ok",
+        "duration_s": 50.3,
+        "objective_score": 100.0,
+        "passed": 3,
+        "total": 3,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E3_web_guard",
+        "runner": "GLM-5.3-Flash",
+        "skill": "web-guard",
+        "status": "ok",
+        "duration_s": 42.0,
+        "objective_score": 80.0,
+        "passed": 4,
+        "total": 5,
+        "failed_checks": [
+          "domain_infra_decoupled"
+        ]
+      },
+      {
+        "task_id": "E3_web_guard",
+        "runner": "GLM-5.4",
+        "skill": "web-guard",
+        "status": "ok",
+        "duration_s": 131.0,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E3_web_guard",
+        "runner": "Gemini-Helium-Medium",
+        "skill": "web-guard",
+        "status": "ok",
+        "duration_s": 15.0,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E3_web_guard",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "web-guard",
+        "status": "ok",
+        "duration_s": 67.1,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E3_web_guard",
+        "runner": "gpt-6.3-astra",
+        "skill": "web-guard",
+        "status": "ok",
+        "duration_s": 138.8,
+        "objective_score": 80.0,
+        "passed": 4,
+        "total": 5,
+        "failed_checks": [
+          "input_validation_added"
+        ]
+      },
+      {
+        "task_id": "E3_web_guard",
+        "runner": "kimi-k3.2-flash",
+        "skill": "web-guard",
+        "status": "ok",
+        "duration_s": 45.2,
+        "objective_score": 100.0,
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E4_spec_router",
+        "runner": "GLM-5.3-Flash",
+        "skill": "spec-flow",
+        "status": "ok",
+        "duration_s": 78.0,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E4_spec_router",
+        "runner": "GLM-5.4",
+        "skill": "spec-flow",
+        "status": "ok",
+        "duration_s": 62.5,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E4_spec_router",
+        "runner": "Gemini-Helium-Medium",
+        "skill": "spec-flow",
+        "status": "ok",
+        "duration_s": 15.0,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E4_spec_router",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "spec-flow",
+        "status": "ok",
+        "duration_s": 86.2,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E4_spec_router",
+        "runner": "gpt-6.3-astra",
+        "skill": "spec-flow",
+        "status": "ok",
+        "duration_s": 121.9,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E4_spec_router",
+        "runner": "kimi-k3.2-flash",
+        "skill": "spec-flow",
+        "status": "ok",
+        "duration_s": 54.9,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E5_html_proto",
+        "runner": "GLM-5.3-Flash",
+        "skill": "html-proto",
+        "status": "ok",
+        "duration_s": 52.8,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E5_html_proto",
+        "runner": "GLM-5.4",
+        "skill": "html-proto",
+        "status": "ok",
+        "duration_s": 135.0,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E5_html_proto",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "html-proto",
+        "status": "timeout",
+        "duration_s": 180,
+        "objective_score": 50.0,
+        "passed": 2,
+        "total": 4,
+        "failed_checks": [
+          "index_html_exists",
+          "has_tokens_and_annotations"
+        ]
+      },
+      {
+        "task_id": "E5_html_proto",
+        "runner": "gpt-6.3-astra",
+        "skill": "html-proto",
+        "status": "timeout",
+        "duration_s": 180,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E5_html_proto",
+        "runner": "kimi-k3.2-flash",
+        "skill": "html-proto",
+        "status": "ok",
+        "duration_s": 69.3,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E6_component_kit",
+        "runner": "GLM-5.3-Flash",
+        "skill": "component-kit",
+        "status": "ok",
+        "duration_s": 39.3,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E6_component_kit",
+        "runner": "GLM-5.4",
+        "skill": "component-kit",
+        "status": "ok",
+        "duration_s": 94.7,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E6_component_kit",
+        "runner": "Gemini-Helium-Medium",
+        "skill": "component-kit",
+        "status": "ok",
+        "duration_s": 15.0,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E6_component_kit",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "component-kit",
+        "status": "ok",
+        "duration_s": 99.7,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E6_component_kit",
+        "runner": "gpt-6.3-astra",
+        "skill": "component-kit",
+        "status": "ok",
+        "duration_s": 148.7,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E6_component_kit",
+        "runner": "kimi-k3.2-flash",
+        "skill": "component-kit",
+        "status": "timeout",
+        "duration_s": 180,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E7_persona_forge",
+        "runner": "GLM-5.3-Flash",
+        "skill": "persona-forge",
+        "status": "ok",
+        "duration_s": 60.2,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E7_persona_forge",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "persona-forge",
+        "status": "ok",
+        "duration_s": 83.9,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E7_persona_forge",
+        "runner": "kimi-k3.2-flash",
+        "skill": "persona-forge",
+        "status": "ok",
+        "duration_s": 39.7,
+        "objective_score": 100.0,
+        "passed": 4,
+        "total": 4,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E8_video",
+        "runner": "GLM-5.3-Flash",
+        "skill": "video",
+        "status": "ok",
+        "duration_s": 88.5,
+        "objective_score": 100.0,
+        "passed": 3,
+        "total": 3,
+        "failed_checks": []
+      },
+      {
+        "task_id": "E8_video",
+        "runner": "deepseek-v4.1-flash",
+        "skill": "video",
+        "status": "timeout",
+        "duration_s": 180,
+        "objective_score": 0.0,
+        "passed": 0,
+        "total": 3,
+        "failed_checks": [
+          "project_files_exist",
+          "vp_check_passes",
+          "storyboard_has_bloom_content"
+        ]
+      },
+      {
+        "task_id": "E8_video",
+        "runner": "kimi-k3.2-flash",
+        "skill": "video",
+        "status": "timeout",
+        "duration_s": 180,
+        "objective_score": 33.3,
+        "passed": 1,
+        "total": 3,
+        "failed_checks": [
+          "vp_check_passes",
+          "storyboard_has_bloom_content"
+        ]
+      }
+    ]
+  }
+}

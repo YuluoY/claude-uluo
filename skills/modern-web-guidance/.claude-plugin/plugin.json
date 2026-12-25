@@ -1,0 +1,9 @@
+{
+  "name": "modern-web-guidance",
+  "version": "1.0.5",
+  "description": "Google Chrome official search tool for modern web platform best practices, Baseline compatibility/fallbacks, and legacy pattern modernization.",
+  "author": { "name": "Google Chrome" },
+  "keywords": ["web", "html", "css", "javascript", "baseline", "best-practices", "chrome"],
+  "license": "Apache-2.0",
+  "skills": "./"
+}

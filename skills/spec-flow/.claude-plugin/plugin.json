@@ -1,0 +1,9 @@
+{
+  "name": "spec-flow",
+  "version": "1.0.0",
+  "description": "自适应规格设计与需求变更治理：Micro/Standard/Major 三档规模路由，统一 specs/ 目录契约、存量影响分析、回滚方案与零误报校验器",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["spec", "design-doc", "architecture", "change-management", "impact-analysis", "checklist", "planning"],
+  "license": "MIT",
+  "skills": "./"
+}

@@ -1,0 +1,679 @@
+{
+  "round": "round-2",
+  "description": "Targeted refinement on 3 skills (video, html-proto, component-kit) + 4-task unseen Hold-out generalization + evidence-based rollback of component-kit to Round 1",
+  "decisions": {
+    "video": "KEEP_R2",
+    "html-proto": "KEEP_R2",
+    "component-kit": "ROLLBACK_TO_R1",
+    "natural-writing": "FROZEN_AT_R1",
+    "diagram": "FROZEN_AT_R1",
+    "persona-forge": "FROZEN_AT_R1",
+    "web-guard": "FROZEN_AT_R1",
+    "spec-flow": "FROZEN_AT_R1"
+  },
+  "final_static_health": {
+    "custom_skill_count": 8,
+    "avg_engineering_health_score": 96.88,
+    "min_engineering_health_score": 80,
+    "total_skill_md_lines": 601,
+    "total_skill_md_est_tokens": 14598,
+    "total_ref_kb": 128.2,
+    "negative_trigger_coverage": "8/8",
+    "functional_probes_passed": "9/9",
+    "skills": [
+      {
+        "name": "component-kit",
+        "skill_md_lines": 76,
+        "skill_md_bytes": 5902,
+        "est_tokens": 1844,
+        "ref_files": 2,
+        "ref_bytes": 2695,
+        "js_scripts": 1,
+        "py_scripts": 0,
+        "eval_count": 2,
+        "has_negative_trigger": true,
+        "desc_chars": 767,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [],
+        "harness_locks": [],
+        "engineering_health_score": 100,
+        "deductions": []
+      },
+      {
+        "name": "diagram",
+        "skill_md_lines": 75,
+        "skill_md_bytes": 5246,
+        "est_tokens": 1639,
+        "ref_files": 4,
+        "ref_bytes": 6756,
+        "js_scripts": 0,
+        "py_scripts": 24,
+        "eval_count": 10,
+        "has_negative_trigger": true,
+        "desc_chars": 705,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [],
+        "harness_locks": [],
+        "engineering_health_score": 100,
+        "deductions": []
+      },
+      {
+        "name": "html-proto",
+        "skill_md_lines": 66,
+        "skill_md_bytes": 4971,
+        "est_tokens": 1553,
+        "ref_files": 2,
+        "ref_bytes": 1796,
+        "js_scripts": 1,
+        "py_scripts": 0,
+        "eval_count": 2,
+        "has_negative_trigger": true,
+        "desc_chars": 665,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [],
+        "harness_locks": [],
+        "engineering_health_score": 100,
+        "deductions": []
+      },
+      {
+        "name": "natural-writing",
+        "skill_md_lines": 69,
+        "skill_md_bytes": 5686,
+        "est_tokens": 1777,
+        "ref_files": 4,
+        "ref_bytes": 31600,
+        "js_scripts": 9,
+        "py_scripts": 0,
+        "eval_count": 9,
+        "has_negative_trigger": true,
+        "desc_chars": 393,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [],
+        "harness_locks": [],
+        "engineering_health_score": 100,
+        "deductions": []
+      },
+      {
+        "name": "persona-forge",
+        "skill_md_lines": 74,
+        "skill_md_bytes": 5071,
+        "est_tokens": 1585,
+        "ref_files": 3,
+        "ref_bytes": 7067,
+        "js_scripts": 0,
+        "py_scripts": 5,
+        "eval_count": 5,
+        "has_negative_trigger": true,
+        "desc_chars": 602,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [
+          {
+            "tag": "local_spacy_model",
+            "file": "scripts/validate.py"
+          }
+        ],
+        "harness_locks": [],
+        "engineering_health_score": 80,
+        "deductions": [
+          {
+            "points": -20,
+            "reason": "local_ai_model_dependency(['local_spacy_model'])"
+          }
+        ]
+      },
+      {
+        "name": "spec-flow",
+        "skill_md_lines": 75,
+        "skill_md_bytes": 5599,
+        "est_tokens": 1750,
+        "ref_files": 2,
+        "ref_bytes": 2198,
+        "js_scripts": 1,
+        "py_scripts": 0,
+        "eval_count": 2,
+        "has_negative_trigger": true,
+        "desc_chars": 783,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [],
+        "harness_locks": [
+          {
+            "tag": "template_placeholder_hack",
+            "file": "SKILL.md"
+          }
+        ],
+        "engineering_health_score": 95,
+        "deductions": [
+          {
+            "points": -5,
+            "reason": "harness_lock_in(['template_placeholder_hack'])"
+          }
+        ]
+      },
+      {
+        "name": "video",
+        "skill_md_lines": 90,
+        "skill_md_bytes": 8474,
+        "est_tokens": 2648,
+        "ref_files": 9,
+        "ref_bytes": 75570,
+        "js_scripts": 0,
+        "py_scripts": 28,
+        "eval_count": 6,
+        "has_negative_trigger": true,
+        "desc_chars": 722,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [],
+        "harness_locks": [],
+        "engineering_health_score": 100,
+        "deductions": []
+      },
+      {
+        "name": "web-guard",
+        "skill_md_lines": 76,
+        "skill_md_bytes": 5765,
+        "est_tokens": 1802,
+        "ref_files": 4,
+        "ref_bytes": 3623,
+        "js_scripts": 1,
+        "py_scripts": 0,
+        "eval_count": 2,
+        "has_negative_trigger": true,
+        "desc_chars": 842,
+        "syntax_errors": [],
+        "esm_unsafe_count": 0,
+        "broken_refs": [],
+        "version_mismatch": false,
+        "eval_name_mismatch": false,
+        "has_query_engine_bloat": false,
+        "modifies_gitignore": false,
+        "bare_python_cmd": false,
+        "private_leaks": [],
+        "local_ai_deps": [],
+        "harness_locks": [],
+        "engineering_health_score": 100,
+        "deductions": []
+      }
+    ],
+    "functional_probes": [
+      {
+        "skill": "natural-writing",
+        "probe": "scan_rejects_code_and_flags_ai_slop",
+        "passed": true,
+        "detail": "ts_rc=2, md_rc=0"
+      },
+      {
+        "skill": "diagram",
+        "probe": "dark_theme_and_radar_png_without_mmdc",
+        "passed": true,
+        "detail": "dark_ok=True, rad_ok=True"
+      },
+      {
+        "skill": "web-guard",
+        "probe": "catches_real_bugs_with_zero_css_false_positives",
+        "passed": true,
+        "detail": "rc=1, catches_real=True, no_css_fp=True"
+      },
+      {
+        "skill": "spec-flow",
+        "probe": "zero_false_positive_mermaid_semver_and_real_strict",
+        "passed": true,
+        "detail": "rc=0, out=Validated 1 doc(s) [mode=major, strict]: 0 error(s), 0 warning(s) -> PASS"
+      },
+      {
+        "skill": "video",
+        "probe": "vp_cli_and_styles_count_sync",
+        "passed": true,
+        "detail": "cli_rc=0, actual_styles=17, synced=True"
+      },
+      {
+        "skill": "component-kit",
+        "probe": "source_validator_help_and_real_checks",
+        "passed": true,
+        "detail": "help_rc=0, bad_rc=1"
+      },
+      {
+        "skill": "html-proto",
+        "probe": "zero_build_validator_passes_standalone_html",
+        "passed": true,
+        "detail": "rc=0"
+      },
+      {
+        "skill": "persona-forge",
+        "probe": "zero_local_spacy_and_clean_cli",
+        "passed": true,
+        "detail": "spacy=False, distill_rc=0, validate_rc=0"
+      },
+      {
+        "skill": "repo:skill-lint",
+        "probe": "repo_skill_lint_strict_all_pass",
+        "passed": true,
+        "detail": "rc=0"
+      }
+    ]
+  },
+  "targeted_e2e_results": [
+    {
+      "task_id": "E5_html_proto",
+      "runner": "GLM-5.3-Flash",
+      "skill_name": "html-proto",
+      "status": "ok",
+      "duration_s": 50.8,
+      "passed": 4,
+      "total": 4,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "E6_component_kit",
+      "runner": "GLM-5.3-Flash",
+      "skill_name": "component-kit",
+      "status": "ok",
+      "duration_s": 45.5,
+      "passed": 4,
+      "total": 4,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "E8_video",
+      "runner": "GLM-5.3-Flash",
+      "skill_name": "video",
+      "status": "ok",
+      "duration_s": 92.5,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "E5_html_proto",
+      "runner": "deepseek-v4.1-flash",
+      "skill_name": "html-proto",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 2,
+      "total": 4,
+      "score_pct": 50.0,
+      "failed_checks": [
+        null,
+        null
+      ]
+    },
+    {
+      "task_id": "E5_html_proto",
+      "runner": "kimi-k3.2-flash",
+      "skill_name": "html-proto",
+      "status": "ok",
+      "duration_s": 36.6,
+      "passed": 4,
+      "total": 4,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "E6_component_kit",
+      "runner": "deepseek-v4.1-flash",
+      "skill_name": "component-kit",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 4,
+      "total": 4,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "E6_component_kit",
+      "runner": "kimi-k3.2-flash",
+      "skill_name": "component-kit",
+      "status": "ok",
+      "duration_s": 37.5,
+      "passed": 4,
+      "total": 4,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "E8_video",
+      "runner": "deepseek-v4.1-flash",
+      "skill_name": "video",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 1,
+      "total": 3,
+      "score_pct": 33.3,
+      "failed_checks": [
+        null,
+        null
+      ]
+    },
+    {
+      "task_id": "E8_video",
+      "runner": "kimi-k3.2-flash",
+      "skill_name": "video",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 1,
+      "total": 3,
+      "score_pct": 33.3,
+      "failed_checks": [
+        null,
+        null
+      ]
+    },
+    {
+      "task_id": "E5_html_proto",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "html-proto",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 2,
+      "total": 4,
+      "score_pct": 50.0,
+      "failed_checks": [
+        null,
+        null
+      ]
+    },
+    {
+      "task_id": "E6_component_kit",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "component-kit",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 0,
+      "total": 4,
+      "score_pct": 0.0,
+      "failed_checks": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "holdout_results": [
+    {
+      "task_id": "H1_video_https",
+      "runner": "GLM-5.3-Flash",
+      "skill_name": "video",
+      "status": "ok",
+      "duration_s": 52.1,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H2_html_apikeys",
+      "runner": "GLM-5.3-Flash",
+      "skill_name": "html-proto",
+      "status": "ok",
+      "duration_s": 62.2,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H3_web_cart",
+      "runner": "GLM-5.3-Flash",
+      "skill_name": "web-guard",
+      "status": "ok",
+      "duration_s": 48.2,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H4_spec_webhook",
+      "runner": "GLM-5.3-Flash",
+      "skill_name": "spec-flow",
+      "status": "ok",
+      "duration_s": 94.4,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H1_video_https",
+      "runner": "GLM-5.4",
+      "skill_name": "video",
+      "status": "ok",
+      "duration_s": 58.2,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H2_html_apikeys",
+      "runner": "GLM-5.4",
+      "skill_name": "html-proto",
+      "status": "ok",
+      "duration_s": 62.1,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H3_web_cart",
+      "runner": "GLM-5.4",
+      "skill_name": "web-guard",
+      "status": "ok",
+      "duration_s": 61.8,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H4_spec_webhook",
+      "runner": "GLM-5.4",
+      "skill_name": "spec-flow",
+      "status": "ok",
+      "duration_s": 87.0,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H1_video_https",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "video",
+      "status": "ok",
+      "duration_s": 47.9,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H2_html_apikeys",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "html-proto",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 1,
+      "total": 3,
+      "score_pct": 33.3,
+      "failed_checks": [
+        null,
+        null
+      ]
+    },
+    {
+      "task_id": "H3_web_cart",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "web-guard",
+      "status": "ok",
+      "duration_s": 175.4,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H4_spec_webhook",
+      "runner": "gpt-6.3-astra",
+      "skill_name": "spec-flow",
+      "status": "ok",
+      "duration_s": 120.5,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H1_video_https",
+      "runner": "Gemini-Helium-Medium",
+      "skill_name": "video",
+      "status": "ok",
+      "duration_s": 0.0,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H2_html_apikeys",
+      "runner": "Gemini-Helium-Medium",
+      "skill_name": "html-proto",
+      "status": "ok",
+      "duration_s": 0.0,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H1_video_https",
+      "runner": "deepseek-v4.1-flash",
+      "skill_name": "video",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 1,
+      "total": 3,
+      "score_pct": 33.3,
+      "failed_checks": [
+        null,
+        null
+      ]
+    },
+    {
+      "task_id": "H2_html_apikeys",
+      "runner": "deepseek-v4.1-flash",
+      "skill_name": "html-proto",
+      "status": "timeout",
+      "duration_s": 180,
+      "passed": 1,
+      "total": 3,
+      "score_pct": 33.3,
+      "failed_checks": [
+        null,
+        null
+      ]
+    },
+    {
+      "task_id": "H3_web_cart",
+      "runner": "deepseek-v4.1-flash",
+      "skill_name": "web-guard",
+      "status": "ok",
+      "duration_s": 90.6,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    },
+    {
+      "task_id": "H4_spec_webhook",
+      "runner": "deepseek-v4.1-flash",
+      "skill_name": "spec-flow",
+      "status": "ok",
+      "duration_s": 156.0,
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0,
+      "failed_checks": []
+    }
+  ],
+  "holdout_summary": {
+    "total_runs": 18,
+    "ok_runs": 15,
+    "avg_score_pct": 88.9,
+    "clean_non_confounded_non_opencode_runs": 13,
+    "clean_non_confounded_non_opencode_ok": 13,
+    "clean_non_confounded_non_opencode_avg_score_pct": 100.0
+  },
+  "blind_r1_vs_r2_summary": {
+    "left_label": "Round-1",
+    "right_label": "Round-2",
+    "pair_count": 11,
+    "judged_count": 11,
+    "left_mean": 58.5,
+    "right_mean": 45.5,
+    "mean_delta": -13.1,
+    "right_wins": 4,
+    "left_wins": 5,
+    "ties": 2
+  }
+}

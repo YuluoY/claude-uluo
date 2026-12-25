@@ -1,0 +1,9 @@
+{
+  "name": "html-proto",
+  "version": "1.0.0",
+  "description": "零构建纯 HTML/CSS 交互原型与工程交接蓝图：单页/多页双轨路由、语义 CSS Tokens 与 data-component 切分标注，配零依赖校验脚本",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["html", "css", "prototype", "wireframe", "blueprint", "handoff", "zero-build"],
+  "license": "MIT",
+  "skills": "./"
+}

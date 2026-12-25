@@ -1,0 +1,9 @@
+{
+  "name": "web-guard",
+  "version": "1.0.0",
+  "description": "Web 工程质量、架构边界与无偏见静态检查护栏：分层依赖倒置、显式错误处理、严格 TS 类型、API 安全校验与零误报静态扫描",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["web-engineering", "code-review", "architecture", "typescript", "static-analysis", "security", "error-handling"],
+  "license": "MIT",
+  "skills": "./"
+}

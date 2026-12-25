@@ -9,27 +9,12 @@
     {
       "name": "claude-uluo-all",
       "source": "./plugins/claude-uluo-all",
-      "description": "元插件——安装此插件即自动安装全部分扩展"
+      "description": "元插件——安装此插件即自动安装全部扩展"
     },
     {
       "name": "memex",
       "source": "./plugins/memex",
       "description": "长期经验记忆插件：自动从对话中学习，巴普洛夫条件反射 × TrueSkill 连续评分 × 四层知识提取 × 混合向量检索"
-    },
-    {
-      "name": "diagram-compiler",
-      "source": "./skills/diagram-compiler",
-      "description": "技术图表编译工坊——Mermaid/Matplotlib/Canvas 多后端，支持流程图、架构图、论文插图等"
-    },
-    {
-      "name": "frontend-visual-qa",
-      "source": "./skills/frontend-visual-qa",
-      "description": "AI 生成前端 UI 的视觉质量保障——设计 Token、组件库、响应式、无障碍、i18n"
-    },
-    {
-      "name": "html-blueprint",
-      "source": "./skills/html-blueprint",
-      "description": "HTML-first 组件设计协议——用 data-* 标注生成可渲染的 HTML/CSS 设计稿"
     },
     {
       "name": "impeccable",
@@ -42,14 +27,54 @@
       "description": "Skill 创建、修改与评测——含 evals 基准测试和方差分析"
     },
     {
-      "name": "uluo-spec-driven",
-      "source": "./skills/uluo-spec-driven",
-      "description": "Spec-Driven 设计稿引擎——覆盖项目全生命周期：设计稿（路线图/技术选型/架构/领域/组件）+ 细化流程（spec/plan/tasks）+ 记录"
+      "name": "web-design-guidelines",
+      "source": "./skills/web-design-guidelines",
+      "description": "Vercel Web Interface Guidelines 逐行 UI 合规审查——无障碍、焦点、表单、动效、排版与性能细节"
     },
     {
-      "name": "uluo-web-standards",
-      "source": "./skills/uluo-web-standards",
-      "description": "Web 工程规范——eslint/stylelint/tsc 工具链 + DDD 分层架构 + 软规则自检"
+      "name": "modern-web-guidance",
+      "source": "./skills/modern-web-guidance",
+      "description": "Google Chrome 官方现代 Web 平台最佳实践与 Baseline 兼容/回退实时检索"
+    },
+    {
+      "name": "natural-writing",
+      "source": "./skills/natural-writing",
+      "description": "中文去 AI 腔与自然度校准：分档词表、句式信号、场景宽严与绝不注入护栏"
+    },
+    {
+      "name": "diagram",
+      "source": "./skills/diagram",
+      "description": "技术图表与静态插图编译器——统一 Mermaid 与 Matplotlib 单入口 CLI"
+    },
+    {
+      "name": "video",
+      "source": "./skills/video",
+      "description": "口播稿 → 讲解视频工程管线：React/Remotion 逐帧画面（17 套风格）+ 词级配音 + ffmpeg 混音验收"
+    },
+    {
+      "name": "persona-forge",
+      "source": "./skills/persona-forge",
+      "description": "人物思维框架蒸馏与通用人格 Skill 铸造（零本地模型依赖、跨运行时通用）"
+    },
+    {
+      "name": "html-proto",
+      "source": "./skills/html-proto",
+      "description": "零构建纯 HTML/CSS 交互原型与工程交接蓝图"
+    },
+    {
+      "name": "component-kit",
+      "source": "./skills/component-kit",
+      "description": "跨项目 UI 组件库原语工程契约（独立类型、逻辑解耦、宿主 Token 与无障碍）"
+    },
+    {
+      "name": "web-guard",
+      "source": "./skills/web-guard",
+      "description": "Web 工程质量、架构边界与无偏见静态检查护栏"
+    },
+    {
+      "name": "spec-flow",
+      "source": "./skills/spec-flow",
+      "description": "自适应规格设计与需求变更治理（Micro/Standard/Major 三档规模路由）"
     }
   ]
 }

@@ -5,12 +5,7 @@
     {
       "name": "claude-uluo-all",
       "source": "./plugins/claude-uluo-all",
-      "description": "元插件——安装此插件即自动安装全部分扩展"
-    },
-    {
-      "name": "spirit-forge",
-      "source": "./skills/spirit-forge",
-      "description": "拘灵遣将——研究目标人物，捕获其专业模式、决策框架和沟通风格，蒸馏生成可复用的仿真 skill"
+      "description": "元插件——安装此插件即自动安装全部扩展"
     },
     {
       "name": "memex",
@@ -18,64 +13,64 @@
       "description": "长期经验记忆插件：自动从对话中学习，巴普洛夫条件反射 × TrueSkill 连续评分 × 四层知识提取 × 混合向量检索"
     },
     {
-      "name": "diagram-compiler",
-      "source": "./skills/diagram-compiler",
-      "description": "技术图表编译工坊——Mermaid/Matplotlib/Canvas 多后端，支持流程图、架构图、论文插图等"
-    },
-    {
-      "name": "frontend-visual-qa",
-      "source": "./skills/frontend-visual-qa",
-      "description": "AI 生成前端 UI 的视觉质量保障——设计 Token、组件库、响应式、无障碍、i18n"
-    },
-    {
-      "name": "html-blueprint",
-      "source": "./skills/html-blueprint",
-      "description": "HTML-first 组件设计协议——用 data-* 标注生成可渲染的 HTML/CSS 设计稿"
-    },
-    {
       "name": "impeccable",
       "source": "./skills/impeccable",
-      "description": "前端 UI 设计与审查——UX 评审、视觉层级、无障碍、主题、排版、动效一站式"
+      "description": "前端 UI 设计与审查——UX 评审、视觉层级、无障碍、主题、排版、动效一站式（开源收录）"
     },
     {
       "name": "skill-creator",
       "source": "./skills/skill-creator",
-      "description": "Skill 创建、修改与评测——含 evals 基准测试和方差分析"
+      "description": "Skill 创建、修改与评测——含 evals 基准测试和方差分析（官方收录）"
     },
     {
-      "name": "uluo-spec-driven",
-      "source": "./skills/uluo-spec-driven",
-      "description": "Spec-Driven 设计稿引擎——覆盖项目全生命周期：设计稿（路线图/技术选型/架构/领域/组件）+ 细化流程（spec/plan/tasks）+ 记录"
+      "name": "web-design-guidelines",
+      "source": "./skills/web-design-guidelines",
+      "description": "Vercel Web Interface Guidelines 逐行 UI 合规审查——无障碍、焦点、表单、动效、排版、性能与触控细节（开源收录）"
     },
     {
-      "name": "uluo-change-flow",
-      "source": "./skills/uluo-change-flow",
-      "description": "需求变更管理工作流——三级递进变更文档（spec/plan/tasks）+ 独立 checklist review 机制"
+      "name": "modern-web-guidance",
+      "source": "./skills/modern-web-guidance",
+      "description": "Google Chrome 官方现代 Web 平台最佳实践与 Baseline 兼容/回退实时检索（开源收录）"
     },
     {
-      "name": "uluo-web-standards",
-      "source": "./skills/uluo-web-standards",
-      "description": "Web 工程规范——eslint/stylelint/tsc 工具链 + DDD 分层架构 + 软规则自检"
+      "name": "natural-writing",
+      "source": "./skills/natural-writing",
+      "description": "中文去 AI 腔与自然度校准：分档词表、句式信号、场景宽严与绝不注入护栏，配零依赖 scan.js 与 guard.js 校验脚本"
     },
     {
-      "name": "ui-component-creator",
-      "source": "./skills/ui-component-creator",
-      "description": "UI 组件库组件创建工作流——支持原子层和业务层两层组件库，三层样式分离，按需加载 Vue/React/Web Component 领域知识和风格预设"
+      "name": "diagram",
+      "source": "./skills/diagram",
+      "description": "技术图表与静态插图编译器——统一 Mermaid 与 Matplotlib 单入口 CLI，支持架构图、时序图、流程图、雷达图、论文与专利附图"
     },
     {
-      "name": "uluo-skill-creator",
-      "source": "./skills/uluo-skill-creator",
-      "description": "规范化+流程化的 skill 创建器——软约束 md + 硬约束 scripts 分工，引用远程 skill-creator 做校验审计"
+      "name": "video",
+      "source": "./skills/video",
+      "description": "口播稿 → 讲解视频工程管线：React/Remotion 逐帧画面（17 套风格、版面自动检测、章节进度条）+ 词级配音 + ffmpeg 混音验收"
     },
     {
-      "name": "avoid-ai-writing",
-      "source": "./skills/avoid-ai-writing",
-      "description": "去 AI 腔——审查并重写中文文本，清除中文 AI 写作套路（词表分档、场景宽严、语气校准、绝不注入护栏），支持检测/编辑/重写三种模式，配扫描与改稿护栏脚本"
+      "name": "persona-forge",
+      "source": "./skills/persona-forge",
+      "description": "人物思维框架蒸馏与通用人格 Skill 铸造：从公开资料或本地语料提炼真实决策原则、反模式与表达风格，零本地模型依赖"
     },
     {
-      "name": "video-production",
-      "source": "./skills/video-production",
-      "description": "口播稿 → 视频项目——React/Remotion 逐帧画面（PPT 级排版、10 套风格、版面自动检测、章节条）+ edge-tts 词级配音 + ffmpeg 混音与验收，声画字共用一条时间轴；一份 JSON 配置全部参数，算法讲解等类型与风格可扩展；也能给已有视频转写、校对并加字幕"
+      "name": "html-proto",
+      "source": "./skills/html-proto",
+      "description": "零构建纯 HTML/CSS 交互原型与工程交接蓝图：单页/多页双轨路由、语义 CSS Tokens 与 data-component 切分标注"
+    },
+    {
+      "name": "component-kit",
+      "source": "./skills/component-kit",
+      "description": "跨项目 UI 组件库原语工程契约：独立公开类型、headless 逻辑解耦、宿主设计 Token 消费与 ARIA/键盘无障碍"
+    },
+    {
+      "name": "web-guard",
+      "source": "./skills/web-guard",
+      "description": "Web 工程质量、架构边界与无偏见静态检查护栏：分层依赖倒置、显式错误处理、严格 TS 类型、API 安全校验与零误报静态扫描"
+    },
+    {
+      "name": "spec-flow",
+      "source": "./skills/spec-flow",
+      "description": "自适应规格设计与需求变更治理：Micro/Standard/Major 三档规模路由，统一 specs/ 目录契约、存量影响分析、回滚方案与零误报校验器"
     }
   ]
 }

@@ -27,7 +27,7 @@ claude plugin marketplace add YuluoY/claude-uluo
 claude plugin install claude-uluo-all@claude-uluo --scope project
 
 # Or pick one
-claude plugin install diagram-compiler@claude-uluo --scope project
+claude plugin install diagram@claude-uluo --scope project
 ```
 
 > Requires [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI.
@@ -66,16 +66,16 @@ claude plugin update <name>
 
 ```bash
 # Install
-claude plugin install diagram-compiler@claude-uluo --scope project
+claude plugin install diagram@claude-uluo --scope project
 
 # List installed
 claude plugin list
 
 # Uninstall
-claude plugin uninstall diagram-compiler@claude-uluo
+claude plugin uninstall diagram@claude-uluo
 ```
 
-Invoke in Claude Code: `/diagram-compiler`
+Invoke in Claude Code: `/diagram`
 
 ## 📋 Extensions
 
@@ -88,22 +88,26 @@ Invoke in Claude Code: `/diagram-compiler`
 
 ### 🎨 Skill
 
-**Built by claude-uluo**
+**Built by claude-uluo (8 orthogonal universal skills + repo linter `scripts/skill-lint.mjs`)**
 
 | Name | Description |
 |------|-------------|
-| diagram-compiler | Technical diagram studio — Mermaid/Matplotlib/Canvas, flowcharts, architecture, paper figures |
-| frontend-visual-qa | Visual QA for AI-generated UI — design tokens, components, responsive, a11y, i18n |
-| html-blueprint | HTML-first component design protocol — data-* annotated renderable drafts |
-| uluo-spec-driven | Spec-Driven design engine — design docs (strategy/domain/component) + refinement flow (spec/plan/tasks) + records |
-| uluo-web-standards | Web engineering standards — eslint/stylelint/tsc + DDD architecture + soft rules |
-| video-production | Script → video project — Remotion frame-by-frame scenes (slide-quality layout, 10 styles, automatic layout audit, chapter bar) + edge-tts word-level narration + ffmpeg mixing & QA; extensible genres (e.g. algorithm walkthroughs); subtitles for existing footage |
+| natural-writing | Chinese de-AI writing & naturalness calibration with zero-dependency `scan.js` & `guard.js` |
+| diagram | Unified Mermaid + Matplotlib technical diagram compiler for docs, papers, and patents |
+| video | Script → narrated explainer video pipeline (Remotion, 17 visual themes, layout audit, TTS + ffmpeg mixing, external/cloud subtitle alignment) |
+| persona-forge | Distill real practitioners' decision frameworks and anti-patterns into portable persona skills (zero local AI models) |
+| html-proto | Zero-build standalone HTML/CSS interactive prototypes with semantic CSS tokens and `data-component` handoff annotations |
+| component-kit | Cross-project reusable UI component library contract (decoupled types, headless logic, host tokens, ARIA/keyboard a11y) |
+| web-guard | Web engineering & architecture guardrail (layer boundaries, explicit error propagation, strict TS, security, unbiased static checks) |
+| spec-flow | Adaptive spec & requirement change governance (Micro/Standard/Major routing, impact/rollback analysis, zero-false-positive validator) |
 
 **Curated**
 
 | Name | Description | Source |
 |------|-------------|--------|
-| impeccable | Frontend UI design & review — UX, visual hierarchy, a11y, theming, typography, motion | Third-party |
+| impeccable | Frontend UI design & review (`4.13.20`) — visual hierarchy, aesthetics, a11y, theming, typography, motion (Web + iOS/Android) | Paul Bakaus |
+| modern-web-guidance | Live search for modern Web platform best practices & Baseline fallbacks (requires network) | Google Chrome |
+| web-design-guidelines | Offline Vercel Web Interface Guidelines terse `file:line` UI compliance audit — a11y, focus, forms, motion, typography, perf, touch | Vercel Labs |
 | skill-creator | Skill creation & evaluation — evals, benchmarking, variance analysis | Claude Code Official |
 
 ## 🤝 Contributing

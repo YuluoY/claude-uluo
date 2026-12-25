@@ -1,0 +1,9 @@
+{
+  "name": "natural-writing",
+  "version": "2.0.0",
+  "description": "中文去 AI 腔与自然度校准：分档词表、句式信号、场景宽严与绝不注入护栏，配零依赖 scan.js 与 guard.js 校验脚本",
+  "author": { "name": "claude-uluo" },
+  "keywords": ["writing", "chinese", "natural-writing", "de-ai", "editing", "去AI味"],
+  "license": "MIT",
+  "skills": "./"
+}
